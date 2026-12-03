@@ -21,14 +21,14 @@ otherwise.
 
 ### Wave 1 — Database schema, business logic and RLS
 
-- [ ] `T1` — Extensions and enums
+- [x] `T1` — Extensions and enums
   - Files: `supabase/migrations/0001_extensions_and_enums.sql`
   - Estimate: small
   - Kind: migration
   - Notes: `pgcrypto` for `gen_random_uuid()`. All 14 enums from spec FR-07,
     created before any table references them.
 
-- [ ] `T2` — Core tables, keys, indexes
+- [x] `T2` — Core tables, keys, indexes
   - Files: `supabase/migrations/0002_core_tables.sql`
   - Estimate: large
   - Kind: migration
@@ -39,7 +39,7 @@ otherwise.
     trip per driver and per vehicle). `maintenance_records.total_cost` generated.
     `numeric(12,2)` money, integer km, `numeric(8,2)` litres (NFR-08).
 
-- [ ] `T3` — Audit fields and audit log
+- [x] `T3` — Audit fields and audit log
   - Files: `supabase/migrations/0003_audit.sql`
   - Estimate: medium
   - Kind: migration
@@ -48,7 +48,7 @@ otherwise.
     `fn_write_audit()` (FR-24) on vehicles, maintenance_records, issues, trips,
     parts, profiles. `audit_log` is append-only.
 
-- [ ] `T4` — Business-rule functions
+- [x] `T4` — Business-rule functions
   - Files: `supabase/migrations/0004_functions.sql`
   - Estimate: large
   - Kind: migration
@@ -62,7 +62,7 @@ otherwise.
     EC-07 (stock may go negative), EC-08/EC-09 (upgrade alerts in place and
     un-acknowledge on escalation), EC-10 (zero distance skips anomaly check).
 
-- [ ] `T5` — Triggers binding functions to tables
+- [x] `T5` — Triggers binding functions to tables
   - Files: `supabase/migrations/0005_triggers.sql`
   - Estimate: medium
   - Kind: migration
@@ -70,7 +70,7 @@ otherwise.
   - Notes: bindings exactly as listed in the design's AC-9 checklist. Trip-close
     triggers fire on `status` transitioning to `closed`, not on every update.
 
-- [ ] `T6` — Reporting views
+- [x] `T6` — Reporting views
   - Files: `supabase/migrations/0006_views.sql`
   - Estimate: medium
   - Kind: migration
@@ -79,7 +79,7 @@ otherwise.
     `v_fleet_kpis` (FR-12). Zero-distance trips report null l/100km, not zero
     and not a division error (EC-10).
 
-- [ ] `T7` — RLS helpers, enablement and policies
+- [x] `T7` — RLS helpers, enablement and policies
   - Files: `supabase/migrations/0007_rls.sql`
   - Estimate: large
   - Kind: migration
@@ -90,7 +90,7 @@ otherwise.
     Every policy gated on `auth_is_active()` (FR-31). Driver scoping per FR-29,
     FR-30. `fleet_manager` cannot modify an `owner` profile row.
 
-- [ ] `T8` — RLS policy tests
+- [x] `T8` — RLS policy tests
   - Files: `supabase/tests/010_helpers.sql`, `supabase/tests/020_rls_vehicles.sql`,
     `supabase/tests/030_rls_maintenance.sql`, `supabase/tests/040_rls_trips_issues.sql`,
     `supabase/tests/050_rls_parts_settings.sql`, `supabase/tests/060_rls_profiles.sql`
