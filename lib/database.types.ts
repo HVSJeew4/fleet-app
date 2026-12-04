@@ -1148,6 +1148,7 @@ export type Database = {
       }
       v_vehicle_summary: {
         Row: {
+          alerts_computed_at: string | null
           breakdown_count: number | null
           cost_per_km: number | null
           current_odometer_km: number | null
@@ -1166,7 +1167,8 @@ export type Database = {
           total_maintenance_cost: number | null
           vehicle_id: string | null
           vehicle_type: string | null
-          worst_alert_level: number | null
+          worst_alert_level: Database["public"]["Enums"]["alert_level"] | null
+          worst_alert_rank: number | null
         }
         ComputedFields: never
         Relationships: []
