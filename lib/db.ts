@@ -50,3 +50,12 @@ export type ProfileRow = Tables<'profiles'>;
 export type VehicleRow = Tables<'vehicles'>;
 export type SettingRow = Tables<'settings'>;
 export type AlertRow = Tables<'alerts'>;
+
+// Change 002. The detail page reads derived figures from the database rather
+// than recomputing them (CLAUDE.md rule 3), so the view rows are the types the
+// feature modules actually hold.
+export type VehicleSummaryRow = Views<'v_vehicle_summary'>;
+export type VehicleDocumentRow = Views<'v_vehicle_documents'>;
+export type VehicleDocumentInsert = TablesInsert<'vehicle_documents'>;
+export type VehicleInsert = TablesInsert<'vehicles'>;
+export type VehicleUpdate = TablesUpdate<'vehicles'>;

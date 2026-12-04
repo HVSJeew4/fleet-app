@@ -92,3 +92,42 @@ export async function requireRole(roles: readonly UserRole[]): Promise<SessionUs
 export function isConsoleRole(role: UserRole): boolean {
   return CONSOLE_ROLES.includes(role);
 }
+
+// ---------------------------------------------------------------------------
+// Authorization for server actions (change 002 / T5, decision D9)
+// ---------------------------------------------------------------------------
+
+/**
+ * A role check that failed. Carries no detail about what was attempted.
+ */
+export class NotPermittedError extends Error {
+  constructor(message = 'You do not have permission to do that.') {
+    super(message);
+    this.name = 'NotPermittedError';
+  }
+}
+
+/**
+ * Require one of `roles`, throwing rather than redirecting.
+ *
+ * `requireRole` above is for pages: a driver who taps a console link has made
+ * a navigation mistake, and the useful answer is to send them home. A server
+ * action is a different thing entirely. It is a public POST endpoint that
+ * `proxy.ts` route matching does not cover, and `redirect()` inside one tells
+ * the browser to navigate — which from the caller's side is indistinguishable
+ * from the write having succeeded. A refused write must look refused.
+ *
+ * Call this first in every action, before Zod and before any query, so a
+ * caller without the role never reaches the parse. It is the second layer:
+ * RLS is still the boundary (ARCHITECTURE 6.3), and this one exists so the
+ * denial is explicit, early and testable.
+ */
+export async function authorizeRole(roles: readonly UserRole[]): Promise<SessionUser> {
+  const user = await getSessionUser();
+  if (user === null) throw new NotPermittedError('You are not signed in.');
+  if (!roles.includes(user.profile.role)) throw new NotPermittedError();
+  return user;
+}
+
+/** Who may write vehicles and documents. ARCHITECTURE 6.2, first matrix row. */
+export const VEHICLE_WRITE_ROLES: readonly UserRole[] = ['owner', 'fleet_manager', 'editor'];

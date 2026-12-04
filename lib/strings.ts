@@ -125,6 +125,123 @@ export const strings = {
     currency: '€',
   },
 
+  // Change 002-vehicles-documents-detail.
+  vehicles: {
+    title: 'Vehicles',
+    subtitle: 'Every truck in the fleet, and what each one is doing.',
+    add: 'Add vehicle',
+    edit: 'Edit vehicle',
+    newTitle: 'New vehicle',
+    search: 'Search registration, make, model or VIN',
+    filterStatus: 'Status',
+    filterType: 'Type',
+    filterAll: 'All',
+    empty: 'No vehicles yet. Add the first one to start tracking maintenance.',
+    emptyFiltered: 'No vehicles match these filters.',
+    deactivate: 'Deactivate',
+    reactivate: 'Reactivate',
+    // Decision D1: there is no delete. Saying why, once, is better than a
+    // missing button nobody can explain.
+    deactivateExplain:
+      'A vehicle is never deleted. Deactivating hides it from day-to-day lists and keeps its maintenance history and costs.',
+    deactivateConfirm: 'Deactivate this vehicle?',
+    reactivateConfirm: 'Put this vehicle back in service?',
+    saved: 'Vehicle saved.',
+    fields: {
+      registrationNo: 'Registration',
+      make: 'Make',
+      model: 'Model',
+      year: 'Year',
+      vin: 'VIN',
+      engineNo: 'Engine number',
+      vehicleType: 'Type',
+      fuelType: 'Fuel',
+      tankCapacityL: 'Tank capacity (l)',
+      purchaseDate: 'Purchase date',
+      currentOdometerKm: 'Odometer (km)',
+      status: 'Status',
+      notes: 'Notes',
+    },
+    // The odometer is maintained by a trigger on trip close (ARCHITECTURE 7).
+    odometerHelp: 'Set the starting reading. After this it updates itself when trips close.',
+    detail: {
+      overview: 'Overview',
+      documents: 'Documents',
+      maintenance: 'Maintenance',
+      issues: 'Issues',
+      trips: 'Trips',
+      refuels: 'Fuel',
+      parts: 'Parts used',
+      alerts: 'Alerts',
+      totalCost: 'Total maintenance cost',
+      costPerKm: 'Cost per km',
+      economy: 'Fuel economy',
+      distance: 'Distance',
+      downtime: 'Downtime',
+      downtimeDays: 'days',
+      breakdowns: 'Breakdowns',
+      openIssues: 'Open issues',
+      openAlerts: 'Open alerts',
+      // Decision D4. pg_cron arrives in change 005, so "never computed" is the
+      // expected state, and it is not the same as "nothing wrong".
+      notEvaluated: 'Not evaluated yet',
+      notEvaluatedHelp: 'Alerts have not been computed for this vehicle yet.',
+      lastComputed: 'Last computed',
+      showingLatest: 'Showing the {count} most recent of {total}.',
+      viewAll: 'View all',
+    },
+  },
+
+  documents: {
+    title: 'Documents',
+    add: 'Add document',
+    renew: 'Renew',
+    edit: 'Correct details',
+    current: 'Current',
+    superseded: 'Earlier documents',
+    showSuperseded: 'Show earlier documents ({count})',
+    hideSuperseded: 'Hide earlier documents',
+    empty: 'No documents recorded for this vehicle.',
+    // Decision D2.
+    renewExplain:
+      'Renewing adds a new document. The one it replaces stays on file as evidence the vehicle was covered at the time.',
+    saved: 'Document saved.',
+    fields: {
+      docType: 'Type',
+      provider: 'Provider',
+      referenceNo: 'Reference',
+      issueDate: 'Issued',
+      expiryDate: 'Expires',
+      notes: 'Notes',
+    },
+    docType: {
+      insurance: 'Insurance',
+      road_tax: 'Road tax',
+      inspection: 'Inspection',
+      permit: 'Permit',
+      other: 'Other',
+    },
+    noExpiry: 'No expiry recorded',
+    expiresOn: 'Expires {date}',
+    expiredOn: 'Expired {date}',
+  },
+
+  // Decision D5. A section that failed must never be mistaken for a section
+  // that is empty: "no open issues" is a safety claim.
+  section: {
+    emptyDefault: 'Nothing recorded yet.',
+    failedTitle: 'Could not load this section',
+    failedBody: 'The rest of the page is fine. Try again, and tell your fleet manager if it keeps happening.',
+    deniedTitle: 'Not available to you',
+    deniedBody: 'Your role does not include this information.',
+  },
+
+  errors: {
+    notPermitted: 'You do not have permission to do that.',
+    notFound: 'That record does not exist, or you do not have access to it.',
+    saveFailed: 'The change could not be saved. Try again.',
+  },
+
   placeholder: {
     moduleTitle: 'Not built yet',
     moduleBody:

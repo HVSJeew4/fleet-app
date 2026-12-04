@@ -50,11 +50,11 @@ export const NAV_ITEMS: readonly NavItem[] = [
     built: true,
   },
   {
-    href: '/app/vehicles',
+    href: '/app/vehicles' satisfies Route,
     label: strings.nav.vehicles,
     icon: 'Truck',
     roles: CONSOLE,
-    built: false, // change 002
+    built: true,
   },
   {
     href: '/app/maintenance',
