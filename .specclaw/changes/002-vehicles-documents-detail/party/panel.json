@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "sig": "3188367227 7161",
+  "tier": "deep",
+  "tier_source": "classifier",
+  "rationale": "Adds the first write paths for vehicles and documents through server actions gated by role, and open question 1 (drop the unused delete policy or keep a hard delete) and question 2 (enforce one current document per fixed type) would each add a migration or database constraint if answered yes, which changes the file list and contradicts the proposal's no-schema premise.",
+  "domains": ["security"],
+  "seats": [
+    {"role": "party-po", "model": "sonnet"},
+    {"role": "party-architect", "model": "opus"},
+    {"role": "party-ba", "model": "sonnet"},
+    {"role": "party-security", "model": "opus"},
+    {"role": "party-visionary", "model": "fable"}
+  ],
+  "dropped": []
+}
