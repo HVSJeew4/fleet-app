@@ -12,9 +12,37 @@
 -- Italian plates, so a screenshot taken at a demo cannot be mistaken for the
 -- client's own records.
 --
--- Applied by: supabase db reset
+-- ARCHITECTURE 12: "a demo fleet of 50 Italian trucks with 12 months of trips,
+-- repairs and fuel, so dashboards look real in the demo."
 --
--- NOT YET EXECUTED -- no database on the build machine. See spec, AC-D1.
+-- WHY THERE IS SO MUCH GENERATED HISTORY
+-- The first version of this file seeded 8 vehicles with high odometers and no
+-- service records. That is logically consistent -- spec EC-03 falls back to
+-- odometer 0 when a vehicle has never been serviced -- but it made 48 of 49
+-- service statuses "overdue" at once, and left every cost chart empty. A demo
+-- where everything is red tells the client nothing, and BRD 13 asks the Owner
+-- to answer "which trucks cost us the most, and why?" from this data.
+--
+-- So history is generated: each vehicle gets a service record positioned to
+-- land it in a chosen alert band, plus 12 months of trips, refuels, repairs
+-- and issues.
+--
+-- Deterministic: odometers, costs and dates derive from the vehicle index, so
+-- re-seeding reproduces the same fleet and a demo can be rehearsed.
+--
+-- Applied by: supabase db reset
+--             or scripts/apply-sql.mjs where Postgres is unreachable.
+
+-- ---------------------------------------------------------------------------
+-- Clear previous demo data (idempotent re-seed)
+-- ---------------------------------------------------------------------------
+-- Order matters: children before parents, because vehicles are on delete
+-- restrict (BRD FR-VEH-01 deactivates vehicles, never deletes them).
+truncate table
+  audit_log, alerts, service_status, stock_movements, maintenance_parts,
+  maintenance_records, trip_checks, refuels, issues, trips,
+  vehicle_documents, service_rules, parts, vehicles
+restart identity cascade;
 
 -- ---------------------------------------------------------------------------
 -- Settings. BRD FR-ALR-04: thresholds are configurable.
@@ -30,23 +58,43 @@ insert into settings (key, value) values
   ('units.volume',                    '"l"'),
   ('units.currency',                  '"EUR"'),
   ('locale.timezone',                 '"Europe/Rome"')
-on conflict (key) do nothing;
+on conflict (key) do update set value = excluded.value;
 
 -- ---------------------------------------------------------------------------
 -- Users, one per role (BRD 6).
 -- ---------------------------------------------------------------------------
--- auth.users rows are created by `supabase auth` or the user-management screen
--- (change 007). These fixed UUIDs let the profiles below exist for a local
--- demo; create matching auth users with the same ids to sign in as them.
+-- profiles.id references auth.users(id), so the auth rows must exist first.
+-- These are shells: an id and an email, and NO PASSWORD. Nobody can sign in as
+-- them until a password is set.
 --
--- No passwords here. A password in a seed file ends up in the repository, and
--- then in production.
-insert into auth.users (id, email) values
-  ('10000000-0000-4000-8000-000000000001', 'owner@demo.invalid'),
-  ('10000000-0000-4000-8000-000000000002', 'manager@demo.invalid'),
-  ('10000000-0000-4000-8000-000000000003', 'editor@demo.invalid'),
-  ('10000000-0000-4000-8000-000000000004', 'driver1@demo.invalid'),
-  ('10000000-0000-4000-8000-000000000005', 'driver2@demo.invalid')
+-- That is deliberate. A password committed to a seed file ends up in the
+-- repository, and then in production. To make these accounts usable for a
+-- demo, run:
+--
+--     node scripts/set-demo-passwords.mjs
+--
+-- which takes the password from an environment variable and never writes it
+-- to disk.
+insert into auth.users (
+  instance_id, id, aud, role, email,
+  email_confirmed_at, created_at, updated_at,
+  raw_app_meta_data, raw_user_meta_data
+)
+select
+  '00000000-0000-0000-0000-000000000000',
+  u.id, 'authenticated', 'authenticated', u.email,
+  now(), now(), now(),
+  '{"provider":"email","providers":["email"]}'::jsonb,
+  '{}'::jsonb
+from (values
+  ('10000000-0000-4000-8000-000000000001'::uuid, 'owner@demo.invalid'),
+  ('10000000-0000-4000-8000-000000000002'::uuid, 'manager@demo.invalid'),
+  ('10000000-0000-4000-8000-000000000003'::uuid, 'editor@demo.invalid'),
+  ('10000000-0000-4000-8000-000000000004'::uuid, 'driver1@demo.invalid'),
+  ('10000000-0000-4000-8000-000000000005'::uuid, 'driver2@demo.invalid'),
+  ('10000000-0000-4000-8000-000000000006'::uuid, 'driver3@demo.invalid'),
+  ('10000000-0000-4000-8000-000000000007'::uuid, 'driver4@demo.invalid')
+) as u(id, email)
 on conflict (id) do nothing;
 
 insert into profiles (id, full_name, email, phone, role, is_active) values
@@ -54,46 +102,13 @@ insert into profiles (id, full_name, email, phone, role, is_active) values
   ('10000000-0000-4000-8000-000000000002', 'Demo Manager',  'manager@demo.invalid', null, 'fleet_manager', true),
   ('10000000-0000-4000-8000-000000000003', 'Demo Editor',   'editor@demo.invalid',  null, 'editor',        true),
   ('10000000-0000-4000-8000-000000000004', 'Demo Driver A', 'driver1@demo.invalid', null, 'driver',        true),
-  ('10000000-0000-4000-8000-000000000005', 'Demo Driver B', 'driver2@demo.invalid', null, 'driver',        true)
-on conflict (id) do nothing;
-
--- ---------------------------------------------------------------------------
--- Vehicles, spread across every status so the shell is not uniform.
--- ---------------------------------------------------------------------------
-insert into vehicles (
-  id, registration_no, make, model, year, vin, vehicle_type, fuel_type,
-  tank_capacity_l, purchase_date, current_odometer_km, status
-) values
-  ('20000000-0000-4000-8000-000000000001', 'DEMO-001', 'Iveco',    'S-Way 480',  2021, 'DEMOVIN0000000001', 'tractor', 'diesel', 1100, '2021-03-15', 412000, 'active'),
-  ('20000000-0000-4000-8000-000000000002', 'DEMO-002', 'Scania',   'R450',       2020, 'DEMOVIN0000000002', 'tractor', 'diesel', 1200, '2020-06-01', 586000, 'on_trip'),
-  ('20000000-0000-4000-8000-000000000003', 'DEMO-003', 'Volvo',    'FH 460',     2022, 'DEMOVIN0000000003', 'tractor', 'diesel', 1000, '2022-01-20', 268000, 'active'),
-  ('20000000-0000-4000-8000-000000000004', 'DEMO-004', 'MAN',      'TGX 18.510', 2019, 'DEMOVIN0000000004', 'tractor', 'diesel', 1100, '2019-09-10', 731000, 'in_maintenance'),
-  ('20000000-0000-4000-8000-000000000005', 'DEMO-005', 'Mercedes', 'Actros 1851',2021, 'DEMOVIN0000000005', 'tractor', 'diesel', 1150, '2021-11-05', 355000, 'broken_down'),
-  ('20000000-0000-4000-8000-000000000006', 'DEMO-006', 'DAF',      'XF 480',     2018, 'DEMOVIN0000000006', 'tractor', 'diesel', 1000, '2018-04-22', 902000, 'inactive'),
-  ('20000000-0000-4000-8000-000000000007', 'DEMO-007', 'Renault',  'T High 520', 2023, 'DEMOVIN0000000007', 'tractor', 'diesel', 1100, '2023-02-14', 134000, 'active'),
-  ('20000000-0000-4000-8000-000000000008', 'DEMO-008', 'Iveco',    'S-Way 510',  2022, 'DEMOVIN0000000008', 'tractor', 'diesel', 1100, '2022-08-30', 201000, 'active')
-on conflict (id) do nothing;
-
--- ---------------------------------------------------------------------------
--- Documents: valid, upcoming and expired, so every alert level is visible.
--- BRD FR-VEH-03, FR-ALR-05. Dates are relative to the day of seeding, so the
--- demo does not go stale.
--- ---------------------------------------------------------------------------
-insert into vehicle_documents (vehicle_id, doc_type, provider, reference_no, issue_date, expiry_date) values
-  -- Comfortably valid.
-  ('20000000-0000-4000-8000-000000000001', 'insurance',  'Demo Assicurazioni', 'POL-DEMO-0001', current_date - 300, current_date + 65),
-  ('20000000-0000-4000-8000-000000000001', 'road_tax',   null,                 'TAX-DEMO-0001', current_date - 200, current_date + 160),
-  ('20000000-0000-4000-8000-000000000003', 'insurance',  'Demo Assicurazioni', 'POL-DEMO-0003', current_date - 100, current_date + 260),
-  -- Upcoming: inside the 30-day threshold.
-  ('20000000-0000-4000-8000-000000000002', 'insurance',  'Demo Assicurazioni', 'POL-DEMO-0002', current_date - 340, current_date + 18),
-  ('20000000-0000-4000-8000-000000000007', 'inspection', 'Demo Revisioni',     'INS-DEMO-0007', current_date - 350, current_date + 9),
-  -- Due today.
-  ('20000000-0000-4000-8000-000000000008', 'road_tax',   null,                 'TAX-DEMO-0008', current_date - 365, current_date),
-  -- Expired.
-  ('20000000-0000-4000-8000-000000000004', 'inspection', 'Demo Revisioni',     'INS-DEMO-0004', current_date - 400, current_date - 35),
-  ('20000000-0000-4000-8000-000000000005', 'insurance',  'Demo Assicurazioni', 'POL-DEMO-0005', current_date - 420, current_date - 12),
-  -- Spec EC-05: no expiry recorded. Must show as "no expiry recorded", not ok.
-  ('20000000-0000-4000-8000-000000000006', 'permit',     'Demo Comune',        'PRM-DEMO-0006', current_date - 500, null);
+  ('10000000-0000-4000-8000-000000000005', 'Demo Driver B', 'driver2@demo.invalid', null, 'driver',        true),
+  ('10000000-0000-4000-8000-000000000006', 'Demo Driver C', 'driver3@demo.invalid', null, 'driver',        true),
+  ('10000000-0000-4000-8000-000000000007', 'Demo Driver D', 'driver4@demo.invalid', null, 'driver',        true)
+on conflict (id) do update
+  set full_name = excluded.full_name,
+      role      = excluded.role,
+      is_active = excluded.is_active;
 
 -- ---------------------------------------------------------------------------
 -- Service rules, from BRD FR-ALR-02.
@@ -108,44 +123,484 @@ insert into service_rules (vehicle_type, service_type, interval_km, interval_mon
   ('tractor', 'tyre_rotation',     50000,  null),  -- distance only (spec EC-04)
   ('tractor', 'gearbox_oil',      240000,  48),
   ('tractor', 'coolant',          180000,  36),
-  ('tractor', 'annual_service',      null,  12)    -- time only (spec EC-04)
-on conflict do nothing;
-
--- A vehicle-level override, so EC-06 is visible in the demo: DEMO-004 is the
--- oldest truck and gets its oil changed more often than the fleet default.
-insert into service_rules (vehicle_id, service_type, interval_km, interval_months) values
-  ('20000000-0000-4000-8000-000000000004', 'engine_oil', 40000, 9)
-on conflict do nothing;
+  ('tractor', 'annual_service',      null,  12);   -- time only (spec EC-04)
 
 -- ---------------------------------------------------------------------------
--- Parts catalogue, with one item deliberately below its minimum (FR-PRT-04).
+-- Parts catalogue, with two items below their minimum (BRD FR-PRT-04).
 -- ---------------------------------------------------------------------------
 insert into parts (id, name, part_no, category, unit, unit_cost, supplier, qty_in_stock, min_stock, compatible_vehicle_types) values
-  ('30000000-0000-4000-8000-000000000001', 'Engine oil 15W-40 (20 l)', 'DEMO-OIL-1540', 'engine',     'drum', 92.00,  'Demo Ricambi', 14, 4, '{tractor}'),
-  ('30000000-0000-4000-8000-000000000002', 'Oil filter',               'DEMO-FLT-OIL',  'engine',     'pcs',  28.50,  'Demo Ricambi', 22, 6, '{tractor}'),
-  ('30000000-0000-4000-8000-000000000003', 'Air filter',               'DEMO-FLT-AIR',  'engine',     'pcs',  46.00,  'Demo Ricambi', 11, 4, '{tractor}'),
-  ('30000000-0000-4000-8000-000000000004', 'Fuel filter',              'DEMO-FLT-FUEL', 'engine',     'pcs',  34.00,  'Demo Ricambi',  9, 4, '{tractor}'),
-  ('30000000-0000-4000-8000-000000000005', 'Brake pad set (axle)',     'DEMO-BRK-PAD',  'brakes',     'set', 185.00, 'Demo Freni',    6, 2, '{tractor}'),
-  ('30000000-0000-4000-8000-000000000006', 'Brake disc',               'DEMO-BRK-DISC', 'brakes',     'pcs', 240.00, 'Demo Freni',    4, 2, '{tractor}'),
-  -- Below minimum on purpose: raises a Low Stock alert on first sweep.
-  ('30000000-0000-4000-8000-000000000007', 'Drive tyre 315/80 R22.5',  'DEMO-TYR-315',  'tyres',      'pcs', 410.00, 'Demo Gomme',    1, 4, '{tractor}'),
-  ('30000000-0000-4000-8000-000000000008', 'Headlight bulb H7',        'DEMO-ELE-H7',   'electrical', 'pcs',   9.50, 'Demo Ricambi', 40, 10, '{tractor}'),
-  ('30000000-0000-4000-8000-000000000009', 'Coolant (10 l)',           'DEMO-CLT-10',   'engine',     'can',  38.00, 'Demo Ricambi',  7, 3, '{tractor}'),
-  ('30000000-0000-4000-8000-00000000000a', 'Shock absorber',           'DEMO-SUS-SHK',  'suspension', 'pcs', 165.00, 'Demo Ricambi',  5, 2, '{tractor}')
-on conflict (id) do nothing;
+  ('30000000-0000-4000-8000-000000000001', 'Engine oil 15W-40 (20 l)', 'DEMO-OIL-1540', 'engine',       'drum',  92.00, 'Demo Ricambi', 48, 10, '{tractor}'),
+  ('30000000-0000-4000-8000-000000000002', 'Oil filter',               'DEMO-FLT-OIL',  'engine',       'pcs',   28.50, 'Demo Ricambi', 60, 15, '{tractor}'),
+  ('30000000-0000-4000-8000-000000000003', 'Air filter',               'DEMO-FLT-AIR',  'engine',       'pcs',   46.00, 'Demo Ricambi', 34, 10, '{tractor}'),
+  ('30000000-0000-4000-8000-000000000004', 'Fuel filter',              'DEMO-FLT-FUEL', 'engine',       'pcs',   34.00, 'Demo Ricambi', 29, 10, '{tractor}'),
+  ('30000000-0000-4000-8000-000000000005', 'Brake pad set (axle)',     'DEMO-BRK-PAD',  'brakes',       'set',  185.00, 'Demo Freni',   18,  6, '{tractor}'),
+  ('30000000-0000-4000-8000-000000000006', 'Brake disc',               'DEMO-BRK-DISC', 'brakes',       'pcs',  240.00, 'Demo Freni',   12,  4, '{tractor}'),
+  ('30000000-0000-4000-8000-000000000007', 'Drive tyre 315/80 R22.5',  'DEMO-TYR-315',  'tyres',        'pcs',  410.00, 'Demo Gomme',   24,  8, '{tractor}'),
+  ('30000000-0000-4000-8000-000000000008', 'Headlight bulb H7',        'DEMO-ELE-H7',   'electrical',   'pcs',    9.50, 'Demo Ricambi', 80, 20, '{tractor}'),
+  ('30000000-0000-4000-8000-000000000009', 'Coolant (10 l)',           'DEMO-CLT-10',   'engine',       'can',   38.00, 'Demo Ricambi', 22,  8, '{tractor}'),
+  ('30000000-0000-4000-8000-00000000000a', 'Shock absorber',           'DEMO-SUS-SHK',  'suspension',   'pcs',  165.00, 'Demo Ricambi', 14,  6, '{tractor}'),
+  ('30000000-0000-4000-8000-00000000000b', 'Clutch kit',               'DEMO-TRN-CLT',  'transmission', 'set', 890.00, 'Demo Ricambi',  4,  2, '{tractor}'),
+  ('30000000-0000-4000-8000-00000000000c', 'Gearbox oil (20 l)',       'DEMO-TRN-OIL',  'transmission', 'drum', 148.00, 'Demo Ricambi',  9,  4, '{tractor}');
+
+-- ===========================================================================
+-- The fleet, and twelve months of history
+-- ===========================================================================
+do $seed$
+declare
+  v_makes       text[]  := array['Iveco','Scania','Volvo','MAN','Mercedes','DAF','Renault'];
+  v_models      text[]  := array['S-Way 480','R450','FH 460','TGX 18.510','Actros 1851','XF 480','T High 520'];
+  v_cities      text[]  := array['Milano','Bologna','Firenze','Roma','Napoli','Torino','Verona','Bari','Genova','Padova'];
+  v_drivers     uuid[]  := array[
+                             '10000000-0000-4000-8000-000000000004'::uuid,
+                             '10000000-0000-4000-8000-000000000005'::uuid,
+                             '10000000-0000-4000-8000-000000000006'::uuid,
+                             '10000000-0000-4000-8000-000000000007'::uuid];
+  v_part_ids    uuid[]  := array[
+                             '30000000-0000-4000-8000-000000000001'::uuid,
+                             '30000000-0000-4000-8000-000000000002'::uuid,
+                             '30000000-0000-4000-8000-000000000003'::uuid,
+                             '30000000-0000-4000-8000-000000000005'::uuid,
+                             '30000000-0000-4000-8000-000000000007'::uuid,
+                             '30000000-0000-4000-8000-000000000008'::uuid];
+
+  v_fleet_size  integer := 50;          -- BRD 1: "approximately 50 heavy trucks"
+  i             integer;
+  v_id          uuid;
+  v_status      vehicle_status;
+  v_purchase    date;
+  v_odo         integer;                -- running odometer as history is built
+  v_final_odo   integer;
+  v_tank        numeric(8,2);
+
+  -- Per-trip working values
+  t             integer;
+  v_trip_id     uuid;
+  v_trip_start  timestamptz;
+  v_trip_km     integer;
+  v_litres      numeric(8,2);
+  v_driver      uuid;
+  v_trips_per_vehicle integer;
+
+  -- Service positioning
+  v_rule        record;
+  v_band        integer;
+  v_last_km     integer;
+  v_last_date   date;
+
+  v_maint_id    uuid;
+  v_issue_id    uuid;
+begin
+  for i in 1 .. v_fleet_size loop
+    v_id := ('20000000-0000-4000-8000-' || lpad(i::text, 12, '0'))::uuid;
+
+    -- Status mix. Most trucks are working; a few are not. Kept proportionate
+    -- so the dashboard's status counts look like a real Tuesday.
+    v_status := case
+      when i % 25 = 0 then 'inactive'
+      when i % 17 = 0 then 'broken_down'
+      when i % 11 = 0 then 'in_maintenance'
+      when i % 4  = 0 then 'on_trip'
+      else 'active'
+    end;
+
+    v_purchase := date '2018-01-01' + ((i * 53) % 2200);
+    v_tank     := 900 + ((i * 37) % 400);
+
+    -- Start each vehicle at zero and let the generated history raise it. The
+    -- odometer guard (fn_guard_odometer) compares every reading against
+    -- vehicles.current_odometer_km, so backfilling history onto a vehicle that
+    -- already shows 400,000 km would raise a data-quality alert per trip.
+    -- Building upward from zero is both realistic and quiet.
+    insert into vehicles (
+      id, registration_no, make, model, year, vin, engine_no, vehicle_type,
+      fuel_type, tank_capacity_l, purchase_date, current_odometer_km, status, notes
+    ) values (
+      v_id,
+      'DEMO-' || lpad(i::text, 3, '0'),
+      v_makes[1 + (i % array_length(v_makes, 1))],
+      v_models[1 + (i % array_length(v_models, 1))],
+      2018 + (i % 7),
+      'DEMOVIN' || lpad(i::text, 10, '0'),
+      'DEMOENG' || lpad(i::text, 8, '0'),
+      'tractor',
+      'diesel',
+      v_tank,
+      v_purchase,
+      0,
+      v_status,
+      null
+    );
+
+    -- Odometer at the start of the demo window: older trucks have more on them.
+    v_odo := 60000 + ((i * 7919) % 540000);
+
+    -- -----------------------------------------------------------------------
+    -- Twelve months of trips and refuels
+    -- -----------------------------------------------------------------------
+    -- BRD 2: long routes of 2,000-3,000 km. Three trips a month is about right
+    -- for that distance, and keeps the generated volume sensible.
+    v_trips_per_vehicle := case when v_status = 'inactive' then 6 else 30 end;
+
+    for t in 1 .. v_trips_per_vehicle loop
+      v_trip_id    := gen_random_uuid();
+      v_trip_start := now()
+                      - make_interval(days => (v_trips_per_vehicle - t) * 12)
+                      + make_interval(hours => (i + t) % 10);
+      v_trip_km    := 1400 + ((i * 131 + t * 977) % 1700);
+      v_driver     := v_drivers[1 + ((i + t) % array_length(v_drivers, 1))];
+
+      -- ~31 l/100km, varied per trip. One trip in twenty is deliberately
+      -- thirsty, so the fuel-anomaly rule (FR-22) has something to find.
+      v_litres := round(
+        (v_trip_km * (0.285 + ((i * 7 + t * 13) % 60) / 1000.0))::numeric
+        * case when (i + t) % 20 = 0 then 1.42 else 1.0 end,
+        2
+      );
+
+      insert into trips (
+        id, vehicle_id, driver_id, start_at, start_odometer_km, start_fuel_level,
+        end_at, end_odometer_km, end_fuel_level, status, remarks
+      ) values (
+        v_trip_id, v_id, v_driver,
+        v_trip_start, v_odo, round((v_tank * 0.9)::numeric, 2),
+        v_trip_start + make_interval(hours => 26 + ((i + t) % 20)),
+        v_odo + v_trip_km,
+        round((v_tank * 0.25)::numeric, 2),
+        'closed',
+        null
+      );
+
+      -- Pre-trip check (BRD FR-TRP-01). Occasionally something is not OK.
+      insert into trip_checks (trip_id, item, result, comment)
+      select v_trip_id, item,
+             case when (i + t + ord) % 37 = 0 then 'not_ok'::check_result else 'ok'::check_result end,
+             case when (i + t + ord) % 37 = 0 then 'Flagged at pre-trip check' end
+      from unnest(enum_range(null::check_item)) with ordinality as e(item, ord);
+
+      -- One or two refuels per trip, splitting the litres between them.
+      insert into refuels (trip_id, vehicle_id, at, odometer_km, litres, cost, location_text)
+      values (
+        v_trip_id, v_id,
+        v_trip_start + make_interval(hours => 6),
+        v_odo + (v_trip_km / 3),
+        round(v_litres * 0.6, 2),
+        round(v_litres * 0.6 * 1.72, 2),
+        v_cities[1 + ((i + t) % array_length(v_cities, 1))]
+      );
+
+      insert into refuels (trip_id, vehicle_id, at, odometer_km, litres, cost, location_text)
+      values (
+        v_trip_id, v_id,
+        v_trip_start + make_interval(hours => 18),
+        v_odo + ((v_trip_km * 2) / 3),
+        round(v_litres * 0.4, 2),
+        round(v_litres * 0.4 * 1.74, 2),
+        v_cities[1 + ((i + t + 3) % array_length(v_cities, 1))]
+      );
+
+      v_odo := v_odo + v_trip_km;
+
+      -- ---------------------------------------------------------------------
+      -- Breakdowns and repairs along the way
+      -- ---------------------------------------------------------------------
+      -- BRD 9, journey 1: a driver reports a major issue, the manager fixes it
+      -- and logs a maintenance record, and the issue closes.
+      if (i * 3 + t * 7) % 23 = 0 then
+        v_issue_id := gen_random_uuid();
+
+        insert into issues (
+          id, vehicle_id, trip_id, reported_by, reported_at, location_text,
+          odometer_km, category, severity, description, fixed_by_driver,
+          driver_fix_notes, driver_cost, status
+        ) values (
+          v_issue_id, v_id, v_trip_id, v_driver,
+          v_trip_start + make_interval(hours => 12),
+          'A1 near ' || v_cities[1 + ((i + t) % array_length(v_cities, 1))],
+          v_odo - (v_trip_km / 2),
+          (array['engine','brakes','tyres','electrical','suspension'])[1 + ((i + t) % 5)]::maintenance_category,
+          case (i + t) % 5
+            when 0 then 'vehicle_stopped'::issue_severity
+            when 1 then 'major'::issue_severity
+            else 'minor'::issue_severity
+          end,
+          (array[
+            'Warning light on the dashboard and loss of power',
+            'Air leak from the brake line',
+            'Flat tyre on the drive axle',
+            'Headlight not working',
+            'Knocking noise from the suspension'
+          ])[1 + ((i + t) % 5)],
+          -- BRD 9, journey 2: a minor issue the driver fixes themselves.
+          ((i + t) % 5) >= 2,
+          case when ((i + t) % 5) >= 2 then 'Replaced at a service area' end,
+          case when ((i + t) % 5) >= 2 then 40 + ((i * 11 + t) % 180) end,
+          'reported'
+        );
+
+        -- Majors and stopped vehicles get a repair logged against the issue,
+        -- which resolves it (FR-20) and returns the vehicle to service (FR-21).
+        if ((i + t) % 5) < 2 then
+          v_maint_id := gen_random_uuid();
+
+          insert into maintenance_records (
+            id, vehicle_id, issue_id, record_type, category, date, odometer_km,
+            problem, work_done, fault_codes, performed_by, garage_name,
+            garage_location, labour_hours, labour_cost, parts_cost,
+            downtime_start, downtime_end
+          ) values (
+            v_maint_id, v_id, v_issue_id, 'repair',
+            (array['engine','brakes','tyres','electrical','suspension'])[1 + ((i + t) % 5)]::maintenance_category,
+            (v_trip_start + make_interval(hours => 20))::date,
+            v_odo - (v_trip_km / 4),
+            'Reported by driver during trip',
+            'Diagnosed with the scanner and repaired on site',
+            'P' || lpad(((i * 37 + t * 11) % 3000)::text, 4, '0'),
+            case when (i + t) % 3 = 0 then 'external'::performed_by else 'in_house'::performed_by end,
+            case when (i + t) % 3 = 0 then 'Demo Officina ' || v_cities[1 + ((i + t) % array_length(v_cities, 1))] end,
+            case when (i + t) % 3 = 0 then v_cities[1 + ((i + t) % array_length(v_cities, 1))] end,
+            3 + ((i + t) % 6),
+            180 + ((i * 29 + t * 41) % 520),
+            0,
+            v_trip_start + make_interval(hours => 13),
+            v_trip_start + make_interval(hours => 13 + 4 + ((i + t) % 30))
+          );
+
+          -- Parts used. The trigger deducts stock and writes the movement
+          -- (FR-19), and updates parts_cost is left to the record above --
+          -- so the demo also exercises the stock path.
+          insert into maintenance_parts (maintenance_record_id, part_id, quantity, unit_cost)
+          values (
+            v_maint_id,
+            v_part_ids[1 + ((i + t) % array_length(v_part_ids, 1))],
+            1 + ((i + t) % 3),
+            round((40 + ((i * 13 + t * 7) % 300))::numeric, 2)
+          );
+        end if;
+      end if;
+    end loop;
+
+    -- -----------------------------------------------------------------------
+    -- Service history, positioned so the fleet shows a realistic spread
+    -- -----------------------------------------------------------------------
+    -- Runs AFTER the trips, against the final odometer. Positioning it
+    -- beforehand was wrong: the vehicle then drove another ~67,000 km, which
+    -- pushed every km-based rule far past its due point and made 246 of 351
+    -- statuses overdue.
+    --
+    -- Band decides where this vehicle sits against each rule. Roughly: half
+    -- comfortably serviced, a quarter approaching, the rest due or overdue.
+    -- Without this every vehicle reads "overdue", which is what the first
+    -- version of this seed produced and why it was replaced.
+    for v_rule in
+      select * from service_rules where vehicle_type = 'tractor' order by service_type
+    loop
+      v_band := (i * 13 + length(v_rule.service_type)) % 10;
+
+      if v_rule.interval_km is not null then
+        v_last_km := greatest(
+          0,
+          v_odo - case
+            when v_band < 5 then (v_rule.interval_km * 3) / 10   -- ok
+            when v_band < 7 then v_rule.interval_km - 1200       -- upcoming
+            when v_band < 9 then v_rule.interval_km              -- due
+            else v_rule.interval_km + 4000                       -- overdue
+          end
+        );
+      else
+        v_last_km := greatest(0, v_odo - 30000);
+      end if;
+
+      if v_rule.interval_months is not null then
+        v_last_date := current_date - case
+          when v_band < 5 then (v_rule.interval_months * 30) / 3
+          when v_band < 7 then (v_rule.interval_months * 30) - 20
+          else (v_rule.interval_months * 30) + 15
+        end;
+      else
+        v_last_date := current_date - 120;
+      end if;
+
+      -- A planned service. service_type matches the rule, which is what makes
+      -- recalc_service_status reset the schedule (BRD FR-MNT-04).
+      insert into maintenance_records (
+        vehicle_id, record_type, category, service_type, date, odometer_km,
+        work_done, performed_by, labour_hours, labour_cost, parts_cost,
+        downtime_start, downtime_end
+      ) values (
+        v_id, 'service',
+        case v_rule.service_type
+          when 'brake_inspection' then 'brakes'::maintenance_category
+          when 'tyre_rotation'    then 'tyres'::maintenance_category
+          when 'gearbox_oil'      then 'transmission'::maintenance_category
+          else 'engine'::maintenance_category
+        end,
+        v_rule.service_type,
+        v_last_date,
+        v_last_km,
+        'Scheduled ' || replace(v_rule.service_type, '_', ' '),
+        case when (i + v_band) % 3 = 0 then 'external'::performed_by else 'in_house'::performed_by end,
+        2 + ((i + v_band) % 5),
+        90 + ((i * 17 + v_band * 31) % 220),
+        45 + ((i * 23 + v_band * 19) % 380),
+        (v_last_date + time '08:00') at time zone 'Europe/Rome',
+        (v_last_date + time '08:00') at time zone 'Europe/Rome'
+          + make_interval(hours => 3 + ((i + v_band) % 20))
+      );
+    end loop;
+
+    v_final_odo := v_odo;
+
+    -- The trip-close trigger only fires on UPDATE, so inserting trips already
+    -- closed leaves the vehicle odometer untouched. Set it explicitly from the
+    -- history just generated.
+    update vehicles set current_odometer_km = v_final_odo where id = v_id;
+  end loop;
+end
+$seed$;
 
 -- ---------------------------------------------------------------------------
--- Derive the alert state from what was just inserted.
+-- Documents: valid, upcoming, expired and unrecorded, so every level shows.
+-- BRD FR-VEH-03, FR-ALR-05. Dates are relative to the seeding day, so the demo
+-- does not go stale on the shelf.
 -- ---------------------------------------------------------------------------
--- The document and service rows above were inserted before any trip, so the
--- triggers have had nothing to react to. Running the nightly sweep by hand
--- leaves the demo in the state it would reach after one night, rather than
--- with an empty alerts list.
+insert into vehicle_documents (vehicle_id, doc_type, provider, reference_no, issue_date, expiry_date)
+select
+  v.id,
+  d.doc_type,
+  case d.doc_type when 'insurance' then 'Demo Assicurazioni'
+                  when 'inspection' then 'Demo Revisioni' end,
+  upper(left(d.doc_type::text, 3)) || '-DEMO-' || right(v.registration_no, 3),
+  current_date - 365,
+  case ((abs(hashtext(v.registration_no || d.doc_type::text)) % 12))
+    when 0 then current_date - 40            -- expired
+    when 1 then current_date - 8             -- expired
+    when 2 then current_date                 -- due today
+    when 3 then current_date + 11            -- upcoming
+    when 4 then current_date + 25            -- upcoming
+    when 5 then null                         -- EC-05: no expiry recorded
+    else current_date + 60 + (abs(hashtext(v.registration_no)) % 300)
+  end
+from vehicles v
+cross join (values ('insurance'::doc_type), ('road_tax'::doc_type), ('inspection'::doc_type)) as d(doc_type);
+
+-- A vehicle-level service override, so EC-06 is visible in the demo: DEMO-004
+-- gets its oil changed more often than the fleet default.
+insert into service_rules (vehicle_id, service_type, interval_km, interval_months)
+select id, 'engine_oil', 40000, 9 from vehicles where registration_no = 'DEMO-004';
+
+-- ---------------------------------------------------------------------------
+-- Settle derived state
+-- ---------------------------------------------------------------------------
+-- Recomputes every service status against the generated history and the final
+-- odometers, and evaluates document expiry. This is the same function pg_cron
+-- runs nightly (ARCHITECTURE 7.1), so the demo opens in the state it would
+-- reach after one night rather than with an empty alerts list.
 select fn_nightly_alert_sweep();
 
--- The low-stock part needs a nudge: fn_deduct_stock fires on use, and this one
--- was seeded low rather than used down.
-select fn_raise_alert(
-  'low_stock', null, 'parts', '30000000-0000-4000-8000-000000000007',
-  'due', 'Low stock: Drive tyre 315/80 R22.5', '1 in stock, minimum 4.'
-);
+-- ---------------------------------------------------------------------------
+-- Live state: trucks on the road, and trucks off it
+-- ---------------------------------------------------------------------------
+-- Everything above is history: every trip closed, every major issue repaired.
+-- fn_sync_vehicle_status then correctly derives "active" for the whole fleet
+-- (FR-21 reads current facts, not the status column the seed first wrote), so
+-- the dashboard showed 0 on-trip and 0 broken-down.
+--
+-- That is the trigger being right and the demo being wrong. A Tuesday morning
+-- has trucks mid-route and at least one off the road, so give it some.
+--
+-- Four open trips, not more: a partial unique index allows one open trip per
+-- driver (FR-14 / BRD 11) and the demo has four drivers.
+do $live$
+declare
+  v_drivers uuid[] := array[
+    '10000000-0000-4000-8000-000000000004'::uuid,
+    '10000000-0000-4000-8000-000000000005'::uuid,
+    '10000000-0000-4000-8000-000000000006'::uuid,
+    '10000000-0000-4000-8000-000000000007'::uuid];
+  v_cities  text[] := array['Milano','Bologna','Firenze','Roma','Napoli'];
+  v_vehicle record;
+  n         integer := 0;
+  v_trip_id uuid;
+begin
+  -- Trucks currently out on a route.
+  for v_vehicle in
+    select * from vehicles
+    where status = 'active'
+    order by registration_no
+    limit 4
+  loop
+    n := n + 1;
+    v_trip_id := gen_random_uuid();
+
+    insert into trips (
+      id, vehicle_id, driver_id, start_at, start_odometer_km,
+      start_fuel_level, status
+    ) values (
+      v_trip_id, v_vehicle.id, v_drivers[n],
+      now() - make_interval(hours => 4 + n * 3),
+      v_vehicle.current_odometer_km,
+      round((v_vehicle.tank_capacity_l * 0.85)::numeric, 2),
+      'open'
+    );
+
+    -- Pre-trip check, all clear (BRD FR-TRP-01).
+    insert into trip_checks (trip_id, item, result)
+    select v_trip_id, item, 'ok'::check_result
+    from unnest(enum_range(null::check_item)) as t(item);
+
+    -- One refuel already logged on the way (BRD FR-TRP-02).
+    if n % 2 = 0 then
+      insert into refuels (trip_id, vehicle_id, at, odometer_km, litres, cost, location_text)
+      values (
+        v_trip_id, v_vehicle.id, now() - make_interval(hours => 1),
+        v_vehicle.current_odometer_km + 380,
+        240.00, 412.80, v_cities[1 + (n % array_length(v_cities, 1))]
+      );
+    end if;
+  end loop;
+
+  -- Trucks off the road with an unresolved breakdown. BRD 9, journey 1 at the
+  -- point where the Fleet Manager has seen the alert but not yet fixed it.
+  n := 0;
+  for v_vehicle in
+    select * from vehicles
+    where status = 'active'
+    order by registration_no desc
+    limit 2
+  loop
+    n := n + 1;
+
+    insert into issues (
+      vehicle_id, reported_by, reported_at, location_text, odometer_km,
+      category, severity, description, fixed_by_driver, status
+    ) values (
+      v_vehicle.id, v_drivers[n],
+      now() - make_interval(hours => n * 5),
+      'A1 near ' || v_cities[1 + (n % array_length(v_cities, 1))],
+      v_vehicle.current_odometer_km,
+      case n when 1 then 'engine'::maintenance_category else 'brakes'::maintenance_category end,
+      case n when 1 then 'vehicle_stopped'::issue_severity else 'major'::issue_severity end,
+      case n
+        when 1 then 'Engine cut out and will not restart. Truck is on the hard shoulder.'
+        else 'Air pressure warning and the brakes are binding.'
+      end,
+      false,
+      case n when 1 then 'acknowledged'::issue_status else 'reported'::issue_status end
+    );
+  end loop;
+
+  -- A part genuinely below its minimum, so the Low Stock alert (BRD FR-PRT-04)
+  -- has something to report on the parts screen.
+  update parts
+  set qty_in_stock = 2
+  where part_no = 'DEMO-TYR-315';
+
+  perform fn_raise_alert(
+    'low_stock', null, 'parts',
+    (select id from parts where part_no = 'DEMO-TYR-315'),
+    'due'::alert_level,
+    'Low stock: Drive tyre 315/80 R22.5',
+    '2 in stock, minimum 8.'
+  );
+end
+$live$;
