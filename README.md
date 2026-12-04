@@ -70,6 +70,20 @@ npm run typecheck
 npm test
 ```
 
+### Hosting
+
+POC stage runs entirely on free tiers: a Supabase project in an **EU region**
+(the client is in Italy; this is personal data under GDPR) and Vercel Hobby.
+
+A free Supabase project **pauses after 7 days of inactivity** and stops
+responding until it is restored from the dashboard — which is how a demo opens
+to a dead app. `.github/workflows/keepalive.yml` pings it twice a week to
+prevent that; add the `SUPABASE_URL` and `SUPABASE_ANON_KEY` repository secrets
+to switch it on.
+
+Revisit plan tiers before the client runs on this for real: Supabase Pro adds
+daily backups and removes the pause, and Vercel Hobby is non-commercial only.
+
 ### Setting up the database
 
 Once you have a Supabase project in an **EU region** (the client is in Italy;

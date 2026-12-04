@@ -1,0 +1,61 @@
+# Keep the free-tier Supabase project awake.
+#
+# A Supabase free project pauses after 7 days of inactivity and stops
+# responding until someone restores it from the dashboard. For a POC that gets
+# demoed every few weeks, that means opening a dead app in front of the client.
+#
+# ARCHITECTURE 14 lists this risk and its mitigation: "Weekly keep-alive ping,
+# or upgrade before handover."
+#
+# This runs twice a week against the settings table, which exists from
+# migration 0002 and is tiny. Twice rather than once so a single failed run
+# does not let the clock reach 7 days.
+#
+# SETUP: add two repository secrets (Settings -> Secrets and variables ->
+# Actions). Until they exist the job skips rather than failing, so a red CI
+# badge never appears just because the project has not been created yet.
+#
+#   SUPABASE_URL       https://<project-ref>.supabase.co
+#   SUPABASE_ANON_KEY  the anon/publishable key
+#
+# The anon key is deliberate: it is the key that is safe to expose, and every
+# row it can reach is governed by RLS. Never put the service-role key here.
+name: Keep-alive
+
+on:
+  schedule:
+    # 06:00 UTC, Mondays and Thursdays.
+    - cron: '0 6 * * 1,4'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    name: Ping Supabase
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the database
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Supabase secrets are not set yet — skipping."
+            echo "Add SUPABASE_URL and SUPABASE_ANON_KEY to enable this job."
+            exit 0
+          fi
+
+          status=$(curl -s -o /dev/null -w '%{http_code}' \
+            --max-time 30 \
+            "$SUPABASE_URL/rest/v1/settings?select=key&limit=1" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY")
+
+          echo "HTTP $status"
+
+          # 200 is a read; 401/403 means RLS refused an anonymous caller, which
+          # still proves the project is awake and is the expected answer once
+          # the policies are in place. Anything else is a real problem.
+          case "$status" in
+            200|401|403) echo "Project is awake."; exit 0 ;;
+            *) echo "::error::Unexpected response $status — the project may be paused."; exit 1 ;;
+          esac
