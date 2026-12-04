@@ -20,17 +20,32 @@ The signed PDFs are in `docs/source/`.
 - Supabase: Postgres, Auth, RLS, pg_cron (EU region)
 - Serwist (PWA), Dexie (IndexedDB outbox)
 - Vitest, Playwright, SheetJS
-- Package manager: pnpm
+- Package manager: **npm** (the architecture doc says pnpm; this machine has
+  neither pnpm nor corepack, and nothing in the stack needs it — change 001,
+  proposal open question 2)
 
 ## Commands
 
-- `pnpm dev` — run app locally
-- `pnpm lint` / `pnpm typecheck` / `pnpm test` / `pnpm test:e2e`
+- `npm run dev` — run app locally
+- `npm run lint` / `npm run typecheck` / `npm test` / `npm run test:e2e`
 - `supabase start` — local database
 - `supabase migration new <name>` — new migration
 - `supabase db reset` — reapply migrations + seed
 - `supabase test db` — run RLS and function tests
-- `pnpm gen:types` — regenerate `lib/database.types.ts` after schema changes
+- `npm run gen:types` — regenerate `lib/database.types.ts` after schema changes
+
+## Database: not provisioned yet
+
+No Supabase project exists. The migrations and the RLS test suite are written
+but **have never been executed**, so the policies are unverified. See
+`.specclaw/changes/001-foundation-auth-shell/spec.md`, acceptance criteria
+AC-D1 … AC-D6 — they are the entry gate for change 002.
+
+Consequences while this holds:
+- `lib/database.types.ts` is hand-written. Regenerate it the moment a project
+  exists and delete the notice at the top of the file.
+- Do not report RLS, triggers or migrations as working. Say they are written
+  and unverified.
 
 ## Folder layout
 

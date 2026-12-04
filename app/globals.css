@@ -1,0 +1,193 @@
+@import 'tailwindcss';
+
+/*
+ * Change 001-foundation-auth-shell / T13. Spec FR-02.
+ *
+ * CLAUDE.md UI rules: "Use shadcn/ui components and Tailwind tokens; no custom
+ * colour hex in components" and "Status colours: green ok, amber upcoming/due,
+ * red overdue/broken."
+ *
+ * Every colour in the application is defined here and nowhere else, which is
+ * what acceptance criterion AC-12 checks for. A hex literal in a component is
+ * a colour that cannot be themed, cannot be contrast-checked in one place, and
+ * will be wrong in dark mode.
+ *
+ * Contrast (NFR-07, WCAG AA): the status foreground tokens are the ones used
+ * for text and icons; the surface tokens are backgrounds only. They are
+ * deliberately separate because an amber that passes AA as text is too dark to
+ * read a label on.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --radius: 0.625rem;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.21 0.03 264);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.03 264);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.03 264);
+
+  --primary: oklch(0.47 0.14 250);
+  --primary-foreground: oklch(0.98 0.01 250);
+
+  --secondary: oklch(0.96 0.01 264);
+  --secondary-foreground: oklch(0.28 0.03 264);
+
+  --muted: oklch(0.96 0.01 264);
+  --muted-foreground: oklch(0.52 0.02 264);
+
+  --accent: oklch(0.96 0.01 264);
+  --accent-foreground: oklch(0.28 0.03 264);
+
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.98 0.01 27);
+
+  --border: oklch(0.92 0.01 264);
+  --input: oklch(0.92 0.01 264);
+  --ring: oklch(0.47 0.14 250);
+
+  /* Status: the vocabulary of the whole application.
+     ok -> green, upcoming/due -> amber, overdue/broken -> red. */
+  --status-ok: oklch(0.52 0.14 155);
+  --status-ok-surface: oklch(0.95 0.04 155);
+  --status-upcoming: oklch(0.52 0.12 85);
+  --status-upcoming-surface: oklch(0.96 0.05 85);
+  --status-due: oklch(0.52 0.15 65);
+  --status-due-surface: oklch(0.95 0.06 65);
+  --status-overdue: oklch(0.51 0.2 27);
+  --status-overdue-surface: oklch(0.95 0.05 27);
+  --status-inactive: oklch(0.52 0.02 264);
+  --status-inactive-surface: oklch(0.95 0.01 264);
+
+  --chart-1: oklch(0.47 0.14 250);
+  --chart-2: oklch(0.55 0.13 185);
+  --chart-3: oklch(0.52 0.14 155);
+  --chart-4: oklch(0.6 0.14 85);
+  --chart-5: oklch(0.56 0.18 27);
+}
+
+.dark {
+  --background: oklch(0.19 0.02 264);
+  --foreground: oklch(0.96 0.01 264);
+
+  --card: oklch(0.23 0.02 264);
+  --card-foreground: oklch(0.96 0.01 264);
+
+  --popover: oklch(0.23 0.02 264);
+  --popover-foreground: oklch(0.96 0.01 264);
+
+  --primary: oklch(0.7 0.13 250);
+  --primary-foreground: oklch(0.19 0.03 250);
+
+  --secondary: oklch(0.28 0.02 264);
+  --secondary-foreground: oklch(0.96 0.01 264);
+
+  --muted: oklch(0.28 0.02 264);
+  --muted-foreground: oklch(0.71 0.02 264);
+
+  --accent: oklch(0.28 0.02 264);
+  --accent-foreground: oklch(0.96 0.01 264);
+
+  --destructive: oklch(0.68 0.19 25);
+  --destructive-foreground: oklch(0.19 0.03 25);
+
+  --border: oklch(0.32 0.02 264);
+  --input: oklch(0.32 0.02 264);
+  --ring: oklch(0.7 0.13 250);
+
+  /* Lighter foregrounds and darker surfaces: the same meanings, legible on a
+     dark background. Not the light values reused, which would fail AA. */
+  --status-ok: oklch(0.76 0.15 155);
+  --status-ok-surface: oklch(0.28 0.06 155);
+  --status-upcoming: oklch(0.82 0.14 85);
+  --status-upcoming-surface: oklch(0.3 0.06 85);
+  --status-due: oklch(0.78 0.15 65);
+  --status-due-surface: oklch(0.3 0.07 65);
+  --status-overdue: oklch(0.72 0.17 27);
+  --status-overdue-surface: oklch(0.29 0.08 27);
+  --status-inactive: oklch(0.71 0.02 264);
+  --status-inactive-surface: oklch(0.28 0.02 264);
+
+  --chart-1: oklch(0.7 0.13 250);
+  --chart-2: oklch(0.72 0.12 185);
+  --chart-3: oklch(0.76 0.15 155);
+  --chart-4: oklch(0.82 0.14 85);
+  --chart-5: oklch(0.72 0.17 27);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-status-ok: var(--status-ok);
+  --color-status-ok-surface: var(--status-ok-surface);
+  --color-status-upcoming: var(--status-upcoming);
+  --color-status-upcoming-surface: var(--status-upcoming-surface);
+  --color-status-due: var(--status-due);
+  --color-status-due-surface: var(--status-due-surface);
+  --color-status-overdue: var(--status-overdue);
+  --color-status-overdue-surface: var(--status-overdue-surface);
+  --color-status-inactive: var(--status-inactive);
+  --color-status-inactive-surface: var(--status-inactive-surface);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /*
+   * ARCHITECTURE 9.1, driver app: "big touch targets (at least 48 px)".
+   * Applied as a floor on the driver shell rather than remembered per button,
+   * because the one that gets forgotten is the one a driver taps in the rain.
+   */
+  .driver-shell button,
+  .driver-shell a[role='button'],
+  .driver-shell input,
+  .driver-shell select {
+    min-height: 48px;
+  }
+
+  /* NFR-07: keyboard navigation in the console. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}

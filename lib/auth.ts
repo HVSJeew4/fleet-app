@@ -1,0 +1,94 @@
+import 'server-only';
+
+import { redirect } from 'next/navigation';
+import type { Route } from 'next';
+
+import { createClient } from '@/lib/supabase/server';
+import type { ProfileRow, UserRole } from '@/lib/database.types';
+
+/**
+ * Session and role helpers.
+ *
+ * Change 001-foundation-auth-shell / T14, T15. Spec FR-34, FR-35, EC-12.
+ */
+
+/** Where each role lives. ARCHITECTURE 6.1. */
+export const CONSOLE_ROLES: readonly UserRole[] = ['owner', 'fleet_manager', 'editor'];
+// Typed as Route so `typedRoutes` validates them against the real route tree
+// at build time. A renamed page becomes a compile error here rather than a
+// redirect to a 404 discovered by whoever is demoing it.
+export const CONSOLE_HOME = '/app/dashboard' satisfies Route;
+export const DRIVER_HOME = '/driver' satisfies Route;
+export const LOGIN_PATH = '/login' satisfies Route;
+
+export function homeForRole(role: UserRole): Route {
+  return role === 'driver' ? DRIVER_HOME : CONSOLE_HOME;
+}
+
+export interface SessionUser {
+  id: string;
+  email: string;
+  profile: ProfileRow;
+}
+
+/**
+ * The signed-in user with their profile, or null.
+ *
+ * Returns null — rather than throwing — when the auth user has no profile row
+ * or the profile is deactivated. Spec EC-12: "an auth user with no profile must
+ * not reach either shell". Both cases are "not signed in" as far as every
+ * caller is concerned, and RLS would deny them anyway (`auth_is_active()`
+ * defaults to false).
+ */
+export async function getSessionUser(): Promise<SessionUser | null> {
+  const supabase = await createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (user === null) return null;
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  if (profile === null || profile === undefined) return null;
+  if (!profile.is_active) return null;
+
+  return { id: user.id, email: user.email ?? profile.email, profile };
+}
+
+/**
+ * Require a session, redirecting to login if there is none.
+ */
+export async function requireUser(): Promise<SessionUser> {
+  const user = await getSessionUser();
+  if (user === null) redirect(LOGIN_PATH);
+  return user;
+}
+
+/**
+ * Require one of `roles`.
+ *
+ * Spec FR-35: a user in the wrong area is sent to their own, not shown a 403.
+ * A driver who taps a console link has made a navigation mistake, not an
+ * attack; the useful response is to put them where they belong.
+ *
+ * This is a convenience, not the security boundary. RLS is the boundary
+ * (ARCHITECTURE 6.3).
+ */
+export async function requireRole(roles: readonly UserRole[]): Promise<SessionUser> {
+  const user = await requireUser();
+  if (!roles.includes(user.profile.role)) {
+    redirect(homeForRole(user.profile.role));
+  }
+  return user;
+}
+
+/** Display name for a role. */
+export function isConsoleRole(role: UserRole): boolean {
+  return CONSOLE_ROLES.includes(role);
+}

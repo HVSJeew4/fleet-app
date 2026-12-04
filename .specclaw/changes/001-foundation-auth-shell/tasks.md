@@ -104,14 +104,14 @@ otherwise.
 
 ### Wave 2 — Pure domain logic and unit tests
 
-- [ ] `T9` — Threshold defaults and settings parsing
+- [x] `T9` — Threshold defaults and settings parsing
   - Files: `lib/domain/thresholds.ts`, `lib/domain/thresholds.test.ts`
   - Estimate: small
   - Kind: impl
   - Notes: typed defaults (upcoming within 2,000 km or 30 days) and a parser for
     `settings` rows that falls back safely on a missing or malformed value.
 
-- [ ] `T10` — Service-due arithmetic
+- [x] `T10` — Service-due arithmetic
   - Files: `lib/domain/service-due.ts`, `lib/domain/service-due.test.ts`
   - Estimate: medium
   - Kind: impl
@@ -121,7 +121,7 @@ otherwise.
     serviced, odometer unchanged, zero/null interval. Pure — no I/O, no `Date.now()`
     (today is a parameter).
 
-- [ ] `T11` — Fuel and distance arithmetic
+- [x] `T11` — Fuel and distance arithmetic
   - Files: `lib/domain/fuel.ts`, `lib/domain/fuel.test.ts`
   - Estimate: medium
   - Kind: impl
@@ -129,7 +129,7 @@ otherwise.
     zero distance, end odometer below start. Zero distance yields null l/100km,
     never a division by zero (EC-10).
 
-- [ ] `T12` — Document expiry levels
+- [x] `T12` — Document expiry levels
   - Files: `lib/domain/document-expiry.ts`, `lib/domain/document-expiry.test.ts`
   - Estimate: small
   - Kind: impl
@@ -139,7 +139,7 @@ otherwise.
 
 ### Wave 3 — Application scaffold
 
-- [ ] `T13` — Next.js, TypeScript, Tailwind, shadcn/ui, lint, test configs
+- [x] `T13` — Next.js, TypeScript, Tailwind, shadcn/ui, lint, test configs
   - Files: `package.json`, `tsconfig.json`, `next.config.ts`,
     `tailwind.config.ts`, `postcss.config.mjs`, `components.json`,
     `eslint.config.mjs`, `.prettierrc`, `vitest.config.ts`,
@@ -152,7 +152,7 @@ otherwise.
     (FR-02, AC-12). npm, not pnpm — design decision 1. Directory layout per
     ARCHITECTURE §10 (FR-03).
 
-- [ ] `T14` — Supabase clients and auth helpers
+- [x] `T14` — Supabase clients and auth helpers
   - Files: `lib/supabase/server.ts`, `lib/supabase/client.ts`,
     `lib/supabase/admin.ts`, `lib/supabase/middleware.ts`, `lib/auth.ts`,
     `lib/database.types.ts`, `lib/strings.ts`
@@ -166,7 +166,7 @@ otherwise.
 
 ### Wave 4 — Auth, routing and shells
 
-- [ ] `T15` — Login, sign-out and role routing
+- [x] `T15` — Login, sign-out and role routing
   - Files: `app/(auth)/login/page.tsx`, `app/(auth)/login/actions.ts`,
     `middleware.ts`, `app/page.tsx`
   - Estimate: medium
@@ -178,7 +178,7 @@ otherwise.
     is unauthorised, not a crash (EC-12). Middleware re-checks role per request
     (EC-14).
 
-- [ ] `T16` — Console shell
+- [x] `T16` — Console shell
   - Files: `app/app/layout.tsx`, `app/app/dashboard/page.tsx`,
     `components/nav/sidebar.tsx`, `components/nav/nav-item.tsx`,
     `components/nav/user-menu.tsx`, `components/ui/*`
@@ -190,7 +190,7 @@ otherwise.
     hidden by role are not rendered at all — an editor sees no Users item.
     Light and dark, 1280/768/375 without overflow (AC-17). WCAG AA (NFR-07).
 
-- [ ] `T17` — Driver shell
+- [x] `T17` — Driver shell
   - Files: `app/driver/layout.tsx`, `app/driver/page.tsx`
   - Estimate: medium
   - Kind: impl
@@ -201,7 +201,7 @@ otherwise.
 
 ### Wave 5 — Seed, CI and documentation
 
-- [ ] `T18` — Seed data, CI workflow, env example, README and CLAUDE.md update
+- [x] `T18` — Seed data, CI workflow, env example, README and CLAUDE.md update
   - Files: `supabase/seed.sql`, `.github/workflows/ci.yml`, `.env.example`,
     `README.md`, `CLAUDE.md`, `.gitignore`
   - Estimate: medium
