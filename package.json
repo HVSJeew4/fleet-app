@@ -2,7 +2,7 @@
   "name": "fleet-maintenance",
   "version": "0.1.0",
   "private": true,
-  "description": "Fleet Maintenance Management System (POC) \u2014 long-haul trucking, Italy",
+  "description": "Fleet Maintenance Management System (POC) — long-haul trucking, Italy",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -14,7 +14,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "gen:types": "supabase gen types typescript --local > lib/database.types.ts",
-    "gen:types:remote": "supabase gen types typescript --remote=$SUPABASE_PROJECT_REF > lib/database.types.ts",
+    "gen:types:remote": "node scripts/gen-types.mjs",
     "db:apply": "node scripts/apply-sql.mjs",
     "db:test": "node scripts/run-rls-tests.mjs",
     "db:passwords": "node scripts/set-demo-passwords.mjs"

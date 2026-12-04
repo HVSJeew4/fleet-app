@@ -1111,6 +1111,41 @@ export type Database = {
           },
         ]
       }
+      v_vehicle_documents: {
+        Row: {
+          created_at: string | null
+          created_by: string | null
+          doc_type: Database["public"]["Enums"]["doc_type"] | null
+          expiry_date: string | null
+          id: string | null
+          is_current: boolean | null
+          issue_date: string | null
+          level: Database["public"]["Enums"]["alert_level"] | null
+          notes: string | null
+          provider: string | null
+          reference_no: string | null
+          updated_at: string | null
+          updated_by: string | null
+          vehicle_id: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "vehicle_documents_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_summary"
+            referencedColumns: ["vehicle_id"]
+          },
+          {
+            foreignKeyName: "vehicle_documents_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       v_vehicle_summary: {
         Row: {
           breakdown_count: number | null
@@ -1165,6 +1200,13 @@ export type Database = {
         }
         Returns: undefined
       }
+      fn_current_document_id: {
+        Args: {
+          p_doc_type: Database["public"]["Enums"]["doc_type"]
+          p_vehicle_id: string
+        }
+        Returns: string
+      }
       fn_document_level: {
         Args: { p_expiry_date: string; p_today?: string }
         Returns: Database["public"]["Enums"]["alert_level"]
@@ -1188,6 +1230,13 @@ export type Database = {
       fn_setting_int: {
         Args: { p_default: number; p_key: string }
         Returns: number
+      }
+      fn_sync_document_alerts: {
+        Args: {
+          p_doc_type: Database["public"]["Enums"]["doc_type"]
+          p_vehicle_id: string
+        }
+        Returns: undefined
       }
       fn_weekly_stale_trip_sweep: {
         Args: Record<PropertyKey, never>
