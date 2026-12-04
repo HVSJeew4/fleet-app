@@ -5,13 +5,22 @@
 -- ARCHITECTURE.md 6.3: "Every policy gets an automated test: one SQL test per
 -- role per table, run in CI."
 --
--- NOT YET EXECUTED. No Postgres on the build machine. This suite is acceptance
--- criterion AC-D2 and must pass before change 002 begins.
+-- Run with: supabase test db   (or npm run db:test where Postgres is
+-- unreachable -- see scripts/run-rls-tests.mjs).
 --
--- Run with: supabase test db
+-- The helper definitions below sit OUTSIDE the begin/rollback on purpose.
+-- Every suite file calls tests.seed_fixtures() and tests.authenticate_as(),
+-- but a function created inside this file's transaction disappears when it
+-- rolls back -- so 020 onwards would fail at their first line. Defining them
+-- in autocommit is what makes them outlive this file.
 
-begin;
-select plan(4);
+create extension if not exists pgtap with schema extensions;
+create schema if not exists tests;
+
+-- visible_count and rows_changed must run AS the impersonated role, so they
+-- are security INVOKER and the role needs its own reach into this schema.
+grant usage on schema tests to authenticated, anon;
+
 
 -- ---------------------------------------------------------------------------
 -- Impersonation
@@ -146,6 +155,14 @@ begin
   on conflict (id) do nothing;
 end;
 $$;
+
+grant execute on all functions in schema tests to authenticated, anon;
+
+-- ---------------------------------------------------------------------------
+-- The helpers themselves work
+-- ---------------------------------------------------------------------------
+begin;
+select plan(4);
 
 select tests.seed_fixtures();
 

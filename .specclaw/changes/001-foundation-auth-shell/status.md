@@ -13,7 +13,7 @@
 | Design | ✅ Done |  |
 | Tasks | ✅ Done |  |
 | Build | ✅ Done |  |
-| Verify | ✅ Done |  |
+| Verify | ✅ Done | Re-verified against a live database: AC-D1…AC-D6 all pass |
 
 ## Task Progress
 
@@ -27,4 +27,9 @@
 
 ## Issues
 
-_None._
+_None open._
+
+Seven defects were found by running the suites and all seven are fixed; see
+`verify-report.md`, "What running the suites found". Four were in the product
+(an alert-level cast that made two triggers unrunnable, and three seed defects
+that each prevented sign-in); three were in the test suite itself.

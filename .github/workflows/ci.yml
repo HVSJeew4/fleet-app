@@ -3,9 +3,9 @@
 # ARCHITECTURE 11: "GitHub Actions run lint, type-check, Vitest, RLS tests and
 # Playwright on each pull request."
 #
-# This workflow runs the three gates that need no database. The RLS and
-# Playwright jobs are commented out below, not deleted: they are switched on
-# with the Supabase project, which is acceptance criteria AC-D1 and AC-D2.
+# All five gates run. The database job starts its own Postgres in Docker on the
+# runner and needs no secrets, so the RLS suite is checked on every pull
+# request rather than only where someone remembers to run it.
 name: CI
 
 on:
@@ -49,32 +49,43 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: https://ci.invalid
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
 
-  # Switched on with the Supabase project (spec AC-D1, AC-D2). Until then the
-  # RLS suite in supabase/tests/ has never been executed, and change 002 does
-  # not start until it passes.
-  #
-  # database:
-  #   name: Migrations and RLS policy tests
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - uses: actions/checkout@v5
-  #     - uses: supabase/setup-cli@v1
-  #       with:
-  #         version: latest
-  #     - run: supabase db start
-  #     - run: supabase db reset
-  #     - run: supabase test db
-  #
-  # e2e:
-  #   name: End-to-end journeys
-  #   needs: [verify, database]
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - uses: actions/checkout@v5
-  #     - uses: actions/setup-node@v5
-  #       with:
-  #         node-version: 22
-  #         cache: npm
-  #     - run: npm ci
-  #     - run: npx playwright install --with-deps chromium
-  #     - run: npm run test:e2e
+  # Spec AC-D1 and AC-D2. This runs against a throwaway Postgres started by the
+  # Supabase CLI on the runner -- no project, no secrets, nothing shared with
+  # the live database. `supabase db reset` applies every migration and the seed,
+  # which is the only check that a migration really parses.
+  database:
+    name: Migrations and RLS policy tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: supabase db start
+      - name: Apply migrations and seed (AC-D1)
+        run: supabase db reset
+      - name: RLS policy suite (AC-D2)
+        run: supabase test db
+
+  # Spec AC-D3. The specs skip themselves unless DEMO_PASSWORD is set, so this
+  # job is green on a fork or a repository with no secrets and genuinely
+  # exercises the routing wherever the secret exists. Add DEMO_PASSWORD,
+  # NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY as repository
+  # secrets to switch it from skipping to running.
+  e2e:
+    name: End-to-end journeys
+    needs: [verify, database]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || 'https://ci.invalid' }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'ci-placeholder-anon-key' }}
