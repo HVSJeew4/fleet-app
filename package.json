@@ -20,6 +20,7 @@
     "db:passwords": "node scripts/set-demo-passwords.mjs"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.10",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "@tanstack/react-query": "^5.108.4",
@@ -29,6 +30,7 @@
     "lucide-react": "^1.87.0",
     "next": "^16.5.0",
     "next-themes": "^0.4.6",
+    "radix-ui": "^1.8.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.92.0",
