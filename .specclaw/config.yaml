@@ -5,7 +5,7 @@ version: 1
 project:
   name: "Fleet Maintenance System"
   description: "Web app for managing maintenance of a ~50-truck long-haul fleet in Italy (POC)"
-  repo: ""
+  repo: "https://github.com/HVSJeew4/fleet-app"
 
 # Model routing — use the best model for each phase
 models:
@@ -21,7 +21,7 @@ models:
 #   worktree-per-change  — isolated worktree per change, enables parallel multi-change builds
 git:
   strategy: "branch-per-change"   # "branch-per-change" | "direct" | "worktree-per-change"
-  base_branch: ""                 # Branch to fork changes from and target PRs/merges at.
+  base_branch: "main"                 # Branch to fork changes from and target PRs/merges at.
                                   # Empty = auto-detect: origin/HEAD, then gh default branch,
                                   # then main/master. Set explicitly for release-branch flows.
   auto_commit: true
@@ -102,7 +102,7 @@ notifications:
 # When enabled, syncs proposals as GitHub Issues with task checklists
 github:
   sync: false                    # Enable GitHub Issues sync
-  repo: ""                       # owner/repo (auto-detected from git remote if empty)
+  repo: "HVSJeew4/fleet-app"       # owner/repo (auto-detected from git remote if empty)
   token: ""                      # GitHub PAT for curl fallback (not needed if gh CLI is authed)
   label: "specclaw"              # Label applied to SpecClaw issues
 
@@ -177,7 +177,7 @@ azdo:
   enabled: false
   org: ""           # Organisation name — part after dev.azure.com/
   project: ""       # ADO project name
-  repo: ""          # Repository name within the project
+  repo: "https://github.com/HVSJeew4/fleet-app"          # Repository name within the project
   boards:
     sync: false             # Set true to mirror proposals as Azure Boards Work Items
     work_item_type: "Feature"  # "Feature" | "User Story" | "Task" | "Bug" | "Epic"
