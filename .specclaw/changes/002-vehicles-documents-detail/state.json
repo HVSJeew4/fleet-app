@@ -1,0 +1,11 @@
+{
+  "change": "002-vehicles-documents-detail",
+  "phase": "tasks",
+  "branch": "",
+  "phases": {
+    "proposal": {"status":"approved","at":"2026-12-04T19:51:24Z"},
+    "spec": {"status":"done","at":"2026-12-04T19:53:45Z"},
+    "design": {"status":"done","at":"2026-12-04T19:57:24Z"},
+    "tasks": {"status":"done","at":"2026-12-04T19:58:44Z"}
+  }
+}
