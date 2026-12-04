@@ -52,6 +52,32 @@ begin
 end;
 $$;
 
+-- How many rows did a statement actually change for the current user?
+--
+-- Read this before writing another denial test. RLS denies UPDATE and DELETE
+-- by filtering the rows out of the statement, NOT by raising an error: the
+-- rows are simply not there to change. 42501 is raised only when the role
+-- lacks the table grant outright, or when an INSERT (or an UPDATE's new row)
+-- fails a WITH CHECK clause.
+--
+-- So `throws_ok(..., '42501')` is the right assertion for a denied INSERT and
+-- the WRONG one for a denied UPDATE or DELETE — it reports "caught: no
+-- exception" whether the policy protected the row or cheerfully deleted it.
+-- Six tests in this suite were written that way and all six were failing
+-- against correct policies. "Zero rows changed" is what a denial looks like.
+create or replace function tests.rows_changed(p_statement text)
+returns integer
+language plpgsql
+as $$
+declare
+  v_count integer;
+begin
+  execute p_statement;
+  get diagnostics v_count = row_count;
+  return v_count;
+end;
+$$;
+
 -- How many rows of a table does the current user actually see?
 create or replace function tests.visible_count(p_table text)
 returns integer
@@ -84,7 +110,7 @@ begin
     ('00000000-0000-0000-0000-0000000000e1', 'editor@test.local'),
     ('00000000-0000-0000-0000-0000000000d1', 'driver1@test.local'),
     ('00000000-0000-0000-0000-0000000000d2', 'driver2@test.local'),
-    ('00000000-0000-0000-0000-0000000000dx', 'inactive@test.local')
+    ('00000000-0000-0000-0000-0000000000da', 'inactive@test.local')
   on conflict (id) do nothing;
 
   insert into profiles (id, full_name, email, role, is_active)
@@ -95,7 +121,7 @@ begin
     ('00000000-0000-0000-0000-0000000000d1', 'Test Driver 1', 'driver1@test.local',  'driver',        true),
     ('00000000-0000-0000-0000-0000000000d2', 'Test Driver 2', 'driver2@test.local',  'driver',        true),
     -- Spec FR-31 / AC-D5: a deactivated profile is denied everywhere.
-    ('00000000-0000-0000-0000-0000000000dx', 'Test Inactive', 'inactive@test.local', 'fleet_manager', false)
+    ('00000000-0000-0000-0000-0000000000da', 'Test Inactive', 'inactive@test.local', 'fleet_manager', false)
   on conflict (id) do nothing;
 
   insert into vehicles (id, registration_no, make, model, vehicle_type, fuel_type, current_odometer_km)
@@ -142,7 +168,7 @@ select is(
 
 select ok(auth_is_active(), 'auth_is_active() is true for an active profile');
 
-select tests.authenticate_as('00000000-0000-0000-0000-0000000000dx');
+select tests.authenticate_as('00000000-0000-0000-0000-0000000000da');
 select ok(
   not auth_is_active(),
   'auth_is_active() is false for a deactivated profile (FR-31)'

@@ -71,11 +71,10 @@ where id = '00000000-0000-0000-0000-00000000c001';
 
 select tests.authenticate_as('00000000-0000-0000-0000-0000000000d1');
 
-select throws_ok(
-  $$update trips set remarks = 'late edit'
-    where id = '00000000-0000-0000-0000-00000000c001'$$,
-  '42501',
-  null,
+select is(
+  tests.rows_changed($$update trips set remarks = 'late edit'
+    where id = '00000000-0000-0000-0000-00000000c001'$$),
+  0,
   'driver may NOT update a CLOSED trip -- corrections go to the manager'
 );
 

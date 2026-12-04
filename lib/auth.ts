@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import type { Route } from 'next';
 
 import { createClient } from '@/lib/supabase/server';
-import type { ProfileRow, UserRole } from '@/lib/database.types';
+import type { ProfileRow, UserRole } from '@/lib/db';
 
 /**
  * Session and role helpers.

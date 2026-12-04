@@ -17,7 +17,7 @@ The signed source PDFs are in [`docs/source/`](docs/source/).
 
 | Change | Scope | State |
 |---|---|---|
-| 001 | Foundation: schema, RLS, business rules, auth, shells | Built; partly verified — see below |
+| 001 | Foundation: schema, RLS, business rules, auth, shells | **Done** — database live, AC-D1…AC-D6 pass |
 | 002 | Vehicles, documents, vehicle detail page | Not started |
 | 003 | Maintenance records, parts and stock | Not started |
 | 004 | Driver PWA: trips, refuels, issues, offline outbox | Not started |
@@ -25,24 +25,29 @@ The signed source PDFs are in [`docs/source/`](docs/source/).
 | 006 | Dashboards, reports, Excel export | Not started |
 | 007 | Excel import, demo data, end-to-end tests | Not started |
 
-### No database is provisioned yet
+### The database is live
 
-Change 001 was built on a machine with Node and npm but no Docker, no Supabase
-CLI and no `gh`. The full schema, the row-level security policies and the
-Postgres business rules are written as migrations under `supabase/migrations/`,
-and the RLS test suite is written under `supabase/tests/` — but **none of them
-has been executed**.
+Supabase project **Vehicle-Fleet-POC**, region **eu-west-1** (Ireland). The
+client and the drivers are in Italy, so the personal data stays in the EU.
 
-What that means in practice:
+Everything that change 001 deferred has now run:
 
-- `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` pass today.
-- `npm run dev` needs a Supabase project to sign in against.
-- The RLS policies are **unverified**. They are the highest-risk part of the
-  change, and they are the first thing to run once a project exists.
+| Check | Result |
+|---|---|
+| Migrations applied (AC-D1) | 8 of 8 — 16 tables, 97 policies, 26 functions, 46 triggers, 4 views |
+| RLS suite (AC-D2) | **67 of 67** pgTAP assertions pass |
+| Role routing (AC-D3) | **7 of 7** Playwright tests pass |
+| Driver isolation (AC-D4) | Pass — a driver sees 1 vehicle and only their own trips |
+| Deactivated profile (AC-D5) | Pass — denied every operation, role notwithstanding |
+| Odometer monotonicity (AC-D6) | Pass — a lower reading raises an alert, never lowers the vehicle |
 
-The acceptance criteria that cannot yet run are enumerated as **AC-D1 … AC-D6**
-in [`.specclaw/changes/001-foundation-auth-shell/spec.md`](.specclaw/changes/001-foundation-auth-shell/spec.md).
-They are the entry gate for change 002.
+Seeded with a year of plausible history: 50 vehicles, ~1,450 trips, ~2,900
+refuels, 377 maintenance records, 63 issues, 150 documents — with four trucks
+currently on the road and two off it.
+
+Running the suites found four real defects, which is what they are for. They
+are listed in
+[`.specclaw/changes/001-foundation-auth-shell/verify-report.md`](.specclaw/changes/001-foundation-auth-shell/verify-report.md).
 
 ## Stack
 
@@ -84,22 +89,59 @@ to switch it on.
 Revisit plan tiers before the client runs on this for real: Supabase Pro adds
 daily backups and removes the pause, and Vercel Hobby is non-commercial only.
 
-### Setting up the database
+### Working with the database
 
-Once you have a Supabase project in an **EU region** (the client is in Italy;
-the data is personal data under GDPR):
+On a machine that can reach Postgres, use the Supabase CLI:
 
 ```bash
-npm i -g supabase            # or use npx
 supabase link --project-ref <your-project-ref>
 supabase db push             # applies supabase/migrations/ in order
 supabase db reset            # locally: migrations + supabase/seed.sql
-supabase test db             # the RLS suite — this is AC-D2
-npm run gen:types            # regenerates lib/database.types.ts
+supabase test db             # the RLS suite — AC-D2
+npm run gen:types            # regenerates lib/database.types.ts from --local
 ```
 
-`lib/database.types.ts` is currently **hand-written**. Regenerate it the moment
-a project exists, and delete the notice at the top of the file.
+**If Postgres is unreachable**, as it is on the original build machine — the
+direct host resolves IPv6-only and times out, and both poolers drop the
+connection — the same work goes over the Management API instead:
+
+```bash
+export SUPABASE_ACCESS_TOKEN=...   # from supabase.com/dashboard/account/tokens
+export SUPABASE_PROJECT_REF=...
+
+npm run db:apply -- supabase/migrations/0001_extensions_and_enums.sql
+npm run db:apply -- supabase/seed.sql
+npm run db:test                    # the pgTAP RLS suite
+npm run gen:types:remote           # regenerates from the live project
+```
+
+These are a workaround for a network limit, not a replacement for the CLI.
+
+`lib/database.types.ts` is **generated** — never edit it. Hand-written aliases
+belong in [`lib/db.ts`](lib/db.ts), which is what application code imports.
+
+### Demo accounts
+
+`supabase/seed.sql` creates seven accounts and **no passwords** — a password in
+a seed file is a password in the repository. Set one afterwards:
+
+```bash
+npm run db:passwords -- '<a password of your choosing>'
+```
+
+| Account | Role |
+|---|---|
+| `owner@demo.invalid` | owner |
+| `manager@demo.invalid` | fleet_manager |
+| `editor@demo.invalid` | editor |
+| `driver1@demo.invalid` … `driver4@demo.invalid` | driver |
+
+The end-to-end tests read that password from `DEMO_PASSWORD` and skip without
+it, so CI with no secrets stays green:
+
+```bash
+DEMO_PASSWORD='...' npm run test:e2e
+```
 
 ## Scripts
 
@@ -110,7 +152,11 @@ a project exists, and delete the notice at the top of the file.
 | `npm run lint` | ESLint |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm test` | Vitest unit tests |
-| `npm run test:e2e` | Playwright (no specs until change 002) |
+| `npm run test:e2e` | Playwright — role routing (AC-D3) |
+| `npm run db:apply` | Apply SQL files over the Management API |
+| `npm run db:test` | Run the pgTAP RLS suite |
+| `npm run db:passwords` | Set the demo accounts' password |
+| `npm run gen:types:remote` | Regenerate types from the live project |
 | `npm run gen:types` | Regenerate database types from the live schema |
 | `npm run format` | Prettier |
 

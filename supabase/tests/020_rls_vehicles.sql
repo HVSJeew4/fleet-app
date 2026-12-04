@@ -20,10 +20,9 @@ select lives_ok(
   'owner may insert a vehicle'
 );
 
-select throws_ok(
-  $$delete from vehicles where registration_no = 'TEST-001'$$,
-  '42501',
-  null,
+select is(
+  tests.rows_changed($$delete from vehicles where registration_no = 'TEST-001'$$),
+  0,
   'owner may NOT delete a vehicle (matrix gives delete to the fleet manager only)'
 );
 
@@ -57,10 +56,9 @@ select lives_ok(
   'editor may update a vehicle'
 );
 
-select throws_ok(
-  $$delete from vehicles where registration_no = 'TEST-002'$$,
-  '42501',
-  null,
+select is(
+  tests.rows_changed($$delete from vehicles where registration_no = 'TEST-002'$$),
+  0,
   'editor may NOT delete a vehicle (BRD 6: "no user management or deletion")'
 );
 
@@ -75,11 +73,10 @@ select is(
   'driver on an open trip sees exactly that one vehicle'
 );
 
-select throws_ok(
-  $$update vehicles set notes = 'driver note'
-    where id = '00000000-0000-0000-0000-00000000a001'$$,
-  '42501',
-  null,
+select is(
+  tests.rows_changed($$update vehicles set notes = 'driver note'
+    where id = '00000000-0000-0000-0000-00000000a001'$$),
+  0,
   'driver may NOT write to a vehicle'
 );
 
@@ -101,7 +98,7 @@ select is(
 -- ---------------------------------------------------------------------------
 -- Deactivated profile: denied everywhere (FR-31 / AC-D5).
 -- ---------------------------------------------------------------------------
-select tests.authenticate_as('00000000-0000-0000-0000-0000000000dx');
+select tests.authenticate_as('00000000-0000-0000-0000-0000000000da');
 
 select is(
   tests.visible_count('vehicles'),

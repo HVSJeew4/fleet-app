@@ -65,10 +65,9 @@ select lives_ok(
   'editor may create a maintenance record'
 );
 
-select throws_ok(
-  $$delete from maintenance_records where id = '00000000-0000-0000-0000-00000000e002'$$,
-  '42501',
-  null,
+select is(
+  tests.rows_changed($$delete from maintenance_records where id = '00000000-0000-0000-0000-00000000e002'$$),
+  0,
   'editor may NOT delete a maintenance record'
 );
 

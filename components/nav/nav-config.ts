@@ -1,6 +1,6 @@
 import type { Route } from 'next';
 
-import type { UserRole } from '@/lib/database.types';
+import type { UserRole } from '@/lib/db';
 import { strings } from '@/lib/strings';
 
 /**

@@ -4,7 +4,7 @@ import { useTheme } from 'next-themes';
 import { Bell, LogOut, Moon, Sun } from 'lucide-react';
 
 import { strings } from '@/lib/strings';
-import type { UserRole } from '@/lib/database.types';
+import type { UserRole } from '@/lib/db';
 import { signOut } from '@/app/(auth)/login/actions';
 
 /**

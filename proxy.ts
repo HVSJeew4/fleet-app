@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 import { updateSession } from '@/lib/supabase/middleware';
-import type { UserRole } from '@/lib/database.types';
+import type { UserRole } from '@/lib/db';
 
 /**
  * Session refresh and role routing.

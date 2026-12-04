@@ -90,7 +90,7 @@ select throws_ok(
 -- ---------------------------------------------------------------------------
 -- AC-D5: a deactivated profile is denied everywhere
 -- ---------------------------------------------------------------------------
-select tests.authenticate_as('00000000-0000-0000-0000-0000000000dx');
+select tests.authenticate_as('00000000-0000-0000-0000-0000000000da');
 
 select is(
   tests.visible_count('profiles'),

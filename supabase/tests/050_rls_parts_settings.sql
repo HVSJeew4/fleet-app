@@ -28,10 +28,9 @@ select lives_ok(
 
 select tests.authenticate_as('00000000-0000-0000-0000-00000000000f');
 
-select throws_ok(
-  $$update parts set unit_cost = 1 where part_no = 'OF-TEST'$$,
-  '42501',
-  null,
+select is(
+  tests.rows_changed($$update parts set unit_cost = 1 where part_no = 'OF-TEST'$$),
+  0,
   'owner may NOT write to parts (matrix gives them read only)'
 );
 

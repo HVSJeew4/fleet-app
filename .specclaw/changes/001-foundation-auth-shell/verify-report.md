@@ -2,12 +2,13 @@
 
 **Change:** 001-foundation-auth-shell
 **Verified:** 2026-12-04
-**Verdict:** ⚠️ **PASSED WITH DEFERRED CRITERIA**
+**Re-verified:** 2026-12-04, against a live database
+**Verdict:** ✅ **PASSED**
 
-Everything that can be executed on this machine passes. Six acceptance criteria
-cannot be executed at all, because no Postgres exists here. They are listed in
-full below rather than summarised, because the largest and riskiest part of this
-change — row-level security — is among them.
+The first pass deferred six acceptance criteria because no Postgres existed.
+A Supabase project has since been provisioned and **all six now pass**. The
+deferred section below is kept, updated with results, because what the suites
+found when they finally ran is the most useful part of this report.
 
 ---
 
@@ -20,8 +21,15 @@ change — row-level security — is among them.
 | Unit tests | `npm test` | ✅ 80 passed, 4 files, 0 failed |
 | Build | `npm run build` | ✅ Compiled, 0 warnings, 5 routes + proxy |
 | E2E config | `npx playwright test --list` | ✅ Config loads, 0 specs (expected) |
-| RLS tests | `supabase test db` | ⛔ **Not run** — no database |
-| Migrations | `supabase db reset` | ⛔ **Not run** — no database |
+| RLS tests | `npm run db:test` | ✅ **67 passed, 0 failed** |
+| Migrations | `npm run db:apply` | ✅ 8 of 8 applied |
+| Role routing | `npm run test:e2e` | ✅ **7 passed** |
+
+`supabase test db` and `supabase db push` are still unusable on this machine:
+the project's Postgres port is unreachable (direct host resolves IPv6-only and
+times out; both poolers drop the connection). The suites were run over the
+Supabase Management API instead, by `scripts/apply-sql.mjs` and
+`scripts/run-rls-tests.mjs`.
 
 Build output:
 
@@ -86,22 +94,84 @@ Route (app)
 
 ## Acceptance criteria — deferred, NOT verified
 
-These were deferred by developer decision on 2026-12-04 (no Docker, no Supabase
-CLI on the build machine). **None of them has been run even once.**
+Deferred on 2026-12-04 for want of a database; **all six executed and passed**
+later the same day against Supabase project `hrcymuxucnikrrfcmqgj`
+("Vehicle-Fleet-POC", eu-west-1).
 
-| # | Criterion | State |
-|---|---|---|
-| AC-D1 | `supabase db reset` applies all migrations and the seed | ⛔ Never executed |
-| AC-D2 | `supabase test db` passes the RLS suite | ⛔ Never executed |
-| AC-D3 | Each of the four roles lands on the correct shell | ⛔ Never executed |
-| AC-D4 | A driver cannot read another driver's trip | ⛔ Never executed |
-| AC-D5 | A deactivated profile is denied every operation | ⛔ Never executed |
-| AC-D6 | Trip close raises the odometer; a lower reading does not | ⛔ Never executed |
+| # | Criterion | State | Evidence |
+|---|---|---|---|
+| AC-D1 | Migrations and seed apply | ✅ Pass | 8 migrations; 16 tables, 97 policies, 26 functions, 46 triggers, 4 views, RLS on 16 of 16 |
+| AC-D2 | The RLS suite passes | ✅ Pass | 67 of 67 pgTAP assertions |
+| AC-D3 | Each role lands on the correct shell | ✅ Pass | 7 Playwright tests, real browser, real project |
+| AC-D4 | A driver cannot read another driver's trip | ✅ Pass | Suite 040; also confirmed through PostgREST — a driver sees 1 vehicle, 0 maintenance, 0 parts |
+| AC-D5 | A deactivated profile is denied everything | ✅ Pass | Suites 020 and 060 — cannot read even their own profile |
+| AC-D6 | Trip close raises the odometer; a lower reading does not | ✅ Pass | Suite 040, including the EC-01 data-quality alert |
 
-**These gate the start of change 002.** The RLS policies, the triggers, the
-functions and the views have been written carefully and reviewed against the
-architecture document, but *written carefully* is not *verified*. The 97
-policies in `0007_rls.sql` have never been evaluated by Postgres.
+The gate on change 002 is open.
+
+Per-role visibility through the live API, which is what the application will
+actually see:
+
+| Account | Role | profiles | vehicles | maintenance | parts |
+|---|---|---|---|---|---|
+| owner@demo.invalid | owner | 7 | 50 | 377 | 12 |
+| manager@demo.invalid | fleet_manager | **6** | 50 | 377 | 12 |
+| editor@demo.invalid | editor | **1** | 50 | 377 | 12 |
+| driver1@demo.invalid | driver | 1 | **1** | **0** | **0** |
+
+The fleet manager seeing 6 of 7 profiles is the matrix working: ARCHITECTURE
+6.2 gives them "Manage (not Owner)", and the owner row is filtered out.
+
+---
+
+## What running the suites found
+
+Seven defects, four of them real and three in the tests themselves. This is the
+return on writing the suite.
+
+**In the product:**
+
+1. **`fn_alert_on_issue` and `fn_deduct_stock` could not raise an alert.** Both
+   chose a level with a `CASE` over bare string literals, which Postgres types
+   as `text`, not `alert_level`; the call resolved to a signature that does not
+   exist. PL/pgSQL does not resolve called-function bodies at CREATE time, so
+   every migration applied cleanly and it failed on the first issue insert —
+   exactly the class of bug that "written carefully" cannot catch. Fixed in
+   `0008_fix_alert_level_casts.sql`; `0004` is applied and was not edited.
+
+2. **The seed could not repair its own earlier output.** `auth.users` survives
+   the truncate, and the insert ended `on conflict (id) do nothing`, so rows
+   written by an earlier version of the file kept their old columns for ever.
+   Those rows had a null `aud` — and GoTrue looks an account up by email *and*
+   `aud = 'authenticated'`, so every demo login failed with "Invalid login
+   credentials", as though the password were wrong.
+
+3. **A null `created_at` broke sign-in with a 500.** GoTrue scans it into a
+   non-nullable timestamp. The symptom was `Database error querying schema` —
+   a server error that names nothing and points nowhere.
+
+4. **No `auth.identities` rows.** A password grant resolves through them; a
+   user without one cannot sign in however correct the password is.
+
+**In the tests:**
+
+5. **Six assertions tested the wrong mechanism.** They expected a denied UPDATE
+   or DELETE to raise 42501. RLS does not work that way: it denies by filtering
+   the rows out of the statement, so a denied write reports success and changes
+   nothing. 42501 is raised only for a missing table grant, or an INSERT (or an
+   UPDATE's new row) failing a WITH CHECK. All six were failing against
+   *correct* policies — and worse, each would have passed had the policy
+   wrongly allowed the write but matched no row. Replaced with
+   `tests.rows_changed(...) = 0`, with the reasoning recorded in
+   `010_helpers.sql` so the next person does not rewrite the same bug.
+
+6. **A fixture UUID was not a UUID.** `...0000dx` — `x` is not a hex digit.
+   Every suite file failed at the first fixture insert.
+
+7. **The helpers could never have been visible to the suites that use them.**
+   They are defined in `010_helpers.sql` inside its own `begin … rollback`, so
+   they vanish before `020` runs. This suite could not have passed under
+   `supabase test db` either; the runner now creates them once, committed.
 
 ---
 
@@ -109,11 +179,9 @@ policies in `0007_rls.sql` have never been evaluated by Postgres.
 
 Three things fall short of the letter of the spec. None is hidden:
 
-1. **AC-6 — migrations "parse as valid PostgreSQL" is partially met.** There is
-   no Postgres and no `pg_query` binding on this machine, so the migrations were
-   reviewed by eye, not parsed. Syntax errors, a mistyped column reference, or a
-   function body that fails to compile would not have been caught. `supabase db
-   reset` (AC-D1) is the real check.
+1. ~~**AC-6 — migrations "parse as valid PostgreSQL" is partially met.**~~
+   **Now fully met.** All eight migrations have been executed by Postgres. The
+   eye-review did miss something, exactly as predicted: see defect 1 above.
 
 2. **AC-17 — responsive rendering is unverified.** The layouts use Tailwind
    breakpoints that correspond to 1280/768/375, and both themes have distinct
@@ -174,11 +242,24 @@ compiler guarantees only built routes reach `<Link>`.
 
 ## Recommendation
 
-Change 001 is complete as far as this machine allows, and the work that can be
-proven is proven: 80 unit tests, a clean build, and a navigable shell.
+**Change 001 is complete.** Every acceptance criterion passes, including the
+six that were deferred: 80 unit tests, 67 RLS assertions, 7 end-to-end tests,
+a clean lint, typecheck and build, and a database carrying a year of plausible
+history behind it.
 
-**Before change 002 begins**, provision a Supabase project in an EU region and
-run AC-D1 … AC-D6. The RLS suite in `supabase/tests/` was written for exactly
-this and is the single highest-value thing to run next. Expect it to find
+The earlier draft of this section predicted that the RLS suite would "find
 something — 97 policies written without execution would be unusual to get
-perfect, and the suite exists to say so rather than to pass.
+perfect". It found four real defects and three of its own, none of which the
+careful review had caught. Worth remembering the next time written-and-reviewed
+is offered in place of executed.
+
+Two things to carry into change 002:
+
+1. **`lib/database.types.ts` is now generated.** Regenerate it after every
+   schema change (`npm run gen:types:remote`) and keep hand-written aliases in
+   `lib/db.ts`. The placeholder that preceded it was a guess, and guesses in a
+   types file are silent.
+
+2. **The e2e suite now exists and has one spec.** Journeys belong with the
+   modules that introduce them (ARCHITECTURE 12), so change 002 should add the
+   vehicle-detail journey rather than leaving `tests/e2e/` to drift.

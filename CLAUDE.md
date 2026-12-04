@@ -34,18 +34,34 @@ The signed PDFs are in `docs/source/`.
 - `supabase test db` — run RLS and function tests
 - `npm run gen:types` — regenerate `lib/database.types.ts` after schema changes
 
-## Database: not provisioned yet
+## Database: provisioned and verified
 
-No Supabase project exists. The migrations and the RLS test suite are written
-but **have never been executed**, so the policies are unverified. See
-`.specclaw/changes/001-foundation-auth-shell/spec.md`, acceptance criteria
-AC-D1 … AC-D6 — they are the entry gate for change 002.
+Supabase project `hrcymuxucnikrrfcmqgj` ("Vehicle-Fleet-POC"), region
+**eu-west-1** (GDPR: the client and the drivers are in Italy). All eight
+migrations are applied, the seed is loaded, and acceptance criteria
+**AC-D1 … AC-D6 all pass** — the entry gate for change 002 is open.
 
-Consequences while this holds:
-- `lib/database.types.ts` is hand-written. Regenerate it the moment a project
-  exists and delete the notice at the top of the file.
-- Do not report RLS, triggers or migrations as working. Say they are written
-  and unverified.
+- RLS suite: 67 of 67 pgTAP assertions pass (`npm run db:test`).
+- Role routing: 7 Playwright tests pass (`npm run test:e2e`).
+- `lib/database.types.ts` is now **generated**, not hand-written. Never edit it;
+  regenerate with `npm run gen:types:remote` after any schema change, and put
+  hand-written aliases in `lib/db.ts` instead.
+
+### Postgres is not reachable from this machine
+
+`db.<ref>.supabase.co` resolves IPv6-only and times out here, and both poolers
+drop the connection. So `supabase db push`, `supabase db reset` and
+`supabase test db` — all of which speak the Postgres wire protocol — **cannot
+run on this machine**. Use them anywhere they work.
+
+Where they do not, two scripts do the same work over the Management API:
+
+- `npm run db:apply -- supabase/migrations/00XX_*.sql` — apply SQL files.
+- `npm run db:test` — run the pgTAP RLS suite and report pass/fail.
+
+Both need `SUPABASE_ACCESS_TOKEN` and `SUPABASE_PROJECT_REF` in the
+environment. They are a workaround for a network limit, not a replacement for
+the CLI.
 
 ## Folder layout
 

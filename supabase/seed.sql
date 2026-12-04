@@ -75,17 +75,24 @@ on conflict (key) do update set value = excluded.value;
 --
 -- which takes the password from an environment variable and never writes it
 -- to disk.
+-- aud and role are not decoration: GoTrue looks an account up by email AND
+-- aud = 'authenticated'. A row with a null aud is invisible to the login
+-- endpoint, which answers "Invalid login credentials" as though the password
+-- were wrong. The token columns are '' rather than null for the same family of
+-- reason -- GoTrue scans them into Go strings.
 insert into auth.users (
   instance_id, id, aud, role, email,
   email_confirmed_at, created_at, updated_at,
-  raw_app_meta_data, raw_user_meta_data
+  raw_app_meta_data, raw_user_meta_data,
+  confirmation_token, recovery_token, email_change_token_new, email_change
 )
 select
   '00000000-0000-0000-0000-000000000000',
   u.id, 'authenticated', 'authenticated', u.email,
   now(), now(), now(),
   '{"provider":"email","providers":["email"]}'::jsonb,
-  '{}'::jsonb
+  '{}'::jsonb,
+  '', '', '', ''
 from (values
   ('10000000-0000-4000-8000-000000000001'::uuid, 'owner@demo.invalid'),
   ('10000000-0000-4000-8000-000000000002'::uuid, 'manager@demo.invalid'),
@@ -95,7 +102,52 @@ from (values
   ('10000000-0000-4000-8000-000000000006'::uuid, 'driver3@demo.invalid'),
   ('10000000-0000-4000-8000-000000000007'::uuid, 'driver4@demo.invalid')
 ) as u(id, email)
-on conflict (id) do nothing;
+-- Not "do nothing": this seed has to be able to repair rows left behind by an
+-- earlier run. auth.users survives the truncate above, so a row written by a
+-- previous version of this file would otherwise keep its old, broken columns
+-- for ever. encrypted_password is deliberately absent -- scripts/set-demo-
+-- passwords.mjs owns it, and re-seeding must not silently revoke sign-in.
+on conflict (id) do update set
+  instance_id            = excluded.instance_id,
+  aud                    = excluded.aud,
+  role                   = excluded.role,
+  email                  = excluded.email,
+  email_confirmed_at     = coalesce(auth.users.email_confirmed_at, excluded.email_confirmed_at),
+  -- created_at is scanned into a non-nullable timestamp by GoTrue. A null here
+  -- is the difference between a working login and a 500 that says only
+  -- "Database error querying schema".
+  created_at             = coalesce(auth.users.created_at, excluded.created_at),
+  updated_at             = now(),
+  raw_app_meta_data      = excluded.raw_app_meta_data,
+  raw_user_meta_data     = coalesce(auth.users.raw_user_meta_data, excluded.raw_user_meta_data),
+  confirmation_token     = coalesce(auth.users.confirmation_token, ''),
+  recovery_token         = coalesce(auth.users.recovery_token, ''),
+  email_change_token_new = coalesce(auth.users.email_change_token_new, ''),
+  email_change           = coalesce(auth.users.email_change, '');
+
+-- An auth.users row alone cannot sign in. GoTrue resolves an email/password
+-- grant through auth.identities, and a user with no identity row fails the
+-- lookup with "Database error querying schema" -- a 500 that reads like a
+-- server fault rather than the missing row it is. One identity per user,
+-- provider 'email', provider_id equal to the user id.
+insert into auth.identities (
+  provider_id, user_id, identity_data, provider,
+  last_sign_in_at, created_at, updated_at
+)
+select
+  u.id::text, u.id,
+  jsonb_build_object(
+    'sub', u.id::text,
+    'email', u.email,
+    'email_verified', true,
+    'phone_verified', false
+  ),
+  'email', now(), now(), now()
+from auth.users u
+where u.email like '%@demo.invalid'
+on conflict (provider_id, provider) do update set
+  identity_data = excluded.identity_data,
+  updated_at    = now();
 
 insert into profiles (id, full_name, email, phone, role, is_active) values
   ('10000000-0000-4000-8000-000000000001', 'Demo Owner',    'owner@demo.invalid',   null, 'owner',         true),
