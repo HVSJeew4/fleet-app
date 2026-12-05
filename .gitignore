@@ -13,3 +13,9 @@ test-results/
 .DS_Store
 .specclaw/.update-check
 .specclaw/.env
+
+# SpecClaw run artifacts: a browser-slot lock directory and one timestamped log
+# per gate invocation. Both are regenerated on every verify, and the durable
+# record of a run is changes/<change>/verify-report.md, which is committed.
+.specclaw/.locks/
+.specclaw/changes/*/logs/

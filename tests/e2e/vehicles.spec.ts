@@ -26,6 +26,20 @@ const MANAGER = 'manager@demo.invalid';
 const EDITOR = 'editor@demo.invalid';
 const DRIVER = 'driver1@demo.invalid';
 
+/**
+ * Seed facts AC-7 names outright, read from the project rather than assumed:
+ *
+ *     select count(*) from vehicles                          -> 50
+ *     select count(*) from vehicles where status='broken_down' -> 2
+ *
+ * AC-7 is three clauses -- 50 rows, sorting, and the broken_down filter
+ * returning exactly 2 -- and until now only the sorting one had a test. The
+ * row count was asserted as `> 0`, which passes against a single row, and the
+ * status filter was not exercised at all.
+ */
+const FLEET_SIZE = 50;
+const BROKEN_DOWN = 2;
+
 test.skip(
   PASSWORD === undefined || PASSWORD === '',
   'Set DEMO_PASSWORD to run the vehicle journeys against a seeded project.'
@@ -59,9 +73,10 @@ test.describe('vehicle list (AC-7, AC-8)', () => {
 
     await expect(page.getByRole('heading', { name: /vehicles/i })).toBeVisible();
 
+    // toHaveCount, not count() -- the list streams in, and a bare count()
+    // does not retry, so it can read an empty tbody and call it the fleet.
     const rows = page.locator('tbody tr');
-    const before = await rows.count();
-    expect(before).toBeGreaterThan(0);
+    await expect(rows).toHaveCount(FLEET_SIZE);
 
     // Searching for a registration that exists narrows the list; searching for
     // one that cannot exist empties it, and says so rather than looking broken.
@@ -70,6 +85,32 @@ test.describe('vehicle list (AC-7, AC-8)', () => {
 
     await page.getByLabel(/search/i).fill('NO-SUCH-TRUCK');
     await expect(page.getByText(/no vehicles match/i)).toBeVisible();
+  });
+
+  test('filtering to broken down returns exactly the broken down trucks (AC-7)', async ({
+    page,
+  }) => {
+    await signIn(page, MANAGER);
+    await page.goto('/app/vehicles');
+
+    const rows = page.locator('tbody tr');
+    await expect(rows).toHaveCount(FLEET_SIZE);
+
+    await page.getByLabel('Status').click();
+    await page.getByRole('option', { name: 'Broken down' }).click();
+
+    await expect(rows).toHaveCount(BROKEN_DOWN);
+
+    // The count the table prints itself, through a different path than the
+    // rows: "2 / 50" rather than a tbody measurement. If the filter had
+    // emptied the table instead of narrowing it, these two would disagree.
+    await expect(page.getByText(`${BROKEN_DOWN} / ${FLEET_SIZE}`)).toBeVisible();
+
+    // Every surviving row is actually broken down -- a filter that returned
+    // the right NUMBER of wrong rows would pass the count assertions above.
+    const badges = await rows.locator('td').allTextContents();
+    expect(badges.join(' ')).toContain('Broken down');
+    expect(badges.join(' ')).not.toContain('On trip');
   });
 
   test('clicking a column header actually reorders the rows (AC-7)', async ({ page }) => {
@@ -325,7 +366,20 @@ test.describe('write permissions (AC-11, AC-12)', () => {
   });
 });
 
-test.describe('validation (AC-14)', () => {
+/**
+ * Form validation: AC-15, plus the schema rules behind FR-07.
+ *
+ * This block was labelled AC-14 and does not test it. AC-14 is "a document
+ * with no expiry renders 'no expiry recorded', not 'ok'", and no browser can
+ * reach it: `select count(*) from v_vehicle_summary where worst_alert_level
+ * is null` returns 0, so the grey branch never renders against this seed. It
+ * is covered where it can be -- features/shared/status-badge.test.ts, which
+ * calls alertBadge(null, strings.documents.noExpiry) directly.
+ *
+ * A wrong label is worse than no label: it makes the suite look like it
+ * covers a criterion it never touches.
+ */
+test.describe('validation (AC-15, FR-07)', () => {
   test('the form refuses a vehicle with no registration', async ({ page }) => {
     await signIn(page, MANAGER);
     await page.goto('/app/vehicles/new');
