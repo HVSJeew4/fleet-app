@@ -1,0 +1,7 @@
+exit=0
+duration_s=19
+log=.specclaw/changes/002-vehicles-documents-detail/logs/build-npm-run-build-1823.log
+head=0b05d47c7f9bcca1a3bda3862f251d810528de11
+dirty=true
+cmd=npm run build
+interrupted=false

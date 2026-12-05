@@ -1,0 +1,13 @@
+
+> fleet-maintenance@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/My Files/Cluade/Fleet
+
+
+ Test Files  6 passed (6)
+      Tests  126 passed (126)
+   Start at  16:24:01
+   Duration  1.04s (import 67%, tests 17%, transform 8%, worker 8%)
+

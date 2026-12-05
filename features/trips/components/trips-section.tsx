@@ -21,28 +21,24 @@ export async function TripsSection({ vehicleId }: { vehicleId: string }) {
     >
       {(rows) => (
         <ul className="divide-y text-sm">
-          {rows.map((t) => {
-            const distance =
-              t.end_odometer_km === null ? null : t.end_odometer_km - t.start_odometer_km;
-
-            return (
-              <li key={t.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2">
-                <span className="w-24 shrink-0 text-muted-foreground">
-                  {formatDate(t.start_at)}
-                </span>
-                {/* Missing for an editor by design: the matrix gives them no
-                    reach into other people's profiles, so RLS removes the
-                    embed. */}
-                <span>{t.driver?.full_name ?? '—'}</span>
-                <span className="text-muted-foreground capitalize">{t.status}</span>
-                <span className="ml-auto tabular-nums">
-                  {distance === null
-                    ? '—'
-                    : `${distance.toLocaleString('en-GB')} ${strings.common.km}`}
-                </span>
-              </li>
-            );
-          })}
+          {rows.map((t) => (
+            <li key={t.trip_id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2">
+              <span className="w-24 shrink-0 text-muted-foreground">
+                {formatDate(t.start_at)}
+              </span>
+              {/* Missing for an editor by design: the matrix gives them no
+                  reach into other people's profiles, so RLS removes the
+                  embed. */}
+              <span>{t.driver?.full_name ?? '—'}</span>
+              <span className="text-muted-foreground capitalize">{t.status}</span>
+              {/* distance_km comes from v_trip_metrics (AC-16). */}
+              <span className="ml-auto tabular-nums">
+                {t.distance_km === null
+                  ? '—'
+                  : `${t.distance_km.toLocaleString('en-GB')} ${strings.common.km}`}
+              </span>
+            </li>
+          ))}
         </ul>
       )}
     </Section>

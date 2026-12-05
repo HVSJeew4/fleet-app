@@ -1,4 +1,4 @@
-import { AlertLevelBadge } from '@/features/vehicles/components/status-badge';
+import { AlertLevelBadge } from '@/features/shared/status-badge';
 import { Section } from '@/features/shared/section';
 import { strings } from '@/lib/strings';
 import { formatDate } from '@/lib/utils';

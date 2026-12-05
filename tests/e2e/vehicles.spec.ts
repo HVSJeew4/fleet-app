@@ -72,6 +72,61 @@ test.describe('vehicle list (AC-7, AC-8)', () => {
     await expect(page.getByText(/no vehicles match/i)).toBeVisible();
   });
 
+  test('clicking a column header actually reorders the rows (AC-7)', async ({ page }) => {
+    await signIn(page, MANAGER);
+    await page.goto('/app/vehicles');
+
+    const column = (n: number) =>
+      page.locator(`tbody tr td:nth-child(${n})`).allTextContents();
+
+    // Deliberately NOT the registration column. queries.ts orders by
+    // registration ascending, so those rows arrive sorted and a column that
+    // never sorts is indistinguishable from one that sorts correctly -- an
+    // assertion there passes against a table with no sorting at all. Make and
+    // model arrive in registration order, so only a real sort orders them.
+    //
+    // AC-7 asks that the list sorts, and until this test nothing asserted it
+    // in any direction.
+    const make = page.getByRole('button', { name: /^Make/ });
+
+    const unsorted = (await column(2)).map((v) => v.trim());
+    expect(unsorted.length).toBeGreaterThan(1);
+
+    await make.click();
+    const ascending = (await column(2)).map((v) => v.trim());
+    expect(ascending).toEqual([...ascending].sort((a, b) => a.localeCompare(b)));
+    expect(ascending).not.toEqual(unsorted);
+
+    await make.click();
+    expect((await column(2)).map((v) => v.trim())).toEqual([...ascending].reverse());
+  });
+
+  test('the fleet sorts by cost per km (AC-7)', async ({ page }) => {
+    await signIn(page, MANAGER);
+    await page.goto('/app/vehicles');
+
+    // The criterion names this column: "sorting by cost per km orders them".
+    const header = page.getByRole('button', { name: /^Cost per km/ });
+    await header.click();
+
+    const text = await page.locator('tbody tr td:last-child').allTextContents();
+    const costs = text.map((t) => Number(t.trim().replace(/[^0-9.-]/g, '')));
+
+    expect(costs.length).toBeGreaterThan(1);
+    // Ascending or descending -- which way the first click goes is TanStack's
+    // default for a numeric column, and not what the criterion is about.
+    const ordered =
+      costs.every((c, i) => i === 0 || costs[i - 1] <= c) ||
+      costs.every((c, i) => i === 0 || costs[i - 1] >= c);
+    expect(ordered).toBe(true);
+
+    await header.click();
+    const reversed = (await page.locator('tbody tr td:last-child').allTextContents()).map((t) =>
+      Number(t.trim().replace(/[^0-9.-]/g, ''))
+    );
+    expect(reversed).toEqual([...costs].reverse());
+  });
+
   test('every console role may read the list', async ({ page }) => {
     for (const email of [OWNER, MANAGER, EDITOR]) {
       await signIn(page, email);
@@ -113,6 +168,90 @@ test.describe('vehicle detail (AC-9, AC-10)', () => {
     const empties = page.getByText(/no .* (recorded|logged|reported)/i);
     if ((await empties.count()) > 0) {
       await expect(empties.first()).toBeVisible();
+    }
+  });
+});
+
+test.describe('detail figures agree with the view (AC-8, AC-9)', () => {
+  // The highest-cost vehicle in the seed, from
+  //   select registration_no, maintenance_count, total_maintenance_cost
+  //   from v_vehicle_summary order by total_maintenance_cost desc limit 1;
+  // Re-run that query if the seed changes -- AC-8 is written against the
+  // seeded project, so these are the numbers it names.
+  const HIGHEST_COST = {
+    id: '20000000-0000-4000-8000-000000000009',
+    registration: 'DEMO-009',
+    maintenanceCount: 8,
+    totalCost: 4352.0,
+  };
+
+  /** The rows the maintenance card lists. Sections are Cards, not <section>. */
+  const maintenanceRows = (page: Page) =>
+    page
+      .locator('[data-slot="card"]')
+      .filter({ has: page.locator('[data-slot="card-title"]', { hasText: /^Maintenance$/ }) })
+      .locator('ul > li');
+
+  const amounts = (text: string): number[] =>
+    [...text.matchAll(/€\s?([\d,]+\.\d{2})/g)].map((m) => Number(m[1].replace(/,/g, '')));
+
+  test('the maintenance figures match a direct query of v_vehicle_summary', async ({ page }) => {
+    await signIn(page, MANAGER);
+    await page.goto(`/app/vehicles/${HIGHEST_COST.id}`);
+
+    await expect(page.getByRole('heading', { name: HIGHEST_COST.registration })).toBeVisible();
+
+    // The header figure, straight from the view.
+    const total = page.locator('dt', { hasText: /^Total maintenance cost$/ }).locator('..');
+    await expect(total).toContainText(`${HIGHEST_COST.maintenanceCount} records`);
+    expect(amounts(await total.innerText())).toContain(HIGHEST_COST.totalCost);
+
+    // And the rows the section lists, counted on screen.
+    await expect(maintenanceRows(page)).toHaveCount(HIGHEST_COST.maintenanceCount);
+  });
+
+  test('the listed rows sum to the total the view reports', async ({ page }) => {
+    await signIn(page, MANAGER);
+    await page.goto(`/app/vehicles/${HIGHEST_COST.id}`);
+
+    // Seed-independent, and the assertion that actually has to hold: the
+    // section and the header read the same database through different
+    // queries -- recentMaintenance() lists rows, v_vehicle_summary sums them
+    // -- so if they ever disagree, one of them is lying about this vehicle's
+    // costs. This only works while the section is not truncated (AC-9); the
+    // count check above is what keeps that true.
+    const perRow = await maintenanceRows(page).evaluateAll((items) =>
+      items.map((li) => {
+        const cells = li.querySelectorAll('span');
+        return cells[cells.length - 1]?.textContent ?? '';
+      })
+    );
+
+    const summed = perRow
+      .map((t) => Number(t.replace(/[^0-9.]/g, '')))
+      .reduce((a, b) => a + b, 0);
+
+    expect(Math.round(summed * 100) / 100).toBe(HIGHEST_COST.totalCost);
+  });
+
+  test('no history section lists more than its page size (AC-9)', async ({ page }) => {
+    await signIn(page, MANAGER);
+    await openFirstVehicle(page);
+
+    // The bound is in the queries, and the seed never reaches it -- the
+    // busiest vehicle has 8 maintenance records against a limit of 20. So
+    // this asserts the bound holds rather than that truncation renders; the
+    // truncated path is unexercised and says so in verify-report.md.
+    const lists = page.locator('[data-slot="card"] ul');
+
+    // Guard against the vacuous pass: a locator that matches nothing satisfies
+    // "every list is short" without looking at the page. An earlier draft of
+    // this test used `section ul`, and the sections are Cards, not <section>
+    // elements -- it passed against zero lists.
+    expect(await lists.count()).toBeGreaterThan(0);
+
+    for (const list of await lists.all()) {
+      expect(await list.locator('> li').count()).toBeLessThanOrEqual(20);
     }
   });
 });
@@ -191,6 +330,47 @@ test.describe('validation (AC-14)', () => {
 
     // Zod's message, from the schema the server action also uses.
     await expect(page.getByText(/enter the registration number/i)).toBeVisible();
+    await expect(page).toHaveURL(/\/app\/vehicles\/new$/);
+  });
+
+  test('a duplicate registration fails on the field, and creates nothing (AC-15)', async ({
+    page,
+  }) => {
+    await signIn(page, MANAGER);
+    await page.goto('/app/vehicles/new');
+
+    // DEMO-001 is seeded, so the unique index on registration_no rejects this
+    // insert. Nothing is created -- the constraint is what makes the test safe
+    // to run against the demo project repeatedly.
+    await page.getByLabel(/registration/i).fill('DEMO-001');
+    await page.getByLabel(/^make$/i).fill('Volvo');
+    await page.getByLabel(/^model$/i).fill('FH');
+    await page.getByLabel(/^type$/i).fill('tractor');
+    await page.getByLabel(/^fuel$/i).fill('diesel');
+    // Required -- without it the form never reaches the server and the
+    // duplicate is never tested.
+    await page.getByLabel(/odometer/i).fill('1000');
+
+    await page.getByRole('button', { name: /^save$/i }).click();
+
+    // AC-15 asks for a FIELD-level error, not a banner. The message used to
+    // come back as { error }, which the form renders above the whole thing --
+    // correct words, thirteen fields, and no indication which one to change.
+    const registration = page.getByLabel(/registration/i);
+
+    // The field itself is marked invalid, and the message sits inside that
+    // field's own form-item -- not in a banner above the form. That placement
+    // is the whole of AC-15: the words were already right when the error came
+    // back as { error }, and a reader still had thirteen boxes to search.
+    await expect(registration).toHaveAttribute('aria-invalid', 'true');
+
+    const field = page
+      .locator('[data-slot="form-item"]')
+      .filter({ has: page.getByLabel(/registration/i) });
+
+    await expect(field.locator('[data-slot="form-message"]')).toContainText(/already exists/i);
+
+    // Still on the form, nothing saved.
     await expect(page).toHaveURL(/\/app\/vehicles\/new$/);
   });
 

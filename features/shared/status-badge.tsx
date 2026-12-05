@@ -6,7 +6,14 @@ import type { AlertLevel, VehicleStatus } from '@/lib/db';
 /**
  * Status and alert-level badges.
  *
- * Change 002-vehicles-documents-detail / T9. Spec FR-05, FR-25. Decision D4.
+ * Change 002-vehicles-documents-detail / T9. Spec FR-05, FR-25, AC-17.
+ * Decision D4.
+ *
+ * In features/shared/ rather than features/vehicles/ because the alerts
+ * section needs it too, and a module reaching into another module's
+ * components is the coupling D6 exists to prevent: change 005 owns alerts and
+ * must be able to change that folder without touching the vehicle module.
+ * Anything two modules both render belongs here.
  *
  * CLAUDE.md UI rules: "Status colours: green ok, amber upcoming/due, red
  * overdue/broken" and "no custom colour hex in components". Change 001 put
@@ -45,6 +52,35 @@ const VEHICLE_TONE: Record<VehicleStatus, Tone> = {
   inactive: 'inactive',
 };
 
+/**
+ * Which tone and which words a badge spends, as data.
+ *
+ * Separated from the JSX so decision D4 -- the one rule on this screen whose
+ * failure is silent and expensive -- can be asserted without a DOM. Rendering
+ * a null level green rather than grey would look entirely correct in a
+ * screenshot, and the seed gives every one of the 50 vehicles an open alert,
+ * so the grey path is not reachable from the live project at all (spec AC-10).
+ * A pure function is reachable from anywhere.
+ */
+export function alertBadge(
+  level: AlertLevel | null,
+  unrecordedLabel?: string
+): { tone: Tone; label: string } {
+  // Not "no alerts" -- "nothing has looked". See the note on AlertLevelBadge.
+  if (level === null) {
+    return {
+      tone: 'inactive',
+      label: unrecordedLabel ?? strings.vehicles.detail.notEvaluated,
+    };
+  }
+
+  return { tone: ALERT_TONE[level], label: strings.alertLevel[level] };
+}
+
+export function vehicleBadge(status: VehicleStatus): { tone: Tone; label: string } {
+  return { tone: VEHICLE_TONE[status], label: strings.vehicleStatus[status] };
+}
+
 export function VehicleStatusBadge({
   status,
   className,
@@ -52,11 +88,8 @@ export function VehicleStatusBadge({
   status: VehicleStatus;
   className?: string;
 }) {
-  return (
-    <Badge className={cn(TONE[VEHICLE_TONE[status]], className)}>
-      {strings.vehicleStatus[status]}
-    </Badge>
-  );
+  const { tone, label } = vehicleBadge(status);
+  return <Badge className={cn(TONE[tone], className)}>{label}</Badge>;
 }
 
 /**
@@ -79,17 +112,6 @@ export function AlertLevelBadge({
   unrecordedLabel?: string;
   className?: string;
 }) {
-  if (level === null) {
-    return (
-      <Badge className={cn(TONE.inactive, className)}>
-        {unrecordedLabel ?? strings.vehicles.detail.notEvaluated}
-      </Badge>
-    );
-  }
-
-  return (
-    <Badge className={cn(TONE[ALERT_TONE[level]], className)}>
-      {strings.alertLevel[level]}
-    </Badge>
-  );
+  const { tone, label } = alertBadge(level, unrecordedLabel);
+  return <Badge className={cn(TONE[tone], className)}>{label}</Badge>;
 }

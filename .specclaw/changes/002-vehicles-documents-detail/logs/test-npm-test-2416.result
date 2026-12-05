@@ -1,0 +1,7 @@
+exit=0
+duration_s=9
+log=.specclaw/changes/002-vehicles-documents-detail/logs/test-npm-test-2416.log
+head=5b34358a40c841cbcc19d654168394a24423fb03
+dirty=true
+cmd=npm test
+interrupted=false

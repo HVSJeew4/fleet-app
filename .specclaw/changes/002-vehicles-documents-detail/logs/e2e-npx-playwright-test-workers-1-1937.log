@@ -1,0 +1,57 @@
+
+Running 25 tests using 1 worker
+
+  ok  1 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › owner lands on the console (11.8s)
+  ok  2 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › fleet manager lands on the console (6.1s)
+  ok  3 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › editor lands on the console (5.7s)
+  ok  4 [console] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app (5.8s)
+  ok  5 [console] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35) (8.6s)
+  ok  6 [console] › tests\e2e\auth-routing.spec.ts:72:3 › role routing (AC-D3) › console user asking for the driver app is sent to the console (FR-35) (8.5s)
+  ok  7 [console] › tests\e2e\auth-routing.spec.ts:82:3 › unauthenticated access › a protected page redirects to login and remembers where it was going (3.5s)
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+  ok  8 [console] › tests\e2e\vehicles.spec.ts:56:3 › vehicle list (AC-7, AC-8) › the fleet manager sees the fleet and can filter it (11.7s)
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+  ok  9 [console] › tests\e2e\vehicles.spec.ts:75:3 › vehicle list (AC-7, AC-8) › every console role may read the list (20.7s)
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+  ok 10 [console] › tests\e2e\vehicles.spec.ts:86:3 › vehicle detail (AC-9, AC-10) › the detail page is the hub and names every history section (18.8s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '1372042453'
+[WebServer] }
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+  ok 11 [console] › tests\e2e\vehicles.spec.ts:107:3 › vehicle detail (AC-9, AC-10) › a section that is empty says so, and is not blank (13.8s)
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+  ok 12 [console] › tests\e2e\vehicles.spec.ts:121:3 › documents (AC-13) › a renewal adds a document and keeps the one it replaced (16.8s)
+  ok 13 [console] › tests\e2e\vehicles.spec.ts:147:3 › write permissions (AC-11, AC-12) › a driver cannot reach the vehicle console at all (9.2s)
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+  ok 14 [console] › tests\e2e\vehicles.spec.ts:155:3 › write permissions (AC-11, AC-12) › the owner may add a vehicle (10.5s)
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+  ok 15 [console] › tests\e2e\vehicles.spec.ts:161:3 › write permissions (AC-11, AC-12) › no role is offered a way to delete a vehicle (36.3s)
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+  ok 16 [console] › tests\e2e\vehicles.spec.ts:176:3 › write permissions (AC-11, AC-12) › retirement is offered instead, and explains itself (15.0s)
+  ok 17 [console] › tests\e2e\vehicles.spec.ts:186:3 › validation (AC-14) › the form refuses a vehicle with no registration (10.9s)
+  ok 18 [console] › tests\e2e\vehicles.spec.ts:197:3 › validation (AC-14) › the form refuses a negative odometer reading (9.5s)
+  ok 19 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › owner lands on the console (11.6s)
+  ok 20 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › fleet manager lands on the console (7.3s)
+  ok 21 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › editor lands on the console (6.8s)
+  ok 22 [driver] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app (7.2s)
+  ok 23 [driver] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35) (10.1s)
+  ok 24 [driver] › tests\e2e\auth-routing.spec.ts:72:3 › role routing (AC-D3) › console user asking for the driver app is sent to the console (FR-35) (9.6s)
+  ok 25 [driver] › tests\e2e\auth-routing.spec.ts:82:3 › unauthenticated access › a protected page redirects to login and remembers where it was going (4.6s)
+
+  25 passed (5.0m)

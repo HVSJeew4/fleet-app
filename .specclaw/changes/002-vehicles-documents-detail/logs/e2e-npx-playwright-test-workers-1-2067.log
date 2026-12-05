@@ -1,0 +1,765 @@
+
+Running 25 tests using 1 worker
+
+  ok  1 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › owner lands on the console (13.4s)
+  ok  2 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › fleet manager lands on the console (6.7s)
+  ok  3 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › editor lands on the console (6.7s)
+  x   4 [console] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app (8.1s)
+  x   5 [console] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35) (6ms)
+  ok  6 [console] › tests\e2e\auth-routing.spec.ts:72:3 › role routing (AC-D3) › console user asking for the driver app is sent to the console (FR-35) (23.7s)
+  ok  7 [console] › tests\e2e\auth-routing.spec.ts:82:3 › unauthenticated access › a protected page redirects to login and remembers where it was going (5.4s)
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+  ok  8 [console] › tests\e2e\vehicles.spec.ts:56:3 › vehicle list (AC-7, AC-8) › the fleet manager sees the fleet and can filter it (10.1s)
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+  ok  9 [console] › tests\e2e\vehicles.spec.ts:75:3 › vehicle list (AC-7, AC-8) › every console role may read the list (23.5s)
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+  ok 10 [console] › tests\e2e\vehicles.spec.ts:86:3 › vehicle detail (AC-9, AC-10) › the detail page is the hub and names every history section (10.8s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '1372042453'
+[WebServer] }
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '1372042453'
+[WebServer] }
+  ok 11 [console] › tests\e2e\vehicles.spec.ts:107:3 › vehicle detail (AC-9, AC-10) › a section that is empty says so, and is not blank (9.4s)
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+  ok 12 [console] › tests\e2e\vehicles.spec.ts:121:3 › documents (AC-13) › a renewal adds a document and keeps the one it replaced (12.5s)
+  ok 13 [console] › tests\e2e\vehicles.spec.ts:147:3 › write permissions (AC-11, AC-12) › a driver cannot reach the vehicle console at all (6.2s)
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+  ok 14 [console] › tests\e2e\vehicles.spec.ts:155:3 › write permissions (AC-11, AC-12) › the owner may add a vehicle (8.5s)
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '1372042453'
+[WebServer] }
+[WebServer] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered
+[WebServer] ⨯ ./features/vehicles/components/vehicle-table.tsx:36:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]   34 | import type { VehicleStatus, VehicleSummaryRow } from '@/lib/db';
+[WebServer]   35 |
+[WebServer] > 36 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   37 |
+[WebServer]   38 | /**
+[WebServer]   39 |  * The fleet, as a table.
+[WebServer] 
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-table.tsx
+[WebServer]     ./app/app/vehicles/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/vehicles/components/vehicle-table.tsx:36:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]   34 | import type { VehicleStatus, VehicleSummaryRow } from '@/lib/db';
+[WebServer]   35 |
+[WebServer] > 36 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   37 |
+[WebServer]   38 | /**
+[WebServer]   39 |  * The fleet, as a table.
+[WebServer] 
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-table.tsx
+[WebServer]     ./app/app/vehicles/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/vehicles/components/vehicle-table.tsx:36:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]   34 | import type { VehicleStatus, VehicleSummaryRow } from '@/lib/db';
+[WebServer]   35 |
+[WebServer] > 36 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   37 |
+[WebServer]   38 | /**
+[WebServer]   39 |  * The fleet, as a table.
+[WebServer] 
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-table.tsx
+[WebServer]     ./app/app/vehicles/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/vehicles/components/vehicle-table.tsx:36:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]   34 | import type { VehicleStatus, VehicleSummaryRow } from '@/lib/db';
+[WebServer]   35 |
+[WebServer] > 36 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   37 |
+[WebServer]   38 | /**
+[WebServer]   39 |  * The fleet, as a table.
+[WebServer] 
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-table.tsx
+[WebServer]     ./app/app/vehicles/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/vehicles/components/vehicle-table.tsx:36:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]   34 | import type { VehicleStatus, VehicleSummaryRow } from '@/lib/db';
+[WebServer]   35 |
+[WebServer] > 36 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   37 |
+[WebServer]   38 | /**
+[WebServer]   39 |  * The fleet, as a table.
+[WebServer] 
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-table.tsx
+[WebServer]     ./app/app/vehicles/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/vehicles/components/vehicle-table.tsx:36:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]   34 | import type { VehicleStatus, VehicleSummaryRow } from '@/lib/db';
+[WebServer]   35 |
+[WebServer] > 36 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   37 |
+[WebServer]   38 | /**
+[WebServer]   39 |  * The fleet, as a table.
+[WebServer] 
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-table.tsx
+[WebServer]     ./app/app/vehicles/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/vehicles/components/vehicle-header.tsx:10:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]    8 |
+[WebServer]    9 | import { setVehicleActive } from '../actions';
+[WebServer] > 10 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   11 |
+[WebServer]   12 | /**
+[WebServer]   13 |  * The top of the vehicle detail page.
+[WebServer] 
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-header.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/vehicles/components/vehicle-header.tsx:10:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]    8 |
+[WebServer]    9 | import { setVehicleActive } from '../actions';
+[WebServer] > 10 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   11 |
+[WebServer]   12 | /**
+[WebServer]   13 |  * The top of the vehicle detail page.
+[WebServer] 
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-header.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/vehicles/components/vehicle-header.tsx:10:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]    8 |
+[WebServer]    9 | import { setVehicleActive } from '../actions';
+[WebServer] > 10 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   11 |
+[WebServer]   12 | /**
+[WebServer]   13 |  * The top of the vehicle detail page.
+[WebServer] 
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-header.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/alerts/components/alerts-section.tsx:1:1
+[WebServer] Error: Module not found: Can't resolve '@/features/vehicles/components/status-badge'
+[WebServer] > 1 | import { AlertLevelBadge } from '@/features/vehicles/components/status-badge';
+[WebServer]     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   2 | import { Section } from '@/features/shared/section';
+[WebServer]   3 | import { strings } from '@/lib/strings';
+[WebServer]   4 | import { formatDate } from '@/lib/utils';
+[WebServer] 
+[WebServer] Import map: aliased to relative './features/vehicles/components/status-badge' inside of [project]/
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/alerts/components/alerts-section.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/alerts/components/alerts-section.tsx:1:1
+[WebServer] Error: Module not found: Can't resolve '@/features/vehicles/components/status-badge'
+[WebServer] > 1 | import { AlertLevelBadge } from '@/features/vehicles/components/status-badge';
+[WebServer]     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   2 | import { Section } from '@/features/shared/section';
+[WebServer]   3 | import { strings } from '@/lib/strings';
+[WebServer]   4 | import { formatDate } from '@/lib/utils';
+[WebServer] 
+[WebServer] Import map: aliased to relative './features/vehicles/components/status-badge' inside of [project]/
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/alerts/components/alerts-section.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/vehicles/documents/components/document-list.tsx:1:1
+[WebServer] Error: Module not found: Can't resolve '@/features/vehicles/components/status-badge'
+[WebServer] > 1 | import { AlertLevelBadge } from '@/features/vehicles/components/status-badge';
+[WebServer]     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   2 | import { strings } from '@/lib/strings';
+[WebServer]   3 | import { formatDate } from '@/lib/utils';
+[WebServer]   4 | import type { VehicleDocumentRow } from '@/lib/db';
+[WebServer] 
+[WebServer] Import map: aliased to relative './features/vehicles/components/status-badge' inside of [project]/
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/documents/components/document-list.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/vehicles/documents/components/document-list.tsx:1:1
+[WebServer] Error: Module not found: Can't resolve '@/features/vehicles/components/status-badge'
+[WebServer] > 1 | import { AlertLevelBadge } from '@/features/vehicles/components/status-badge';
+[WebServer]     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   2 | import { strings } from '@/lib/strings';
+[WebServer]   3 | import { formatDate } from '@/lib/utils';
+[WebServer]   4 | import type { VehicleDocumentRow } from '@/lib/db';
+[WebServer] 
+[WebServer] Import map: aliased to relative './features/vehicles/components/status-badge' inside of [project]/
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/documents/components/document-list.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] [browser] ./features/vehicles/components/vehicle-table.tsx:36:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]   34 | import type { VehicleStatus, VehicleSummaryRow } from '@/lib/db';
+[WebServer]   35 |
+[WebServer] > 36 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   37 |
+[WebServer]   38 | /**
+[WebServer]   39 |  * The fleet, as a table.
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-table.tsx
+[WebServer]     ./app/app/vehicles/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found 
+[WebServer] [browser] ./features/vehicles/components/vehicle-header.tsx:10:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]    8 |
+[WebServer]    9 | import { setVehicleActive } from '../actions';
+[WebServer] > 10 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   11 |
+[WebServer]   12 | /**
+[WebServer]   13 |  * The top of the vehicle detail page.
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-header.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found 
+[WebServer] [browser] ./features/alerts/components/alerts-section.tsx:1:1
+[WebServer] Error: Module not found: Can't resolve '@/features/vehicles/components/status-badge'
+[WebServer] > 1 | import { AlertLevelBadge } from '@/features/vehicles/components/status-badge';
+[WebServer]     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   2 | import { Section } from '@/features/shared/section';
+[WebServer]   3 | import { strings } from '@/lib/strings';
+[WebServer]   4 | import { formatDate } from '@/lib/utils';
+[WebServer] 
+[WebServer] Import map: aliased to relative './features/vehicles/components/status-badge' inside of [project]/
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/alerts/components/alerts-section.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found 
+[WebServer] [browser] ./features/vehicles/documents/components/document-list.tsx:1:1
+[WebServer] Error: Module not found: Can't resolve '@/features/vehicles/components/status-badge'
+[WebServer] > 1 | import { AlertLevelBadge } from '@/features/vehicles/components/status-badge';
+[WebServer]     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   2 | import { strings } from '@/lib/strings';
+[WebServer]   3 | import { formatDate } from '@/lib/utils';
+[WebServer]   4 | import type { VehicleDocumentRow } from '@/lib/db';
+[WebServer] 
+[WebServer] Import map: aliased to relative './features/vehicles/components/status-badge' inside of [project]/
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/documents/components/document-list.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found 
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+[WebServer] ⨯ ./features/vehicles/components/vehicle-header.tsx:10:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]    8 |
+[WebServer]    9 | import { setVehicleActive } from '../actions';
+[WebServer] > 10 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   11 |
+[WebServer]   12 | /**
+[WebServer]   13 |  * The top of the vehicle detail page.
+[WebServer] 
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-header.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/vehicles/components/vehicle-header.tsx:10:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]    8 |
+[WebServer]    9 | import { setVehicleActive } from '../actions';
+[WebServer] > 10 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   11 |
+[WebServer]   12 | /**
+[WebServer]   13 |  * The top of the vehicle detail page.
+[WebServer] 
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-header.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/vehicles/components/vehicle-header.tsx:10:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]    8 |
+[WebServer]    9 | import { setVehicleActive } from '../actions';
+[WebServer] > 10 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   11 |
+[WebServer]   12 | /**
+[WebServer]   13 |  * The top of the vehicle detail page.
+[WebServer] 
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-header.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/vehicles/documents/components/document-list.tsx:1:1
+[WebServer] Error: Module not found: Can't resolve '@/features/vehicles/components/status-badge'
+[WebServer] > 1 | import { AlertLevelBadge } from '@/features/vehicles/components/status-badge';
+[WebServer]     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   2 | import { strings } from '@/lib/strings';
+[WebServer]   3 | import { formatDate } from '@/lib/utils';
+[WebServer]   4 | import type { VehicleDocumentRow } from '@/lib/db';
+[WebServer] 
+[WebServer] Import map: aliased to relative './features/vehicles/components/status-badge' inside of [project]/
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/documents/components/document-list.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/vehicles/documents/components/document-list.tsx:1:1
+[WebServer] Error: Module not found: Can't resolve '@/features/vehicles/components/status-badge'
+[WebServer] > 1 | import { AlertLevelBadge } from '@/features/vehicles/components/status-badge';
+[WebServer]     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   2 | import { strings } from '@/lib/strings';
+[WebServer]   3 | import { formatDate } from '@/lib/utils';
+[WebServer]   4 | import type { VehicleDocumentRow } from '@/lib/db';
+[WebServer] 
+[WebServer] Import map: aliased to relative './features/vehicles/components/status-badge' inside of [project]/
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/documents/components/document-list.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/vehicles/components/vehicle-table.tsx:36:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]   34 | import type { VehicleStatus, VehicleSummaryRow } from '@/lib/db';
+[WebServer]   35 |
+[WebServer] > 36 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   37 |
+[WebServer]   38 | /**
+[WebServer]   39 |  * The fleet, as a table.
+[WebServer] 
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-table.tsx
+[WebServer]     ./app/app/vehicles/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] [browser] ./features/vehicles/components/vehicle-table.tsx:36:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]   34 | import type { VehicleStatus, VehicleSummaryRow } from '@/lib/db';
+[WebServer]   35 |
+[WebServer] > 36 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   37 |
+[WebServer]   38 | /**
+[WebServer]   39 |  * The fleet, as a table.
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-table.tsx
+[WebServer]     ./app/app/vehicles/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found 
+[WebServer] [browser] ./features/vehicles/components/vehicle-header.tsx:10:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]    8 |
+[WebServer]    9 | import { setVehicleActive } from '../actions';
+[WebServer] > 10 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   11 |
+[WebServer]   12 | /**
+[WebServer]   13 |  * The top of the vehicle detail page.
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-header.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found 
+[WebServer] [browser] ./features/vehicles/documents/components/document-list.tsx:1:1
+[WebServer] Error: Module not found: Can't resolve '@/features/vehicles/components/status-badge'
+[WebServer] > 1 | import { AlertLevelBadge } from '@/features/vehicles/components/status-badge';
+[WebServer]     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   2 | import { strings } from '@/lib/strings';
+[WebServer]   3 | import { formatDate } from '@/lib/utils';
+[WebServer]   4 | import type { VehicleDocumentRow } from '@/lib/db';
+[WebServer] 
+[WebServer] Import map: aliased to relative './features/vehicles/components/status-badge' inside of [project]/
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/documents/components/document-list.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found 
+[WebServer] [browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+[WebServer] 
+[WebServer] - A server/client branch `if (typeof window !== 'undefined')`.
+[WebServer] - Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+[WebServer] - Date formatting in a user's locale which doesn't match the server.
+[WebServer] - External changing data without sending a snapshot of it along with the HTML.
+[WebServer] - Invalid HTML tag nesting.
+[WebServer] 
+[WebServer] It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+[WebServer] 
+[WebServer] https://react.dev/link/hydration-mismatch
+[WebServer] 
+[WebServer]   ...
+[WebServer]     <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+[WebServer]       <AppDevOverlayErrorBoundary globalError={[...]}>
+[WebServer]         <ReplaySsrOnlyErrors>
+[WebServer]         <DevRootHTTPAccessFallbackBoundary>
+[WebServer]           <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+[WebServer]             <HTTPAccessFallbackErrorBoundary pathname="/app/vehicles" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+[WebServer]               <RedirectBoundary>
+[WebServer]                 <RedirectErrorBoundary router={{...}}>
+[WebServer]                   <Head>
+[WebServer]                   <__next_root_layout_boundary__>
+[WebServer]                     <SegmentViewNode type="layout" pagePath="layout.tsx">
+[WebServer]                       <SegmentTrieNode>
+[WebServer]                       <link>
+[WebServer]                       <script>
+[WebServer]                       <RootLayout>
+[WebServer]                         <html lang="en" suppressHydrationWarning={true}>
+[WebServer]                           <body
+[WebServer]                             className="min-h-dvh bg-background text-foreground antialiased"
+[WebServer] -                           style={{overflow-x:"hidden",overflow-y:"hidden"}}
+[WebServer]                           >
+[WebServer]                   ...
+[WebServer]  
+[WebServer] ⨯ ./features/vehicles/documents/components/document-list.tsx:1:1
+[WebServer] Error: Module not found: Can't resolve '@/features/vehicles/components/status-badge'
+[WebServer] > 1 | import { AlertLevelBadge } from '@/features/vehicles/components/status-badge';
+[WebServer]     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   2 | import { strings } from '@/lib/strings';
+[WebServer]   3 | import { formatDate } from '@/lib/utils';
+[WebServer]   4 | import type { VehicleDocumentRow } from '@/lib/db';
+[WebServer] 
+[WebServer] Import map: aliased to relative './features/vehicles/components/status-badge' inside of [project]/
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/documents/components/document-list.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] ⨯ ./features/vehicles/documents/components/document-list.tsx:1:1
+[WebServer] Error: Module not found: Can't resolve '@/features/vehicles/components/status-badge'
+[WebServer] > 1 | import { AlertLevelBadge } from '@/features/vehicles/components/status-badge';
+[WebServer]     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   2 | import { strings } from '@/lib/strings';
+[WebServer]   3 | import { formatDate } from '@/lib/utils';
+[WebServer]   4 | import type { VehicleDocumentRow } from '@/lib/db';
+[WebServer] 
+[WebServer] Import map: aliased to relative './features/vehicles/components/status-badge' inside of [project]/
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/documents/components/document-list.tsx
+[WebServer]     ./app/app/vehicles/[id]/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer] [browser] sortFn 'alphanumeric' (auto) for column 'registration_no' is not registered (features/vehicles/components/vehicle-table.tsx:247:20)
+[WebServer] [browser] Uncaught Error: ./features/vehicles/components/vehicle-table.tsx:36:1
+[WebServer] Error: Module not found: Can't resolve './status-badge'
+[WebServer]   34 | import type { VehicleStatus, VehicleSummaryRow } from '@/lib/db';
+[WebServer]   35 |
+[WebServer] > 36 | import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+[WebServer]      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   37 |
+[WebServer]   38 | /**
+[WebServer]   39 |  * The fleet, as a table.
+[WebServer] 
+[WebServer] 
+[WebServer] 
+[WebServer] Import trace:
+[WebServer]   Server Component:
+[WebServer]     ./features/vehicles/components/vehicle-table.tsx
+[WebServer]     ./app/app/vehicles/page.tsx
+[WebServer] 
+[WebServer] https://nextjs.org/docs/messages/module-not-found
+[WebServer] 
+[WebServer] 
+[WebServer]     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+[WebServer]     at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+  x  15 [console] › tests\e2e\vehicles.spec.ts:161:3 › write permissions (AC-11, AC-12) › no role is offered a way to delete a vehicle (19.7s)
+  x  16 [console] › tests\e2e\vehicles.spec.ts:176:3 › write permissions (AC-11, AC-12) › retirement is offered instead, and explains itself (0ms)
+  x  17 [console] › tests\e2e\vehicles.spec.ts:186:3 › validation (AC-14) › the form refuses a vehicle with no registration (0ms)
+  x  18 [console] › tests\e2e\vehicles.spec.ts:197:3 › validation (AC-14) › the form refuses a negative odometer reading (0ms)
+  x  19 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › owner lands on the console (0ms)
+  x  20 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › fleet manager lands on the console (0ms)
+  x  21 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › editor lands on the console (0ms)
+  x  22 [driver] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app (0ms)
+  x  23 [driver] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35) (0ms)
+  x  24 [driver] › tests\e2e\auth-routing.spec.ts:72:3 › role routing (AC-D3) › console user asking for the driver app is sent to the console (FR-35) (0ms)
+  x  25 [driver] › tests\e2e\auth-routing.spec.ts:82:3 › unauthenticated access › a protected page redirects to login and remembers where it was going (0ms)
+
+
+  1) [console] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app 
+
+    Error: page.goto: net::ERR_NETWORK_IO_SUSPENDED at http://localhost:3000/login
+    Call log:
+      - navigating to "http://localhost:3000/login", waiting until "load"
+
+
+      37 |
+      38 | async function signIn(page: Page, email: string): Promise<void> {
+    > 39 |   await page.goto('/login');
+         |              ^
+      40 |   await page.locator('#email').fill(email);
+      41 |   await page.locator('#password').fill(PASSWORD as string);
+      42 |   await page.getByRole('button', { name: /sign in/i }).click();
+        at signIn (C:\My Files\Cluade\Fleet\tests\e2e\auth-routing.spec.ts:39:14)
+        at C:\My Files\Cluade\Fleet\tests\e2e\auth-routing.spec.ts:62:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\auth-routing-role-routing--7365a-ver-lands-on-the-driver-app-console\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\auth-routing-role-routing--7365a-ver-lands-on-the-driver-app-console\error-context.md
+
+  2) [console] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35) 
+
+    TimeoutError: browserType.launch: Timeout 180000ms exceeded.
+    Call log:
+      - <launching> C:\Users\SubhashJeewanthaBIST\AppData\Local\ms-playwright\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\SUBHAS~1\AppData\Local\Temp\playwright_chromiumdev_profile-uh4cCy --remote-debugging-pipe --no-startup-window
+      - <launched> pid=34092
+
+
+    Error Context: test-results\auth-routing-role-routing--1d35d-nt-to-the-driver-app-FR-35--console\error-context.md
+
+  3) [console] › tests\e2e\vehicles.spec.ts:161:3 › write permissions (AC-11, AC-12) › no role is offered a way to delete a vehicle 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('tbody a').first()
+    Expected: visible
+    Received: undefined
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('tbody a').first() with timeout 5000ms
+      - waiting for locator('tbody a').first()
+
+
+      44 |   await page.goto('/app/vehicles');
+      45 |   const firstLink = page.locator('tbody a').first();
+    > 46 |   await expect(firstLink).toBeVisible();
+         |                           ^
+      47 |
+      48 |   const registration = (await firstLink.textContent())?.trim() ?? '';
+      49 |   await firstLink.click();
+        at openFirstVehicle (C:\My Files\Cluade\Fleet\tests\e2e\vehicles.spec.ts:46:27)
+        at C:\My Files\Cluade\Fleet\tests\e2e\vehicles.spec.ts:167:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\vehicles-write-permissions-bf1ca-d-a-way-to-delete-a-vehicle-console\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\vehicles-write-permissions-bf1ca-d-a-way-to-delete-a-vehicle-console\error-context.md
+
+  4) [console] › tests\e2e\vehicles.spec.ts:176:3 › write permissions (AC-11, AC-12) › retirement is offered instead, and explains itself 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  5) [console] › tests\e2e\vehicles.spec.ts:186:3 › validation (AC-14) › the form refuses a vehicle with no registration 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  6) [console] › tests\e2e\vehicles.spec.ts:197:3 › validation (AC-14) › the form refuses a negative odometer reading 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  7) [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › owner lands on the console 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  8) [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › fleet manager lands on the console 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  9) [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › editor lands on the console 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  10) [driver] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  11) [driver] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  12) [driver] › tests\e2e\auth-routing.spec.ts:72:3 › role routing (AC-D3) › console user asking for the driver app is sent to the console (FR-35) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  13) [driver] › tests\e2e\auth-routing.spec.ts:82:3 › unauthenticated access › a protected page redirects to login and remembers where it was going 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  13 failed
+    [console] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app 
+    [console] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35) 
+    [console] › tests\e2e\vehicles.spec.ts:161:3 › write permissions (AC-11, AC-12) › no role is offered a way to delete a vehicle 
+    [console] › tests\e2e\vehicles.spec.ts:176:3 › write permissions (AC-11, AC-12) › retirement is offered instead, and explains itself 
+    [console] › tests\e2e\vehicles.spec.ts:186:3 › validation (AC-14) › the form refuses a vehicle with no registration 
+    [console] › tests\e2e\vehicles.spec.ts:197:3 › validation (AC-14) › the form refuses a negative odometer reading 
+    [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › owner lands on the console 
+    [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › fleet manager lands on the console 
+    [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › editor lands on the console 
+    [driver] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app 
+    [driver] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35) 
+    [driver] › tests\e2e\auth-routing.spec.ts:72:3 › role routing (AC-D3) › console user asking for the driver app is sent to the console (FR-35) 
+    [driver] › tests\e2e\auth-routing.spec.ts:82:3 › unauthenticated access › a protected page redirects to login and remembers where it was going 
+  12 passed (3.1h)

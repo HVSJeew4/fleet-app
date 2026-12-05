@@ -1,0 +1,30 @@
+
+Running 25 tests using 1 worker
+
+  -   1 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › owner lands on the console
+  -   2 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › fleet manager lands on the console
+  -   3 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › editor lands on the console
+  -   4 [console] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app
+  -   5 [console] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35)
+  -   6 [console] › tests\e2e\auth-routing.spec.ts:72:3 › role routing (AC-D3) › console user asking for the driver app is sent to the console (FR-35)
+  -   7 [console] › tests\e2e\auth-routing.spec.ts:82:3 › unauthenticated access › a protected page redirects to login and remembers where it was going
+  -   8 [console] › tests\e2e\vehicles.spec.ts:56:3 › vehicle list (AC-7, AC-8) › the fleet manager sees the fleet and can filter it
+  -   9 [console] › tests\e2e\vehicles.spec.ts:75:3 › vehicle list (AC-7, AC-8) › every console role may read the list
+  -  10 [console] › tests\e2e\vehicles.spec.ts:86:3 › vehicle detail (AC-9, AC-10) › the detail page is the hub and names every history section
+  -  11 [console] › tests\e2e\vehicles.spec.ts:107:3 › vehicle detail (AC-9, AC-10) › a section that is empty says so, and is not blank
+  -  12 [console] › tests\e2e\vehicles.spec.ts:121:3 › documents (AC-13) › a renewal adds a document and keeps the one it replaced
+  -  13 [console] › tests\e2e\vehicles.spec.ts:147:3 › write permissions (AC-11, AC-12) › a driver cannot reach the vehicle console at all
+  -  14 [console] › tests\e2e\vehicles.spec.ts:155:3 › write permissions (AC-11, AC-12) › the owner may add a vehicle
+  -  15 [console] › tests\e2e\vehicles.spec.ts:161:3 › write permissions (AC-11, AC-12) › no role is offered a way to delete a vehicle
+  -  16 [console] › tests\e2e\vehicles.spec.ts:176:3 › write permissions (AC-11, AC-12) › retirement is offered instead, and explains itself
+  -  17 [console] › tests\e2e\vehicles.spec.ts:186:3 › validation (AC-14) › the form refuses a vehicle with no registration
+  -  18 [console] › tests\e2e\vehicles.spec.ts:197:3 › validation (AC-14) › the form refuses a negative odometer reading
+  -  19 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › owner lands on the console
+  -  20 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › fleet manager lands on the console
+  -  21 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › editor lands on the console
+  -  22 [driver] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app
+  -  23 [driver] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35)
+  -  24 [driver] › tests\e2e\auth-routing.spec.ts:72:3 › role routing (AC-D3) › console user asking for the driver app is sent to the console (FR-35)
+  -  25 [driver] › tests\e2e\auth-routing.spec.ts:82:3 › unauthenticated access › a protected page redirects to login and remembers where it was going
+
+  25 skipped

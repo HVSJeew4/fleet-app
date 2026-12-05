@@ -269,6 +269,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "maintenance_parts_maintenance_record_id_fkey"
+            columns: ["maintenance_record_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_parts_used"
+            referencedColumns: ["maintenance_record_id"]
+          },
+          {
             foreignKeyName: "maintenance_parts_part_id_fkey"
             columns: ["part_id"]
             isOneToOne: false
@@ -752,6 +759,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "stock_movements_maintenance_record_id_fkey"
+            columns: ["maintenance_record_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_parts_used"
+            referencedColumns: ["maintenance_record_id"]
+          },
+          {
             foreignKeyName: "stock_movements_part_id_fkey"
             columns: ["part_id"]
             isOneToOne: false
@@ -1139,6 +1153,41 @@ export type Database = {
           },
           {
             foreignKeyName: "vehicle_documents_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      v_vehicle_parts_used: {
+        Row: {
+          created_at: string | null
+          date: string | null
+          id: string | null
+          line_total: number | null
+          maintenance_record_id: string | null
+          part_name: string | null
+          part_no: string | null
+          quantity: number | null
+          record_type:
+            | Database["public"]["Enums"]["maintenance_record_type"]
+            | null
+          unit: string | null
+          unit_cost: number | null
+          vehicle_id: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "maintenance_records_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_summary"
+            referencedColumns: ["vehicle_id"]
+          },
+          {
+            foreignKeyName: "maintenance_records_vehicle_id_fkey"
             columns: ["vehicle_id"]
             isOneToOne: false
             referencedRelation: "vehicles"

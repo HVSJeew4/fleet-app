@@ -54,7 +54,11 @@ export default defineConfig({
       // at phone width would test a layout nobody uses -- the console is a
       // desktop screen (ARCHITECTURE 9.1) and the driver app is the one that
       // has to work on a phone.
-      testIgnore: ['**/vehicles.spec.ts'],
+      // responsive.spec.ts is AC-18, which is about the console, and it sets
+      // its own viewports -- 1280, 768 and 375. Running it here would override
+      // the Pixel 7 emulation it inherits and re-prove the console project's
+      // result under a device the criterion never mentions.
+      testIgnore: ['**/vehicles.spec.ts', '**/responsive.spec.ts'],
     },
   ],
   webServer: {

@@ -68,25 +68,35 @@ function fieldErrorsFrom(error: z.ZodError): VehicleFieldErrors {
  * Only the cases the form can actually cause are named. Everything else gets
  * the generic message: a raw Postgres string tells a reader about the schema
  * and tells them nothing about their truck.
+ *
+ * A unique violation comes back against the field that caused it, not as a
+ * banner over the form. Spec AC-15 asks for a field-level error on
+ * registration, and it is the difference between a form that points at the box
+ * to change and one that makes the reader find it: this form has thirteen
+ * fields, and two of them are unique.
  */
-function writeErrorMessage(error: { code?: string; message?: string }): string {
+function writeErrorState(error: { code?: string; message?: string }): VehicleFormState {
   // 23505 unique_violation — registration_no and vin are both unique.
   if (error.code === '23505') {
     const detail = error.message ?? '';
     if (detail.includes('registration_no')) {
-      return 'A vehicle with that registration number already exists.';
+      return {
+        fieldErrors: {
+          registration_no: 'A vehicle with that registration number already exists.',
+        },
+      };
     }
     if (detail.includes('vin')) {
-      return 'A vehicle with that VIN already exists.';
+      return { fieldErrors: { vin: 'A vehicle with that VIN already exists.' } };
     }
-    return 'That value is already used by another vehicle.';
+    return { error: 'That value is already used by another vehicle.' };
   }
 
   // 42501 insufficient_privilege — an INSERT that failed WITH CHECK. A denied
   // UPDATE does not land here; it matches no row and is handled below.
-  if (error.code === '42501') return strings.errors.notPermitted;
+  if (error.code === '42501') return { error: strings.errors.notPermitted };
 
-  return strings.errors.saveFailed;
+  return { error: strings.errors.saveFailed };
 }
 
 export async function createVehicle(
@@ -113,7 +123,7 @@ export async function createVehicle(
     .maybeSingle();
 
   if (error !== null) {
-    return { error: writeErrorMessage(error) };
+    return writeErrorState(error);
   }
 
   // RLS refused the insert without raising: no row came back.
@@ -153,7 +163,7 @@ export async function updateVehicle(
     .maybeSingle();
 
   if (error !== null) {
-    return { error: writeErrorMessage(error) };
+    return writeErrorState(error);
   }
 
   // A denied UPDATE changes zero rows and raises nothing, so "no row came
@@ -192,7 +202,14 @@ export async function setVehicleActive(formData: FormData): Promise<void> {
     .update({ status: parsed.data.active ? 'active' : 'inactive' })
     .eq('id', parsed.data.id);
 
-  if (error !== null) throw new Error(writeErrorMessage(error));
+  // This action toggles a status and touches no unique column, so the
+  // field-level branch of writeErrorState is unreachable here. Falling back to
+  // the generic message rather than asserting that keeps the failure readable
+  // if the statement ever grows.
+  if (error !== null) {
+    const state = writeErrorState(error);
+    throw new Error(state.error ?? strings.errors.saveFailed);
+  }
 
   revalidatePath(VEHICLES_PATH);
   revalidatePath(`${VEHICLES_PATH}/${parsed.data.id}`);

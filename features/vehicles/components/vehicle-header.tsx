@@ -7,7 +7,7 @@ import { formatDate } from '@/lib/utils';
 import type { VehicleRow, VehicleStatus, VehicleSummaryRow } from '@/lib/db';
 
 import { setVehicleActive } from '../actions';
-import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+import { AlertLevelBadge, VehicleStatusBadge } from '@/features/shared/status-badge';
 
 /**
  * The top of the vehicle detail page.

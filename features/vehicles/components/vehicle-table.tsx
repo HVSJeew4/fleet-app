@@ -7,7 +7,9 @@ import {
   createColumnHelper,
   createSortedRowModel,
   rowSortingFeature,
+  sortFn_alphanumeric,
   sortFn_basic,
+  sortFn_text,
   tableFeatures,
   useTable,
 } from '@tanstack/react-table';
@@ -33,7 +35,7 @@ import { strings } from '@/lib/strings';
 import { cn } from '@/lib/utils';
 import type { VehicleStatus, VehicleSummaryRow } from '@/lib/db';
 
-import { AlertLevelBadge, VehicleStatusBadge } from './status-badge';
+import { AlertLevelBadge, VehicleStatusBadge } from '@/features/shared/status-badge';
 
 /**
  * The fleet, as a table.
@@ -57,7 +59,19 @@ const ALL = '__all__';
 const features = tableFeatures({
   rowSortingFeature,
   sortedRowModel: createSortedRowModel(),
-  sortFns: { basic: sortFn_basic },
+  // v9 resolves a sort function by name from the column's value type --
+  // 'alphanumeric' for text, 'basic' for numbers -- so every name the table
+  // can reach has to be registered here. With only `basic` registered the
+  // table still sorted correctly (v9 falls back), but every text column
+  // logged `sortFn 'alphanumeric' (auto) ... is not registered` to the
+  // browser console on each render. Registering them makes the fallback
+  // deliberate rather than incidental, and leaves the console clean enough
+  // that a real warning is visible in it.
+  sortFns: {
+    alphanumeric: sortFn_alphanumeric,
+    basic: sortFn_basic,
+    text: sortFn_text,
+  },
   columnMeta: {} as { numeric?: boolean },
 });
 

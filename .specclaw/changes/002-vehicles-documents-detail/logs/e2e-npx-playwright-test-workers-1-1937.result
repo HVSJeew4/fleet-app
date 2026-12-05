@@ -1,0 +1,7 @@
+exit=0
+duration_s=309
+log=.specclaw/changes/002-vehicles-documents-detail/logs/e2e-npx-playwright-test-workers-1-1937.log
+head=0b05d47c7f9bcca1a3bda3862f251d810528de11
+dirty=true
+cmd=npx playwright test --workers=1
+interrupted=false
