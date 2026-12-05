@@ -31,7 +31,21 @@ const SIZES = [
 
 const THEMES = ['light', 'dark'] as const;
 
-const PAGES = ['/app/dashboard', '/app/vehicles'] as const;
+/**
+ * Each page names the thing that proves it has finished rendering. They differ --
+ * the dashboard is still the placeholder change 001 left, the vehicle list is
+ * a bare table, and only the detail page builds itself out of Section cards --
+ * so a single selector cannot stand for all three.
+ *
+ * The detail page is here because it is the widest thing the console renders:
+ * eight sections, a six-column figure grid and a table. If a 375px overflow
+ * exists anywhere, it is there.
+ */
+const PAGES = [
+  { path: '/app/dashboard', ready: 'main h1' },
+  { path: '/app/vehicles', ready: 'tbody tr' },
+  { path: '/app/vehicles/20000000-0000-4000-8000-000000000009', ready: '[data-slot="card"]' },
+] as const;
 
 async function signIn(page: Page): Promise<void> {
   await page.goto('/login');
@@ -57,9 +71,15 @@ for (const theme of THEMES) {
         await page.setViewportSize({ width: size.width, height: size.height });
         await signIn(page);
 
-        for (const path of PAGES) {
+        for (const { path, ready } of PAGES) {
           await page.goto(path);
-          await expect(page.locator('main')).toBeVisible();
+
+          // The sections are async server components. A width measured before
+          // they stream in is a measurement of an empty page, and an empty
+          // page never overflows -- so this test would pass without ever
+          // looking at the layout it exists to check.
+          await expect(page.locator(ready).first()).toBeVisible();
+          await page.waitForLoadState('networkidle');
 
           // A pixel or two of rounding is not a layout bug; a stray wide
           // element is tens or hundreds.

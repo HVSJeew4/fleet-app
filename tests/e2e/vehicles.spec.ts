@@ -220,6 +220,10 @@ test.describe('detail figures agree with the view (AC-8, AC-9)', () => {
     // -- so if they ever disagree, one of them is lying about this vehicle's
     // costs. This only works while the section is not truncated (AC-9); the
     // count check above is what keeps that true.
+    // evaluateAll does not retry, and the section streams in. Wait for the
+    // rows to be there before reading them.
+    await expect(maintenanceRows(page)).toHaveCount(HIGHEST_COST.maintenanceCount);
+
     const perRow = await maintenanceRows(page).evaluateAll((items) =>
       items.map((li) => {
         const cells = li.querySelectorAll('span');
@@ -236,20 +240,20 @@ test.describe('detail figures agree with the view (AC-8, AC-9)', () => {
 
   test('no history section lists more than its page size (AC-9)', async ({ page }) => {
     await signIn(page, MANAGER);
-    await openFirstVehicle(page);
+    // The vehicle with the most history, so there is something to bound. Each
+    // section is an async server component that streams in, so this waits for
+    // content before counting -- an earlier draft used a bare .count(), which
+    // does not retry, and read zero whenever it ran before the sections
+    // arrived. It passed under four workers and failed under one.
+    await page.goto(`/app/vehicles/${HIGHEST_COST.id}`);
+
+    const lists = page.locator('[data-slot="card"] ul');
+    await expect(lists).not.toHaveCount(0);
 
     // The bound is in the queries, and the seed never reaches it -- the
     // busiest vehicle has 8 maintenance records against a limit of 20. So
     // this asserts the bound holds rather than that truncation renders; the
     // truncated path is unexercised and says so in verify-report.md.
-    const lists = page.locator('[data-slot="card"] ul');
-
-    // Guard against the vacuous pass: a locator that matches nothing satisfies
-    // "every list is short" without looking at the page. An earlier draft of
-    // this test used `section ul`, and the sections are Cards, not <section>
-    // elements -- it passed against zero lists.
-    expect(await lists.count()).toBeGreaterThan(0);
-
     for (const list of await lists.all()) {
       expect(await list.locator('> li').count()).toBeLessThanOrEqual(20);
     }
