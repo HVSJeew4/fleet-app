@@ -1,10 +1,25 @@
+import process from 'node:process';
+
 import { defineConfig, devices } from '@playwright/test';
 
+// Playwright is a plain Node process, so it does not read .env.local the way
+// Next.js does. Without this, DEMO_PASSWORD had to be exported into the shell
+// on every run -- and forgetting meant all 25 specs skipped themselves and
+// Playwright exited 0, which reads as a pass everywhere that only checks the
+// exit code. A skipped suite proving nothing must not be able to look green.
+//
+// Precedence matches `node --env-file`: an exported variable still wins.
+for (const file of ['.env.local', '.env']) {
+  try {
+    process.loadEnvFile(file);
+  } catch {
+    // Absent is ordinary: CI sets real environment variables and ships neither.
+  }
+}
+
 /**
- * End-to-end tests. Change 001-foundation-auth-shell / T13.
- *
- * No specs yet: the four BRD journeys (ARCHITECTURE 12) arrive with the modules
- * they exercise. The config must still load, which is acceptance criterion AC-5.
+ * End-to-end tests. Change 001-foundation-auth-shell / T13, extended by
+ * change 002-vehicles-documents-detail / T16.
  *
  * The console and driver projects exist from the start because the two
  * experiences are tested at different viewports -- the driver app is a phone
