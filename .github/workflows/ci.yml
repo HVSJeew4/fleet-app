@@ -67,11 +67,14 @@ jobs:
       - name: RLS policy suite (AC-D2)
         run: supabase test db
 
-  # Spec AC-D3. The specs skip themselves unless DEMO_PASSWORD is set, so this
-  # job is green on a fork or a repository with no secrets and genuinely
-  # exercises the routing wherever the secret exists. Add DEMO_PASSWORD,
-  # NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY as repository
-  # secrets to switch it from skipping to running.
+  # Spec AC-D3 and change 002 AC-7..AC-14. The specs skip themselves unless
+  # DEMO_PASSWORD is set, so this job is green on a fork or a repository with
+  # no secrets and genuinely exercises the journeys wherever the secrets exist.
+  #
+  # All three must be REPOSITORY secrets (Settings -> Secrets and variables ->
+  # Actions). An *environment* secret is invisible here: it reaches only a job
+  # that declares `environment:`, and this job deliberately does not -- an
+  # approval gate on the test suite would stop CI rather than protect it.
   e2e:
     name: End-to-end journeys
     needs: [verify, database]
@@ -84,6 +87,29 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      # A half-configured secret set is the worst of both worlds: the specs
+      # stop skipping, then every sign-in fails against https://ci.invalid and
+      # the failure looks like a broken login page. Say which secret is
+      # missing instead.
+      - name: Check the secrets agree with each other
+        env:
+          DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+          SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$DEMO_PASSWORD" ]; then
+            echo "::notice::DEMO_PASSWORD is not set as a repository secret. The journeys will SKIP -- a green run here does not mean they passed."
+            exit 0
+          fi
+          missing=""
+          [ -z "$SUPABASE_URL" ] && missing="$missing NEXT_PUBLIC_SUPABASE_URL"
+          [ -z "$SUPABASE_ANON_KEY" ] && missing="$missing NEXT_PUBLIC_SUPABASE_ANON_KEY"
+          if [ -n "$missing" ]; then
+            echo "::error::DEMO_PASSWORD is set but$missing is not. The specs would run against https://ci.invalid and every sign-in would fail. Add the missing repository secret, or remove DEMO_PASSWORD to go back to skipping."
+            exit 1
+          fi
+          echo "::notice::All three secrets present -- the journeys will run against the real project."
+
       - run: npm run test:e2e
         env:
           DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
