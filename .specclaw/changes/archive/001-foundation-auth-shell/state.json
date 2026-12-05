@@ -1,6 +1,6 @@
 {
   "change": "001-foundation-auth-shell",
-  "phase": "verify",
+  "phase": "archived",
   "branch": "",
   "phases": {
     "proposal": {"status":"approved","at":"2026-12-03T18:54:44Z"},
@@ -8,6 +8,7 @@
     "design": {"status":"done","at":"2026-12-03T18:58:24Z"},
     "tasks": {"status":"done","at":"2026-12-03T18:59:22Z"},
     "build": {"status":"done","at":"2026-12-04T03:55:29Z"},
-    "verify": {"status":"done","at":"2026-12-04T03:55:35Z"}
+    "verify": {"status":"done","at":"2026-12-04T03:55:35Z"},
+    "archived": {"status":"done","at":"2026-12-05T10:07:52Z"}
   }
 }

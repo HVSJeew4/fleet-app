@@ -14,6 +14,7 @@
 | Tasks | ✅ Done |  |
 | Build | ✅ Done |  |
 | Verify | ✅ Done | Re-verified against a live database: AC-D1…AC-D6 all pass |
+| Archived | ✅ Done |  |
 
 ## Task Progress
 
