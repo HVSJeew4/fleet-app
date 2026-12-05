@@ -27,6 +27,7 @@
  * Exits non-zero if any assertion fails.
  */
 
+import './load-env.mjs';
 import { readFile } from 'node:fs/promises';
 import { readdirSync } from 'node:fs';
 import path from 'node:path';

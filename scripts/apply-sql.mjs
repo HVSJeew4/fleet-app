@@ -22,6 +22,7 @@
  * for migrations that create a type and then a table using it.
  */
 
+import './load-env.mjs';
 import { readFile } from 'node:fs/promises';
 import process from 'node:process';
 

@@ -20,6 +20,7 @@
  * Usage: SUPABASE_PROJECT_REF=<ref> SUPABASE_ACCESS_TOKEN=<token> npm run gen:types:remote
  */
 
+import './load-env.mjs';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { writeFileSync } from 'node:fs';

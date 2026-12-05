@@ -18,6 +18,7 @@
  * It is for a POC with fabricated data. Do not point it at real accounts.
  */
 
+import './load-env.mjs';
 import process from 'node:process';
 
 const token = process.env.SUPABASE_ACCESS_TOKEN;
