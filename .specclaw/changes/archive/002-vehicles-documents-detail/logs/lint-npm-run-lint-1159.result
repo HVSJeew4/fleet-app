@@ -1,0 +1,7 @@
+exit=0
+duration_s=17
+log=.specclaw/changes/002-vehicles-documents-detail/logs/lint-npm-run-lint-1159.log
+head=04e3c22a0f315693f011af34249f53941dce839f
+dirty=true
+cmd=npm run lint
+interrupted=false
