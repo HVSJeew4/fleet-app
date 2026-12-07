@@ -47,7 +47,7 @@ verdict rather than a louder one.
 
 - ✅ **AC-1:** `npm run lint` — zero errors and warnings — Lint output is `> eslint .` with no findings.
 - ✅ **AC-2:** `npm run typecheck` — zero errors — closed after the report was first written. `collect` does not run this command, so the payload had no evidence for it; the verifier correctly declined to infer it from the build's TypeScript step. Run directly: `> tsc --noEmit`, no diagnostics, exit 0.
-- ✅ **AC-3:** `npm test` — all unit tests pass, including new schema tests — `Tests  140 passed (140)`. New schema tests exist: `features/vehicles/schema.test.ts`, `features/vehicles/documents/schema.test.ts`.
+- ✅ **AC-3:** `npm test` — all unit tests pass, including new schema tests — `Tests  146 passed (146)` at the final HEAD (140 when the report was first written, plus the six AC-11 tests). New schema tests exist: `features/vehicles/schema.test.ts`, `features/vehicles/documents/schema.test.ts`.
 - ✅ **AC-4:** `npm run build` — no errors, no warnings — `✓ Compiled successfully`, `Finished TypeScript`, all four vehicle routes built, no warning lines.
 - ✅ **AC-5:** `npm run db:test` — RLS suite passes including new 0009/0010 tests — `passed 101   failed 0`, including `070_rls_vehicle_delete` (14) and `080_current_documents` (20). Supplied outside the collect payload.
 - ✅ **AC-6:** `npm run test:e2e` — all Playwright journeys pass — `37 passed (6.3m)`. A `[WebServer] ⨯ Error: The destination stream errored while writing data` line appears, but no test failed. The run was not skipped (every test shows `ok`). Supplied outside the collect payload.
@@ -65,9 +65,12 @@ verdict rather than a louder one.
 - ⚠️ **AC-10 (UNVERIFIED, live):** a vehicle with null `worst_alert_level` renders grey, and the page states when alerts were last computed.
   - Grey: unit-only. `status-badge.test.ts` asserts `alertBadge(null).tone` is `'inactive'`, not `'ok'`. No live check on a null-level vehicle.
   - "States when alerts were last computed": the header line is omitted when `alerts_computed_at` is null, which is exactly this scenario (EC-12, never swept). The only text is `notEvaluatedHelp` ("Alerts have not been computed…"), and `alerts-section.tsx` shows it only as the empty-state message. The e2e named for AC-10 only checks section headings.
-- ⚠️ **AC-11 (UNVERIFIED, live):** a driver session invoking create, edit and deactivate server actions directly is refused each time; a driver navigating to `/app/vehicles` is redirected to `/driver`.
-  - Redirect clause: MET. e2e test 24 `a driver cannot reach the vehicle console at all` passes (`toHaveURL(/\/driver/)`).
-  - Refusal clause: no driver session ever invokes the actions. The evidence is a unit test of `authorizeRole` with a mocked session, which is not the three actions. Code reading shows `createVehicle`, `updateVehicle` and `setVehicleActive` each open with `authorizeRole(VEHICLE_WRITE_ROLES)`, but no test proves "refused each time". The criterion is marked live.
+- ✅ **AC-11 (live):** a driver session invoking create, edit and deactivate server actions directly is refused each time; a driver navigating to `/app/vehicles` is redirected to `/driver` — closed after the report was first written. The verifier's finding was correct: "the guard works" and "every action is behind the guard" are two claims, and only the first had a test.
+  - Redirect clause: was already evidenced. e2e `a driver cannot reach the vehicle console at all` passes (`toHaveURL(/\/driver/)`).
+  - Refusal clause: now covered by `features/vehicles/actions.test.ts`, which invokes `createVehicle`, `updateVehicle` and `setVehicleActive` as a driver and as a signed-out caller. The assertion is deliberately stronger than "an error came back": the fake client records every table the action asks for, and a refused action must leave that list holding only the `profiles` read that resolved the session. A guard that refused *after* writing would return an error and still be the bug AC-11 exists to prevent.
+  - Two positive controls (an editor creating, a fleet manager retiring) assert the same actions **do** reach `vehicles`. Without them every refusal test would pass against an action that wrote to no table at all — and that was not hypothetical: the control immediately caught that the fixture omitted the required `current_odometer_km`, so all four refusal tests had been passing against a payload that never validated.
+  - Teeth-checked: commenting out `authorizeRole` in `setVehicleActive` fails the driver test with `promise resolved "undefined" instead of rejecting`. The guard was then restored and is unchanged in the commit.
+  - Note this cannot be an e2e test. A browser only invokes a server action from a page that rendered it, and a driver is redirected away from that page — so the redirect is the only half a browser can demonstrate, and the redirect is not the boundary. A server action is a public POST endpoint (ARCHITECTURE 6.4).
 - ✅ **AC-12 (live):** after 0009, a Fleet Manager `DELETE` on `vehicles` changes zero rows and the row remains — `PASS  fleet manager may NOT delete a vehicle (0009 / BRD 6)` and `PASS  the vehicle survived the delete attempt`.
   - ⚠️ Edge case: the test issues the DELETE in SQL under `authenticate_as`, not through PostgREST. The RLS outcome is the same, but the transport differs from the criterion's wording.
 - ✅ **AC-13 (live):** renewal leaves the superseded row readable, raises no `expired` alert for it, and the current document drives the badge — `PASS  renewing clears the superseded certificate alert`, `PASS  the superseded certificate is still on file`, `PASS  the renewal is the current insurance document`, `PASS  the view reports the renewal as ok`, `PASS  the sweep leaves superseded certificates quiet`. e2e 23 passes (`show earlier documents` visible after renewal).
@@ -83,20 +86,21 @@ verdict rather than a louder one.
 
 ## Test Results
 
-Figures from the re-run at HEAD 82a5715, after the AC-7 tests were added.
+Figures from the final run, after the AC-7 and AC-11 tests were added.
 
 | Gate | Command | Result |
 |---|---|---|
 | AC-1 | `npm run lint` | clean, no findings |
 | AC-2 | `npm run typecheck` | `tsc --noEmit`, exit 0 |
-| AC-3 | `npm test` | 140 of 140 passed, 8 files |
-| AC-4 | `npm run build` | success, no warnings |
-| AC-5 | `npm run db:test` | 101 passed, 0 failed |
-| AC-6 | `npx playwright test --workers=1` | **38 of 38 passed** (4.7m), exit 0 |
+| AC-3 | `npm test` | **146 of 146 passed**, 9 files |
+| AC-4 | `npm run build` | success, exit 0, no warnings |
+| AC-5 | `npm run db:test` | **101 passed, 0 failed** |
+| AC-6 | `npx playwright test --workers=1` | **38 of 38 passed**, exit 0 |
 
-The e2e count rose from 37 to 38 with the new `broken_down` filter test. Two
-independent `collect` runs at the previous HEAD agreed exactly (37 passed,
-exit 0, 381s and 362s), so the suite is stable rather than luckily green.
+Counts rose over the course of verification: unit tests 140 → 146 with the
+six AC-11 tests, e2e 37 → 38 with the `broken_down` filter test. Two
+independent `collect` runs at an earlier HEAD agreed exactly (37 passed, exit
+0, 381s and 362s), so the browser suite is stable rather than luckily green.
 
 Two notes on how to read the e2e result:
 
@@ -121,9 +125,13 @@ No test failed at any point. Every remaining gap is a coverage gap.
 
 ### Open
 
-3. **AC-9: "states its true total" is unmet on seeded data, and truncation is unexercised.** `section.tsx:111` prints the total only when `result.total > result.rows.length`, and the seed never exceeds 8 rows per section against a limit of 20 (`select max(c) from (select count(*) c from maintenance_records group by vehicle_id) t` → 8). So no section currently states a total, and the branch that would is never reached. The truncation code itself is correct by inspection — it uses `result.total` from the query's `count: 'exact'`, not `rows.length`, so it would state the *true* total rather than the rendered one. **Two decisions are needed, and they are the author's, not the verifier's:** (a) does FR-20's "each section reads '20 of 377'" mean the total is always shown, or only when the view is partial? (b) closing the test gap needs a vehicle with 25+ maintenance records in `supabase/seed.sql`. That is a change to the demo project's data and was deliberately **not** made here without explicit approval.
+3. **AC-9: the truncation branch is unexercised.** `section.tsx:111` prints the total only when `result.total > result.rows.length`, and the seed never exceeds 8 rows per section against a limit of 20 (`select max(c) from (select count(*) c from maintenance_records group by vehicle_id) t` → 8). So the branch that states a total is never reached.
+
+   **Decision taken (2026-12-07): "only when truncated" is the intended behaviour.** A section showing all 8 of its 8 records says nothing about a total because the rows *are* the total; the line exists to stop a partial view implying it is complete. The current code is therefore correct, and the verifier's "likely not met" concern is resolved — this is a spec-wording issue, not a defect. **`spec.md` AC-9 and FR-20 should be tightened** from "each states its true total" to something like "a section whose view is partial states its true total", so the criterion matches the agreed behaviour.
+
+   What remains is purely test coverage: nothing exercises the truncated path, where the distinction that matters is whether the line reports the *true* total or merely the rendered count. The code is right by inspection — it uses `result.total` from the query's `count: 'exact'`, not `rows.length`. Closing it needs a vehicle with 25+ maintenance records in `supabase/seed.sql`, deferred to change 003 (maintenance, parts and stock), where that data is natural rather than contrived.
 4. **AC-10: the last-computed line is omitted in exactly the criterion's scenario.** `vehicle-header.tsx:151` renders nothing when `alerts_computed_at` is null. The page is not silent — `AlertsSection` shows "Alerts have not been computed…" — which is arguably the only honest rendering of a timestamp that does not exist, but it is not the header line the criterion describes. Unreachable live either way: `select count(*) from v_vehicle_summary where worst_alert_level is null` → 0, and `... where alerts_computed_at is null` → 0. Grey is proven by unit test (`alertBadge(null).tone === 'inactive'`, explicitly `not 'ok'`). **Fix:** decide whether an unswept vehicle should state "not computed yet" in the header, then seed one to test it.
-5. **AC-11: the refusal clause is never exercised on the actions themselves.** `lib/auth.test.ts` proves `authorizeRole` refuses a driver against a mocked Supabase client, and code reading shows `createVehicle`, `updateVehicle` and `setVehicleActive` each open with `authorizeRole(VEHICLE_WRITE_ROLES)`. Nothing invokes the three actions as a driver. **Fix:** a unit test calling each action with a driver session and asserting refusal before any database call. This needs no seed change and is the cheapest of the three to close.
+5. ~~**AC-11: the refusal clause is never exercised on the actions themselves.**~~ — **done.** See AC-11 above: `features/vehicles/actions.test.ts` invokes all three actions as a driver and asserts no table but `profiles` was touched, with positive controls and a teeth check.
 
 ### Noted, not fixed
 
@@ -131,25 +139,35 @@ No test failed at any point. Every remaining gap is a coverage gap.
 
 ## Summary
 
-**Passed:** 15/18 criteria (AC-1, 2, 3, 4, 5, 6, 7, 8, 12, 13, 14, 15, 16, 17, 18)
+**Passed:** 16/18 criteria (AC-1 … AC-8, AC-11 … AC-18)
 **Failed:** 0/18 criteria
-**Unverified:** 3/18 criteria (AC-9, AC-10, AC-11)
+**Unverified:** 2/18 criteria (AC-9, AC-10)
 **Verdict:** PARTIAL
 
 Nothing failed. Every gate is green and no test regressed; the verdict is
-PARTIAL because three criteria lack evidence, and a criterion without
-evidence is unverified however likely the code is to be correct.
+PARTIAL because two criteria lack evidence, and a criterion without evidence
+is unverified however likely the code is to be correct.
 
-The three are not equivalent in cost. **AC-11 is closable now** with a unit
-test that calls the three server actions as a driver — no seed change, no new
-dependency. **AC-9 and AC-10 both need a decision first** (what the section
-total and the unswept-vehicle header should say) and then a seed change: a
-vehicle with 25+ maintenance records, and a vehicle no alert sweep has
-touched. Writing to the demo project's seed data was deliberately left for
-explicit approval rather than taken as implied by "verify this change".
+Both remaining gaps are blocked on the same thing, and it is not code. The
+branches they describe cannot be rendered against the current seed:
+
+| | Criterion's scenario | Why no browser reaches it |
+|---|---|---|
+| AC-9 | a section with more rows than fit | busiest vehicle has 8 maintenance records, page size 20 |
+| AC-10 | a vehicle no alert sweep has touched | `v_vehicle_summary` has 0 rows with a null `worst_alert_level` |
+
+AC-9's behaviour was settled by decision on 2026-12-07 — stating the total
+only when the view is partial is intended — so what is left there is coverage
+of the truncated path, not a question about what the page should do. AC-10
+still carries an open question: whether an unswept vehicle should say "not
+computed yet" in the header, which today renders nothing.
+
+Both are deferred to change 003 (maintenance records, parts and stock), where
+a vehicle with 25+ maintenance records is natural seed data rather than a
+fixture invented to satisfy a test.
 
 Three verification findings from the earlier pass were fixed in the code and
 are not re-listed here: AC-15's form-level banner became a field-level error,
 AC-16's `quantity * unit_cost` moved into `v_vehicle_parts_used` (migration
 `0012`), and AC-17's cross-module import was removed. Those are in
-`309d8c7`; the test hardening is in `76b13c0` and `82a5715`.
+`309d8c7`; the test work is in `76b13c0`, `82a5715` and the AC-11 commit.
