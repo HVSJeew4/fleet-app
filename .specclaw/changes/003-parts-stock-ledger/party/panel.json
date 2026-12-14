@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "sig": "274328117 10043",
+  "tier": "deep",
+  "tier_source": "classifier",
+  "rationale": "It rewrites the live stock-deduction trigger and the stock ledger semantics (D1, D3), adds an enum split and a new parts_cost column to persisted maintenance data (D2, D4), and adds a new delete surface on maintenance records and lines, with an open question on whether Editors get DELETE on maintenance_parts that would change the RLS policies.",
+  "domains": ["security", "data"],
+  "seats": [
+    {"role": "party-po", "model": "sonnet"},
+    {"role": "party-architect", "model": "opus"},
+    {"role": "party-ba", "model": "sonnet"},
+    {"role": "party-security", "model": "opus"},
+    {"role": "party-visionary", "model": "fable"}
+  ],
+  "dropped": []
+}

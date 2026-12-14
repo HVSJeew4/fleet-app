@@ -1,0 +1,11 @@
+{
+  "change": "003-parts-stock-ledger",
+  "phase": "tasks",
+  "branch": "",
+  "phases": {
+    "proposal": {"status":"approved","at":"2026-12-14T16:56:44Z"},
+    "spec": {"status":"done","at":"2026-12-14T16:57:58Z"},
+    "design": {"status":"done","at":"2026-12-14T16:59:00Z"},
+    "tasks": {"status":"done","at":"2026-12-14T16:59:06Z"}
+  }
+}
