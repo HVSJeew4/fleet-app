@@ -1,7 +1,7 @@
 # 🦞 SpecClaw Dashboard
 
 **Project:** Fleet Maintenance System
-**Last Updated:** 2026-12-14 17:56 UTC
+**Last Updated:** 2026-12-14 18:01 UTC
 
 ## Active Changes
 
@@ -10,7 +10,8 @@
 
 ## Pending Proposals
 
-_None._
+
+- 📋 **004-maintenance-records** — proposal ready, awaiting planning
 
 ## Recently Completed
 
