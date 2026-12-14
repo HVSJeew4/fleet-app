@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { alertBadge, vehicleBadge } from './status-badge';
+import { alertBadge, stockBadge, stockStatus, vehicleBadge } from './status-badge';
 import { strings } from '@/lib/strings';
 import type { AlertLevel, VehicleStatus } from '@/lib/db';
 
@@ -86,5 +86,23 @@ describe('vehicleBadge', () => {
       expect(badge.tone).toBeTruthy();
       expect(badge.label.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('stockBadge (003 NFR-3)', () => {
+  it('is red at or below zero, even when the minimum is zero', () => {
+    expect(stockStatus(0, 0)).toBe('out');
+    expect(stockStatus(-1, 5)).toBe('out');
+    expect(stockBadge(0, 0).tone).toBe('overdue');
+  });
+
+  it('is amber below the minimum', () => {
+    expect(stockStatus(2, 5)).toBe('low');
+    expect(stockBadge(2, 5)).toEqual({ tone: 'upcoming', label: strings.parts.status.low });
+  });
+
+  it('is green at or above the minimum', () => {
+    expect(stockStatus(5, 5)).toBe('ok');
+    expect(stockBadge(8, 5).tone).toBe('ok');
   });
 });

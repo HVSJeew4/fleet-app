@@ -115,3 +115,42 @@ export function AlertLevelBadge({
   const { tone, label } = alertBadge(level, unrecordedLabel);
   return <Badge className={cn(TONE[tone], className)}>{label}</Badge>;
 }
+
+/**
+ * A part's stock against its minimum.
+ *
+ * Change 003-parts-stock-ledger / T7. Spec NFR-3: green ok, amber below the
+ * minimum, red at or below zero. Zero is "out" even when the minimum is zero:
+ * a part with nothing on the shelf cannot be fitted, whatever its threshold.
+ */
+export type StockStatus = 'ok' | 'low' | 'out';
+
+const STOCK_TONE: Record<StockStatus, Tone> = {
+  ok: 'ok',
+  low: 'upcoming',
+  out: 'overdue',
+};
+
+export function stockStatus(qty: number, min: number): StockStatus {
+  if (qty <= 0) return 'out';
+  if (qty < min) return 'low';
+  return 'ok';
+}
+
+export function stockBadge(qty: number, min: number): { tone: Tone; label: string } {
+  const status = stockStatus(qty, min);
+  return { tone: STOCK_TONE[status], label: strings.parts.status[status] };
+}
+
+export function StockStatusBadge({
+  qty,
+  min,
+  className,
+}: {
+  qty: number;
+  min: number;
+  className?: string;
+}) {
+  const { tone, label } = stockBadge(qty, min);
+  return <Badge className={cn(TONE[tone], className)}>{label}</Badge>;
+}

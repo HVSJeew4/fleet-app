@@ -55,7 +55,7 @@ routes and e2e tests. The 002 carry-over is independent and sits in wave 1.
   - Kind: impl
   - Depends: T5
   - Notes: AC-13. PARTS_WRITE_ROLES. Map 23505 to a part_no field error and the stock_changed hint to the stocktake message. Queries are bounded and ordered, and use loadSection with roles.
-- [ ] `T7` — Components: table, form, dialogs, movement and usage lists
+- [x] `T7` — Components: table, form, dialogs, movement and usage lists
   - Files: features/parts/components/*
   - Estimate: large
   - Kind: impl
@@ -64,13 +64,13 @@ routes and e2e tests. The 002 carry-over is independent and sits in wave 1.
 
 ### Wave 4 — Routes and end-to-end
 
-- [ ] `T8` — Routes /app/parts, new, [id], [id]/edit
+- [x] `T8` — Routes /app/parts, new, [id], [id]/edit
   - Files: app/app/parts/**
   - Estimate: medium
   - Kind: impl
   - Depends: T7
   - Notes: Hide write controls for the Owner (the action still refuses). The nav link already exists.
-- [ ] `T9` — e2e parts.spec.ts
+- [x] `T9` — e2e parts.spec.ts
   - Files: tests/e2e/parts.spec.ts
   - Estimate: medium
   - Kind: test
