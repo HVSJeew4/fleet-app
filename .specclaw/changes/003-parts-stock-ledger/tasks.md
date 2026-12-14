@@ -43,7 +43,7 @@ routes and e2e tests. The 002 carry-over is independent and sits in wave 1.
 
 ### Wave 3 — Parts module
 
-- [ ] `T5` — Schemas, with coercion tests
+- [x] `T5` — Schemas, with coercion tests
   - Files: features/parts/schema.ts, features/parts/schema.test.ts, lib/strings.ts
   - Estimate: medium
   - Kind: impl
