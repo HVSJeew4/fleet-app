@@ -110,3 +110,33 @@ RLS denies SELECT by filtering rows, not by raising, so a section cannot learn '
 loadSection takes the allowed roles as an argument for this reason -- keep it that way
 
 ---
+
+## [L8] design_gap — FR-14 asks the movement history to show who made each mov...
+
+**When:** 2026-12-14 17:27 UTC
+**Category:** design_gap
+**Priority:** medium
+**Status:** pending
+
+### Detail
+FR-14 asks the movement history to show who made each movement, but profiles RLS lets an editor read only their own profile row, so names cannot be resolved without a new view
+
+### Action
+Decide in 004 or a follow-up whether to add a security-definer v_user_names view; until then the ledger shows date only
+
+---
+
+## [L9] best_practice — A pgTAP dry run of a migration is possible without a loca...
+
+**When:** 2026-12-14 17:27 UTC
+**Category:** best_practice
+**Priority:** high
+**Status:** pending
+
+### Detail
+A pgTAP dry run of a migration is possible without a local database: insert the migration after begin; in a copy of each suite and run them through db:test, which rolls back
+
+### Action
+Use this for every behaviour-changing migration before applying it live
+
+---

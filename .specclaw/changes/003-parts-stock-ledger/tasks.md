@@ -76,7 +76,7 @@ routes and e2e tests. The 002 carry-over is independent and sits in wave 1.
   - Kind: test
   - Depends: T8
   - Notes: AC-14 … AC-17. Parts created by e2e use the part_no prefix `E2E-` so they can be recognised (parts cannot be deleted; this is accepted demo noise).
-- [ ] `T10` — Full gate
+- [x] `T10` — Full gate
   - Files: —
   - Estimate: small
   - Kind: test
