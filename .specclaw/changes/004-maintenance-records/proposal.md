@@ -134,10 +134,13 @@ the maintenance record show "by <name>".
 
 ## Open Questions
 
-1. **D3 (refuse the delete) or reopen the issue?** Refusing is simpler and can't
-   guess the issue's earlier status. Recommendation: refuse.
-2. **D4: is a hint enough, or must `parts_cost` equal the lines total?**
-   Recommendation: a hint (garage bills include non-catalogue parts).
+None. Both were resolved by the developer on 2026-12-14:
+1. **Linked delete:** refuse (D3 as written).
+2. **parts_cost:** a hint only (D4 as written).
+
+The party panel was **skipped by the developer's choice**. 004's main risks
+were already reviewed by 003's deep panel, and this proposal answers them
+(see `../003-parts-stock-ledger/party-report.md`).
 
 ---
 
