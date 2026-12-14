@@ -107,7 +107,10 @@ select is(
 -- ---------------------------------------------------------------------------
 -- FR-23: restocking above the minimum clears the alert
 -- ---------------------------------------------------------------------------
-update parts set qty_in_stock = 50 where id = '00000000-0000-0000-0000-00000000b001';
+-- Change 003: stock changes only through a movement (migration 0014), so the
+-- restock is a stock-in of 52, taking -2 back up to 50. Same behaviour under test.
+insert into stock_movements (part_id, movement_type, quantity, source)
+values ('00000000-0000-0000-0000-00000000b001', 'in', 52, 'stock_in');
 
 select is(
   (select count(*) from alerts
