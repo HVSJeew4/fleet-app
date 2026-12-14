@@ -92,7 +92,7 @@ states what must be true when the change is done.
   parts used; cost totals; open alerts.
 - **FR-20** Every history query carries an explicit `order by` (most recent
   first) and `limit 20` applied **in the query**, never as a slice in a
-  component, plus a total count so each section reads "20 of 377" (D7).
+  component, plus a total count so a section whose view is partial reads "20 of 377" (D7).
 - **FR-21** There is no "see all" link in this change. The total count
   communicates what is not shown; a full list arrives with the module that owns
   the table.
@@ -174,7 +174,7 @@ Each must pass. Those marked **(live)** run against the seeded project.
 - **AC-8 (live)** For the highest-cost seeded vehicle, the detail page's
   maintenance section row count and cost total match a direct SQL query of
   `v_vehicle_summary`.
-- **AC-9 (live)** No history section renders more than 20 rows, and each states
+- **AC-9 (live)** No history section renders more than 20 rows, and a section whose view is partial states
   its true total.
 - **AC-10 (live)** A vehicle whose `worst_alert_level` is null renders grey,
   and the page states when alerts were last computed.

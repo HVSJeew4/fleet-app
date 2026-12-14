@@ -3,10 +3,10 @@ import type { Route } from 'next';
 
 import { Button } from '@/components/ui/button';
 import { strings } from '@/lib/strings';
-import { formatDate } from '@/lib/utils';
 import type { VehicleRow, VehicleStatus, VehicleSummaryRow } from '@/lib/db';
 
 import { setVehicleActive } from '../actions';
+import { lastComputedLabel } from './last-computed';
 import { AlertLevelBadge, VehicleStatusBadge } from '@/features/shared/status-badge';
 
 /**
@@ -148,11 +148,9 @@ export function VehicleHeader({
         />
       </dl>
 
-      {summary.alerts_computed_at === null ? null : (
-        <p className="text-xs text-muted-foreground">
-          {strings.vehicles.detail.lastComputed}: {formatDate(summary.alerts_computed_at)}
-        </p>
-      )}
+      <p className="text-xs text-muted-foreground">
+        {lastComputedLabel(summary.alerts_computed_at)}
+      </p>
     </header>
   );
 }

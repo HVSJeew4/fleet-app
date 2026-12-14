@@ -187,6 +187,7 @@ export const strings = {
       notEvaluated: 'Not evaluated yet',
       notEvaluatedHelp: 'Alerts have not been computed for this vehicle yet.',
       lastComputed: 'Last computed',
+      alertsNotComputed: 'Alerts not computed yet',
       showingLatest: 'Showing the {count} most recent of {total}.',
       viewAll: 'View all',
     },

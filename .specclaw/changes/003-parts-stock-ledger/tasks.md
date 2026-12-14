@@ -15,7 +15,7 @@ routes and e2e tests. The 002 carry-over is independent and sits in wave 1.
 
 ### Wave 1 — Ledger in SQL, and the independent carry-over
 
-- [ ] `T1` — Migrations 0013 + 0014 (stock ledger)
+- [~] `T1` — Migrations 0013 + 0014 (stock ledger)
   - Files: supabase/migrations/0013_movement_type_values.sql, supabase/migrations/0014_stock_ledger.sql, scripts/reconcile-stock.sql
   - Estimate: large
   - Kind: migration
@@ -26,7 +26,7 @@ routes and e2e tests. The 002 carry-over is independent and sits in wave 1.
   - Kind: test
   - Depends: T1
   - Notes: AC-1 … AC-10 against known expected numbers. The 050 direct update becomes an `in` movement. The seed's low-stock demo becomes an adjust_out movement. Write the tests first, then confirm they fail against the old schema where practical.
-- [ ] `T3` — 002 carry-over: partialTotal and lastComputedLabel
+- [x] `T3` — 002 carry-over: partialTotal and lastComputedLabel
   - Files: features/shared/partial-total.ts(+test), features/shared/section.tsx, features/vehicles/components/last-computed.ts(+test), features/vehicles/components/vehicle-header.tsx, lib/strings.ts, .specclaw/changes/archive/002-vehicles-documents-detail/spec.md
   - Estimate: small
   - Kind: refactor
