@@ -59,3 +59,14 @@ export type VehicleDocumentRow = Views<'v_vehicle_documents'>;
 export type VehicleDocumentInsert = TablesInsert<'vehicle_documents'>;
 export type VehicleInsert = TablesInsert<'vehicles'>;
 export type VehicleUpdate = TablesUpdate<'vehicles'>;
+
+// Change 003. Stock changes only through a movement (migration 0014).
+export type MovementType = Enums<'movement_type'>;
+export type MovementSource = Enums<'movement_source'>;
+export type PartCategory = Enums<'maintenance_category'>;
+export type PartRow = Tables<'parts'>;
+export type PartInsert = TablesInsert<'parts'>;
+export type PartUpdate = TablesUpdate<'parts'>;
+export type StockMovementRow = Tables<'stock_movements'>;
+export type StockMovementInsert = TablesInsert<'stock_movements'>;
+export type PartUsageRow = Views<'v_part_usage'>;

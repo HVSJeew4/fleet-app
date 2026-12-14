@@ -272,6 +272,13 @@ export type Database = {
             foreignKeyName: "maintenance_parts_maintenance_record_id_fkey"
             columns: ["maintenance_record_id"]
             isOneToOne: false
+            referencedRelation: "v_part_usage"
+            referencedColumns: ["maintenance_record_id"]
+          },
+          {
+            foreignKeyName: "maintenance_parts_maintenance_record_id_fkey"
+            columns: ["maintenance_record_id"]
+            isOneToOne: false
             referencedRelation: "v_vehicle_parts_used"
             referencedColumns: ["maintenance_record_id"]
           },
@@ -717,6 +724,9 @@ export type Database = {
           part_id: string
           quantity: number
           reason: string | null
+          source: Database["public"]["Enums"]["movement_source"]
+          source_id: string | null
+          supplier: string | null
           unit_cost: number | null
           updated_at: string
           updated_by: string | null
@@ -732,6 +742,9 @@ export type Database = {
           part_id: string
           quantity: number
           reason?: string | null
+          source: Database["public"]["Enums"]["movement_source"]
+          source_id?: string | null
+          supplier?: string | null
           unit_cost?: number | null
           updated_at?: string
           updated_by?: string | null
@@ -746,6 +759,9 @@ export type Database = {
           part_id?: string
           quantity?: number
           reason?: string | null
+          source?: Database["public"]["Enums"]["movement_source"]
+          source_id?: string | null
+          supplier?: string | null
           unit_cost?: number | null
           updated_at?: string
           updated_by?: string | null
@@ -757,6 +773,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "maintenance_records"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_movements_maintenance_record_id_fkey"
+            columns: ["maintenance_record_id"]
+            isOneToOne: false
+            referencedRelation: "v_part_usage"
+            referencedColumns: ["maintenance_record_id"]
           },
           {
             foreignKeyName: "stock_movements_maintenance_record_id_fkey"
@@ -1053,6 +1076,44 @@ export type Database = {
         ComputedFields: never
         Relationships: []
       }
+      v_part_usage: {
+        Row: {
+          created_at: string | null
+          date: string | null
+          id: string | null
+          line_total: number | null
+          maintenance_record_id: string | null
+          part_id: string | null
+          quantity: number | null
+          registration_no: string | null
+          unit_cost: number | null
+          vehicle_id: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "maintenance_parts_part_id_fkey"
+            columns: ["part_id"]
+            isOneToOne: false
+            referencedRelation: "parts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "maintenance_records_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_summary"
+            referencedColumns: ["vehicle_id"]
+          },
+          {
+            foreignKeyName: "maintenance_records_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       v_trip_metrics: {
         Row: {
           distance_km: number | null
@@ -1282,6 +1343,15 @@ export type Database = {
         Args: { p_default: number; p_key: string }
         Returns: number
       }
+      fn_stocktake: {
+        Args: {
+          p_counted: number
+          p_expected: number
+          p_part_id: string
+          p_reason: string
+        }
+        Returns: number
+      }
       fn_sync_document_alerts: {
         Args: {
           p_doc_type: Database["public"]["Enums"]["doc_type"]
@@ -1289,9 +1359,17 @@ export type Database = {
         }
         Returns: undefined
       }
+      fn_sync_low_stock_alert: {
+        Args: { p_part_id: string }
+        Returns: undefined
+      }
       fn_weekly_stale_trip_sweep: {
         Args: Record<PropertyKey, never>
         Returns: undefined
+      }
+      movement_sign: {
+        Args: { p_type: Database["public"]["Enums"]["movement_type"] }
+        Returns: number
       }
       recalc_service_status: {
         Args: { p_vehicle_id: string }
@@ -1323,7 +1401,14 @@ export type Database = {
         | "body"
         | "other"
       maintenance_record_type: "service" | "repair"
-      movement_type: "in" | "out" | "adjust"
+      movement_source:
+        | "opening_balance"
+        | "stock_in"
+        | "stocktake"
+        | "maintenance"
+        | "reversal"
+        | "import"
+      movement_type: "in" | "out" | "adjust" | "adjust_in" | "adjust_out"
       performed_by: "in_house" | "driver" | "external"
       trip_status: "open" | "closed"
       user_role: "owner" | "fleet_manager" | "editor" | "driver"
@@ -1486,7 +1571,15 @@ export const Constants = {
         "other",
       ],
       maintenance_record_type: ["service", "repair"],
-      movement_type: ["in", "out", "adjust"],
+      movement_source: [
+        "opening_balance",
+        "stock_in",
+        "stocktake",
+        "maintenance",
+        "reversal",
+        "import",
+      ],
+      movement_type: ["in", "out", "adjust", "adjust_in", "adjust_out"],
       performed_by: ["in_house", "driver", "external"],
       trip_status: ["open", "closed"],
       user_role: ["owner", "fleet_manager", "editor", "driver"],

@@ -15,12 +15,12 @@ routes and e2e tests. The 002 carry-over is independent and sits in wave 1.
 
 ### Wave 1 — Ledger in SQL, and the independent carry-over
 
-- [~] `T1` — Migrations 0013 + 0014 (stock ledger)
+- [x] `T1` — Migrations 0013 + 0014 (stock ledger)
   - Files: supabase/migrations/0013_movement_type_values.sql, supabase/migrations/0014_stock_ledger.sql, scripts/reconcile-stock.sql
   - Estimate: large
   - Kind: migration
   - Notes: Follow design.md "Data Model Changes" and the architecture diagram. Include the EC-7 abort. Drop fn_clear_low_stock and its trigger. Redefine fn_deduct_stock to insert the movement only (source maintenance, source_id = record id). Put a reversibility note at the top: the enum values are one-way, and everything else can be dropped.
-- [ ] `T2` — pgTAP 090_stock_ledger.sql, and the 050 and seed fixes
+- [x] `T2` — pgTAP 090_stock_ledger.sql, and the 050 and seed fixes
   - Files: supabase/tests/090_stock_ledger.sql, supabase/tests/050_rls_parts_settings.sql, supabase/seed.sql
   - Estimate: medium
   - Kind: test
@@ -34,7 +34,7 @@ routes and e2e tests. The 002 carry-over is independent and sits in wave 1.
 
 ### Wave 2 — Apply to the live project
 
-- [ ] `T4` — Snapshot, apply, verify, regenerate types
+- [x] `T4` — Snapshot, apply, verify, regenerate types
   - Files: .specclaw/changes/003-parts-stock-ledger/reconciliation-before.md, reconciliation-after.md, lib/database.types.ts, lib/db.ts
   - Estimate: small
   - Kind: migration
