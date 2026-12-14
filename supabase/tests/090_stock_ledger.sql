@@ -80,11 +80,12 @@ select is(
   'AC-2: stock is now 12'
 );
 
-select ok(
-  exists (select 1 from stock_movements
+select is(
+  (select count(*) from stock_movements
           where part_id = '00000000-0000-0000-0000-00000000b001'
             and movement_type = 'adjust_out' and quantity = 3
             and source = 'stocktake' and reason = 'Quarterly count'),
+  1::bigint,
   'AC-2: one adjust_out of 3 with the reason'
 );
 
@@ -125,7 +126,7 @@ select is(
 -- ---------------------------------------------------------------------------
 select throws_ok(
   $$update parts set qty_in_stock = 99 where id = '00000000-0000-0000-0000-00000000b001'$$,
-  'P0001', null,
+  'P0001', 'qty_in_stock changes only through stock_movements',
   'AC-4: the editor cannot set stock directly'
 );
 
@@ -133,7 +134,7 @@ select tests.authenticate_as('00000000-0000-0000-0000-0000000000f1');
 
 select throws_ok(
   $$update parts set qty_in_stock = 99 where id = '00000000-0000-0000-0000-00000000b001'$$,
-  'P0001', null,
+  'P0001', 'qty_in_stock changes only through stock_movements',
   'AC-4: the fleet manager cannot set stock directly'
 );
 
@@ -141,7 +142,7 @@ select tests.clear_authentication();
 
 select throws_ok(
   $$update parts set qty_in_stock = 99 where id = '00000000-0000-0000-0000-00000000b001'$$,
-  'P0001', null,
+  'P0001', 'qty_in_stock changes only through stock_movements',
   'AC-4: nor can the table owner, outside the ledger'
 );
 
@@ -166,12 +167,13 @@ select is(
   'AC-6: 7 less 4 used is 3'
 );
 
-select ok(
-  exists (select 1 from stock_movements
+select is(
+  (select count(*) from stock_movements
           where part_id = '00000000-0000-0000-0000-00000000b090'
             and movement_type = 'out' and quantity = 4
             and source = 'maintenance'
             and source_id = '00000000-0000-0000-0000-00000000e090'),
+  1::bigint,
   'AC-6: one out/maintenance movement pointing at the record'
 );
 
