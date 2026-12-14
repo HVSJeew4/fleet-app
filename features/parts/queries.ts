@@ -3,26 +3,33 @@ import 'server-only';
 import { CONSOLE_ROLES } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import { loadSection, type SectionResult } from '@/features/shared/section-result';
-import type { Views } from '@/lib/db';
+import type { PartRow, PartUsageRow, StockMovementRow, Views } from '@/lib/db';
 
 /**
- * The parts fitted to one vehicle.
+ * Reads for parts and stock.
  *
- * Change 002-vehicles-documents-detail / T14, corrected during verification.
- * Spec FR-23, FR-24, AC-16. Decisions D3, D6, D7.
+ * Change 002 / T14 added recentPartsUsed for the vehicle page. Change
+ * 003-parts-stock-ledger / T6 adds the catalogue, part detail, movement
+ * history and usage history (spec FR-1, FR-14).
  *
- * Owned here because change 003 owns parts and stock.
- *
- * Reads v_vehicle_parts_used (migration 0012), not maintenance_parts. The view
- * carries two things worth having: `line_total`, so no component multiplies a
- * quantity by a unit cost (CLAUDE.md rule 3), and `vehicle_id`, which
- * maintenance_parts does not have -- a part is fitted during a maintenance
- * record, and the record is what belongs to the vehicle. Filtering used to go
- * through an embedded `maintenance_records!inner` join, which is one typo away
- * from returning every part line in the fleet.
+ * Everything reads under the caller's session, so RLS decides. Stock figures
+ * come from the column the ledger maintains (migration 0014); nothing here
+ * sums movements or multiplies quantities (CLAUDE.md rule 3).
  */
 
 export const PARTS_PAGE_SIZE = 20;
+
+/**
+ * Upper bound on the catalogue list. The BRD's open question ("How many
+ * spare-part types are kept in stock today?") has no answer yet; the demo has
+ * twelve. The list filters and sorts in the browser, so it loads the whole
+ * catalogue -- this cap only stops a runaway, and the page says so if hit.
+ */
+export const PARTS_LIST_LIMIT = 1000;
+
+// ---------------------------------------------------------------------------
+// Vehicle detail page (change 002)
+// ---------------------------------------------------------------------------
 
 export type PartUsedSummary = Views<'v_vehicle_parts_used'>;
 
@@ -42,6 +49,70 @@ export async function recentPartsUsed(
 
     if (error !== null) throw error;
 
+    return { rows: data ?? [], total: count ?? (data?.length ?? 0) };
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Catalogue (FR-1) and one part (FR-14)
+// ---------------------------------------------------------------------------
+
+export async function listParts(): Promise<{ rows: PartRow[]; total: number }> {
+  const supabase = await createClient();
+
+  const { data, error, count } = await supabase
+    .from('parts')
+    .select('*', { count: 'exact' })
+    .order('name', { ascending: true })
+    .limit(PARTS_LIST_LIMIT);
+
+  if (error !== null) throw error;
+  return { rows: data ?? [], total: count ?? (data?.length ?? 0) };
+}
+
+export async function getPart(id: string): Promise<PartRow | null> {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase.from('parts').select('*').eq('id', id).maybeSingle();
+
+  if (error !== null) throw error;
+  return data;
+}
+
+/** The part's ledger, newest first, bounded (FR-14). */
+export async function partMovements(
+  partId: string
+): Promise<SectionResult<StockMovementRow>> {
+  return loadSection(CONSOLE_ROLES, async () => {
+    const supabase = await createClient();
+
+    const { data, error, count } = await supabase
+      .from('stock_movements')
+      .select('*', { count: 'exact' })
+      .eq('part_id', partId)
+      .order('at', { ascending: false })
+      .order('created_at', { ascending: false })
+      .limit(PARTS_PAGE_SIZE);
+
+    if (error !== null) throw error;
+    return { rows: data ?? [], total: count ?? (data?.length ?? 0) };
+  });
+}
+
+/** Which vehicles used the part, when and at what cost (BRD FR-PRT-05). */
+export async function partUsage(partId: string): Promise<SectionResult<PartUsageRow>> {
+  return loadSection(CONSOLE_ROLES, async () => {
+    const supabase = await createClient();
+
+    const { data, error, count } = await supabase
+      .from('v_part_usage')
+      .select('*', { count: 'exact' })
+      .eq('part_id', partId)
+      .order('date', { ascending: false })
+      .order('created_at', { ascending: false })
+      .limit(PARTS_PAGE_SIZE);
+
+    if (error !== null) throw error;
     return { rows: data ?? [], total: count ?? (data?.length ?? 0) };
   });
 }

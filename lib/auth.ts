@@ -131,3 +131,10 @@ export async function authorizeRole(roles: readonly UserRole[]): Promise<Session
 
 /** Who may write vehicles and documents. ARCHITECTURE 6.2, first matrix row. */
 export const VEHICLE_WRITE_ROLES: readonly UserRole[] = ['owner', 'fleet_manager', 'editor'];
+
+/**
+ * Who may write parts and stock. ARCHITECTURE 6.2: "Parts and stock | Read |
+ * Read, write | Read, write | None" -- the Owner reads only.
+ * Change 003-parts-stock-ledger, NFR-1.
+ */
+export const PARTS_WRITE_ROLES: readonly UserRole[] = ['fleet_manager', 'editor'];

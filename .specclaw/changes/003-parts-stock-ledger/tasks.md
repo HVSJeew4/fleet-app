@@ -49,7 +49,7 @@ routes and e2e tests. The 002 carry-over is independent and sits in wave 1.
   - Kind: impl
   - Depends: T4
   - Notes: AC-12. Blank numbers are errors, not 0 (learning L6).
-- [ ] `T6` — Actions and queries, with the driver-refusal test
+- [x] `T6` — Actions and queries, with the driver-refusal test
   - Files: features/parts/actions.ts, features/parts/actions.test.ts, features/parts/queries.ts, lib/auth.ts
   - Estimate: medium
   - Kind: impl
