@@ -17,7 +17,7 @@ The same four-wave shape as 003:
 
 ### Wave 1 — SQL
 
-- [ ] `T1` — Migration 0015 (reversal triggers, save function, linked-delete guard, v_user_names)
+- [x] `T1` — Migration 0015 (reversal triggers, save function, linked-delete guard, v_user_names)
   - Files: supabase/migrations/0015_maintenance_save.sql
   - Estimate: large
   - Kind: migration
@@ -26,7 +26,7 @@ The same four-wave shape as 003:
     - Write no data and touch no existing rows.
     - Header comment: it is reversible by dropping the two triggers, the guard, the function and the view.
     - Revoke execute on fn_save_maintenance from public and anon. Revoke execute on the trigger functions from public.
-- [ ] `T2` — pgTAP 100_maintenance_save.sql, and tighten 090
+- [x] `T2` — pgTAP 100_maintenance_save.sql, and tighten 090
   - Files: supabase/tests/100_maintenance_save.sql, supabase/tests/090_stock_ledger.sql
   - Estimate: medium
   - Kind: test
