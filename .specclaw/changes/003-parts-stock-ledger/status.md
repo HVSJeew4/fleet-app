@@ -27,3 +27,5 @@
 
 ## Issues
 
+
+**PR:** pending. Open https://github.com/HVSJeew4/fleet-app/compare/main...specclaw/003-parts-stock-ledger?expand=1 (gh CLI not installed; body in pr-description.md)
