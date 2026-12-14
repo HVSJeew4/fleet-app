@@ -70,3 +70,11 @@ export type PartUpdate = TablesUpdate<'parts'>;
 export type StockMovementRow = Tables<'stock_movements'>;
 export type StockMovementInsert = TablesInsert<'stock_movements'>;
 export type PartUsageRow = Views<'v_part_usage'>;
+
+// Change 004. Records and lines are written only through fn_save_maintenance
+// (migration 0015); the table Insert/Update types are not used for writes.
+export type MaintenanceRow = Tables<'maintenance_records'>;
+export type MaintenancePartRow = Tables<'maintenance_parts'>;
+export type MaintenanceRecordType = Enums<'maintenance_record_type'>;
+export type PerformedBy = Enums<'performed_by'>;
+export type UserNameRow = Views<'v_user_names'>;

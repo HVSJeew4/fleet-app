@@ -76,6 +76,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "alerts_acknowledged_by_fkey"
+            columns: ["acknowledged_by"]
+            isOneToOne: false
+            referencedRelation: "v_user_names"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "alerts_vehicle_id_fkey"
             columns: ["vehicle_id"]
             isOneToOne: false
@@ -193,6 +200,13 @@ export type Database = {
             columns: ["reported_by"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "issues_reported_by_fkey"
+            columns: ["reported_by"]
+            isOneToOne: false
+            referencedRelation: "v_user_names"
             referencedColumns: ["id"]
           },
           {
@@ -914,6 +928,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "trips_driver_id_fkey"
+            columns: ["driver_id"]
+            isOneToOne: false
+            referencedRelation: "v_user_names"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "trips_vehicle_id_fkey"
             columns: ["vehicle_id"]
             isOneToOne: false
@@ -1139,6 +1160,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "trips_driver_id_fkey"
+            columns: ["driver_id"]
+            isOneToOne: false
+            referencedRelation: "v_user_names"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "trips_vehicle_id_fkey"
             columns: ["vehicle_id"]
             isOneToOne: false
@@ -1153,6 +1181,22 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      v_user_names: {
+        Row: {
+          full_name: string | null
+          id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          full_name?: string | null
+          id?: string | null
+        }
+        Update: {
+          full_name?: string | null
+          id?: string | null
+        }
+        Relationships: []
       }
       v_vehicle_costs_monthly: {
         Row: {
@@ -1337,6 +1381,10 @@ export type Database = {
           p_title: string
           p_vehicle_id: string
         }
+        Returns: string
+      }
+      fn_save_maintenance: {
+        Args: { p_lines: Json; p_record: Json }
         Returns: string
       }
       fn_setting_int: {

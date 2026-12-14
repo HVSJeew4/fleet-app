@@ -38,7 +38,7 @@ The same four-wave shape as 003:
 
 ### Wave 2 — Apply to the live project
 
-- [ ] `T3` — Snapshot, apply, verify, regenerate types
+- [x] `T3` — Snapshot, apply, verify, regenerate types
   - Files: .specclaw/changes/004-maintenance-records/reconciliation-before.md, .specclaw/changes/004-maintenance-records/reconciliation-after.md, lib/database.types.ts, lib/db.ts
   - Estimate: small
   - Kind: migration
