@@ -91,7 +91,7 @@ This change follows the same wave shape as 003 to 005:
 
 ### Wave 4 — Journeys
 
-- [ ] `T7` — E2E issues.spec.ts and the full gate
+- [x] `T7` — E2E issues.spec.ts and the full gate
   - Files: tests/e2e/issues.spec.ts
   - Depends: T5, T6
   - Estimate: medium

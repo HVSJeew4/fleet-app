@@ -26,9 +26,15 @@ import { SyncBadge } from './sync-badge';
  * D8.
  *
  * D3: no route navigation between screens, so nothing needs the network to
- * move from Home to Start trip. The screen is mirrored to `?s=` with
- * history.pushState, which Next.js keeps in step with useSearchParams, so the
- * phone's back button still works.
+ * move from Home to Start trip. The screen lives in React state and is
+ * mirrored to `?s=` with history.pushState, so the phone's back button still
+ * works (popstate reads it back).
+ *
+ * The screen is deliberately NOT read from useSearchParams after the first
+ * render: that value belongs to the Next router, and a router.refresh() still
+ * in flight when the signal drops leaves the router mid-transition, which
+ * froze screen changes until the network came back (change 006, found by the
+ * offline issue journey).
  *
  * D8: the server snapshot arrives as a prop and is stored in Dexie; when the
  * page was served from the worker cache with no snapshot, the stored one is
@@ -53,7 +59,15 @@ type Stored = { loaded: false } | { loaded: true; snapshot: DriverSnapshot | nul
 export function DriverApp({ initialSnapshot }: { initialSnapshot: DriverSnapshot | null }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const requested = parseScreen(searchParams.get('s'));
+  const [requested, setRequested] = useState<Screen>(() => parseScreen(searchParams.get('s')));
+
+  useEffect(() => {
+    const onPop = () => {
+      setRequested(parseScreen(new URLSearchParams(window.location.search).get('s')));
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
   const [stored, setStored] = useState<Stored>({ loaded: false });
 
   // D8: keep the server snapshot on the phone, or read the last one back.
@@ -108,6 +122,7 @@ export function DriverApp({ initialSnapshot }: { initialSnapshot: DriverSnapshot
     } else {
       window.history.pushState({ driverScreen: screen }, '', `?s=${screen}`);
     }
+    setRequested(screen);
   }, []);
 
   /**
@@ -120,6 +135,7 @@ export function DriverApp({ initialSnapshot }: { initialSnapshot: DriverSnapshot
       window.history.back();
     } else {
       window.history.replaceState({}, '', window.location.pathname);
+      setRequested('home');
     }
   }, []);
 
