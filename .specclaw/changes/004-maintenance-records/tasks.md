@@ -74,7 +74,7 @@ The same four-wave shape as 003:
 
 ### Wave 4 — Routes, UI, e2e
 
-- [ ] `T6` — Maintenance list, form, detail and delete UI
+- [x] `T6` — Maintenance list, form, detail and delete UI
   - Files: features/maintenance/components/maintenance-table.tsx, features/maintenance/components/maintenance-form.tsx, features/maintenance/components/delete-maintenance-dialog.tsx, app/app/maintenance/page.tsx, app/app/maintenance/new/page.tsx, app/app/maintenance/[id]/page.tsx, app/app/maintenance/[id]/edit/page.tsx, features/vehicles/components/vehicle-header.tsx, app/app/layout.tsx
   - Estimate: large
   - Kind: impl
@@ -90,7 +90,7 @@ The same four-wave shape as 003:
     - Add "Log maintenance" to the vehicle header, and a nav link if missing.
     - Test IDs: maintenance-new, maintenance-row, maintenance-count, maintenance-filter-type, maintenance-line-add, maintenance-save, maintenance-edit, maintenance-delete, maintenance-delete-confirm, vehicle-log-maintenance.
     - Run `next typegen` if typed routes complain.
-- [ ] `T7` — Playwright maintenance.spec.ts
+- [x] `T7` — Playwright maintenance.spec.ts
   - Files: tests/e2e/maintenance.spec.ts
   - Estimate: medium
   - Kind: test
