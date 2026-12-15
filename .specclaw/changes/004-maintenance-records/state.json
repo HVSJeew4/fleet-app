@@ -1,11 +1,12 @@
 {
   "change": "004-maintenance-records",
-  "phase": "tasks",
+  "phase": "verify",
   "branch": "",
   "phases": {
     "proposal": {"status":"approved","at":"2026-12-14T18:01:59Z"},
     "spec": {"status":"done","at":"2026-12-14T18:05:40Z"},
     "design": {"status":"done","at":"2026-12-14T18:05:47Z"},
-    "tasks": {"status":"done","at":"2026-12-14T18:05:57Z"}
+    "tasks": {"status":"done","at":"2026-12-14T18:05:57Z"},
+    "verify": {"status":"passed","at":"2026-12-15T04:52:22Z","verdict":"PASS"}
   }
 }
