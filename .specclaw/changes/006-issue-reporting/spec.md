@@ -57,7 +57,11 @@ The rules already in place are not repeated here:
 - **FR-5 `reportIssue` action.** The order is the same as 005: the driver role
   check, then Zod, then the write.
   - The action reads the trip (`id, vehicle_id, status`) under the session. If
-    the trip is missing or not open, it returns `tripClosed`.
+    the trip is missing, it returns `tripClosed`. A closed trip is left to the
+    database (FR-1): it accepts a replay of the driver's own issue id (EC-3)
+    and refuses a new report with 42501, which maps to `tripClosed`.
+    (Amended during build: the original wording refused every closed trip in
+    the action, which made EC-3 impossible.)
   - It upserts the issue by client `id` with ignore-duplicates.
   - `vehicle_id` comes from the trip, and `reported_by` from the session.
   - Error mapping: 42501 → `tripClosed`, 22023 → `invalid`, anything else →
@@ -121,7 +125,8 @@ The rules already in place are not repeated here:
       reported or acknowledged), and Resolve (from any unresolved status);
     - Log repair, a link to `/app/maintenance/new?vehicle=<v>&issue=<id>`.
   - The Owner sees no actions.
-- **FR-11 `setIssueStatus(id, status)` action.**
+- **FR-11 `setIssueStatus` action** (a form action taking `id` and `status`
+  fields).
   - Fleet Manager and Editor only.
   - Zod: the target is one of acknowledged, in_progress or resolved.
   - It runs an update with `.select('id')`:

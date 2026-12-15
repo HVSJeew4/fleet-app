@@ -211,7 +211,7 @@ test.describe('issues', () => {
     const resolved = fm.locator('[data-testid="issue-column"][data-status="resolved"]');
     await expect(resolved.getByTestId('issue-card').filter({ hasText: description })).toHaveCount(1);
     await openIssue(fm, description);
-    await expect(fm.getByTestId('issue-driver-cost')).toContainText('25.00');
+    await expect(fm.getByTestId('issue-driver-cost')).toContainText('€25.00');
     await fm.context().close();
 
     await ensureNoOpenTrip(page);
@@ -231,9 +231,11 @@ test.describe('issues', () => {
     await page.getByTestId('driver-action-outbox').click();
     const item = page.locator('[data-testid="outbox-item"][data-kind="issue"]').first();
     await expect(item).toHaveAttribute('data-state', 'pending');
+    await expect(item.getByTestId('outbox-state')).toHaveText('Saved on phone');
 
     await context.setOffline(false);
     await expect(item).toHaveAttribute('data-state', 'synced', { timeout: 15_000 });
+    await expect(item.getByTestId('outbox-state')).toHaveText('Synced');
 
     await page.getByTestId('driver-back').click();
     await page.getByTestId('driver-action-history').click();
