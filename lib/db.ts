@@ -50,6 +50,9 @@ export type ProfileRow = Tables<'profiles'>;
 export type VehicleRow = Tables<'vehicles'>;
 export type SettingRow = Tables<'settings'>;
 export type AlertRow = Tables<'alerts'>;
+// Change 007.
+export type ServiceRuleRow = Tables<'service_rules'>;
+export type ServiceStatusRow = Tables<'service_status'>;
 
 // Change 002. The detail page reads derived figures from the database rather
 // than recomputing them (CLAUDE.md rule 3), so the view rows are the types the

@@ -49,7 +49,7 @@ This change follows the same wave shape as 005 and 006:
 
 ### Wave 3 — Server code, then UI
 
-- [ ] `T4` — Schemas, actions, queries, roles, strings
+- [x] `T4` — Schemas, actions, queries, roles, strings
   - Files: features/alerts/schema.ts, features/alerts/schema.test.ts, features/alerts/actions.ts, features/alerts/queries.ts, features/service-rules/schema.ts, features/service-rules/schema.test.ts, features/service-rules/actions.ts, features/service-rules/queries.ts, features/settings/schema.ts, features/settings/schema.test.ts, features/settings/actions.ts, features/settings/queries.ts, lib/auth.ts, lib/db.ts, lib/strings.ts
   - Depends: T3
   - Estimate: medium

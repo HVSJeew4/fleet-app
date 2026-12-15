@@ -163,3 +163,16 @@ export const DRIVER_WRITE_ROLES: readonly UserRole[] = ['driver'];
  * through the driver app. Change 006-issue-reporting, design D8.
  */
 export const ISSUE_WRITE_ROLES: readonly UserRole[] = ['fleet_manager', 'editor'];
+
+/**
+ * Who may write service rules and alert thresholds. ARCHITECTURE 6.2:
+ * "Service rules and settings | Read | Read, write | Read | None" -- only the
+ * Fleet Manager writes. Change 007-service-rules-alerts, design D9.
+ */
+export const RULE_WRITE_ROLES: readonly UserRole[] = ['fleet_manager'];
+
+/** Who opens /app/settings: the Owner reads it, the Fleet Manager edits it. */
+export const SETTINGS_READ_ROLES: readonly UserRole[] = ['owner', 'fleet_manager'];
+
+/** Who acknowledges alerts. ARCHITECTURE 6.2: every console role. */
+export const ALERT_ACK_ROLES: readonly UserRole[] = ['owner', 'fleet_manager', 'editor'];
