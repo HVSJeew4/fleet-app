@@ -36,3 +36,6 @@
   - New: 2 open_trip_stale alerts for trips open since 2026-12-04. Levels moved because they were last computed at seed time.
   - Vehicles, rules, maintenance, issues and trips counts unchanged. db:test live: 263/263. Types regenerated.
 - T5/T6: select-all folded into alert-inbox.tsx (selection is client state there), so no select-all.tsx; format.ts added for source links and Rome times. Inbox vehicle filter reuses maintenance vehicleOptions.
+- T7: first alerts.spec run failed AC-14 — the thresholds form had a `key` of its values, so a successful save remounted it and dropped the "saved" message. The save itself had worked (alert.stale_trip_days 7→8 live). Key removed; the value was restored to 7 (one-row update, `where value = 8`) — this reverts the test's own side effect.
+- T7 gate: alerts.spec 4/4; full e2e serially on a production server 57 passed / 19 skipped / 0 failed; lint 0; tsc 0; vitest 361/361; db:test 263/263; build OK.
+- E2E leaves behind: acknowledged alerts (2 per run) and the deactivated vehicle rule `e2e_check` on DEMO-004 (reactivated, not duplicated, by the next run).

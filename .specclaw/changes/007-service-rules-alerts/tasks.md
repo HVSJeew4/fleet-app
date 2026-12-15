@@ -70,7 +70,7 @@ This change follows the same wave shape as 005 and 006:
 
 ### Wave 4 — E2E and gate
 
-- [ ] `T7` — Playwright alerts.spec.ts; full gate
+- [x] `T7` — Playwright alerts.spec.ts; full gate
   - Files: tests/e2e/alerts.spec.ts
   - Depends: T5, T6
   - Estimate: medium

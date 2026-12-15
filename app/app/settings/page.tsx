@@ -64,7 +64,7 @@ export default async function SettingsPage() {
           <CardTitle className="text-base font-medium">{t.thresholds.title}</CardTitle>
         </CardHeader>
         <CardContent className="px-4">
-          <ThresholdsForm key={JSON.stringify(thresholds)} values={thresholds} mayWrite={mayWrite} />
+          <ThresholdsForm values={thresholds} mayWrite={mayWrite} />
         </CardContent>
       </Card>
     </div>
