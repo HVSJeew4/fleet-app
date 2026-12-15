@@ -109,7 +109,7 @@ This change follows the same wave shape as 003 and 004:
     - Follow FR-12 … FR-17 and FR-20, and design D3 and D9.
     - Targets are at least 48 px and readings use numeric keypads.
     - Add `data-testid` hooks for the e2e tests.
-- [ ] `T8` — E2E driver journeys and the full gate
+- [x] `T8` — E2E driver journeys and the full gate
   - Files: tests/e2e/driver.spec.ts
   - Depends: T7
   - Estimate: medium
