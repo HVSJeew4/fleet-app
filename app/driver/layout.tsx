@@ -1,6 +1,7 @@
 import { requireRole } from '@/lib/auth';
 import { strings } from '@/lib/strings';
 import { signOut } from '@/app/(auth)/login/actions';
+import { RegisterServiceWorker } from '@/features/pwa/register-sw';
 
 /**
  * Driver shell.
@@ -27,6 +28,7 @@ export default async function DriverLayout({
 
   return (
     <div className="driver-shell flex min-h-dvh flex-col bg-background">
+      <RegisterServiceWorker />
       <header className="flex h-14 shrink-0 items-center justify-between border-b border-border bg-card px-4">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold">{strings.app.shortName}</p>

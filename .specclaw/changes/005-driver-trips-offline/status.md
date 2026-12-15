@@ -33,3 +33,5 @@
 
 
 **T3 (2026-12-15):** 0016 applied live. Before/after snapshots identical (trips 1456, open 4, refuels 2906, checks 7280, active 40, on_trip 4, other policies md5 190c55ac…); new functions 0 → 3. Live db:test 203/203. Types regenerated.
+
+**T6 (2026-12-15):** D7 fallback used — @serwist/turbopack 9.6 hard-requires esbuild (not approved), so serwist/@serwist/turbopack were uninstalled and a hand-written public/sw.js ships instead (network-first /driver navigations, stale-while-revalidate /_next/static). Build passes; manifest, sw.js and icons served 200. Follow-ups for T7: move the manifest name into lib/strings.ts; clear the driver page cache on sign-out (shared phones).

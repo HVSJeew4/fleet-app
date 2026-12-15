@@ -81,7 +81,7 @@ This change follows the same wave shape as 003 and 004:
   - Notes:
     - Follow FR-9 … FR-11 and design D4. Add `dexie`.
     - Covers AC-8 and AC-9.
-- [ ] `T6` — PWA: manifest, icons and the Serwist worker
+- [x] `T6` — PWA: manifest, icons and the Serwist worker
   - Files:
     - app/manifest.ts, app/sw.ts, next.config.ts
     - public/icons/icon-192.png, public/icons/icon-512.png

@@ -31,6 +31,17 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // Change 005 / T6, design D7. The worker must never be served from
+        // the HTTP cache, or a fixed worker waits a day to reach the phones.
+        // Next merges these with the headers above rather than replacing them.
+        source: '/sw.js',
+        headers: [
+          { key: 'Content-Type', value: 'application/javascript; charset=utf-8' },
+          { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+          { key: 'Content-Security-Policy', value: "default-src 'self'; script-src 'self'" },
+        ],
+      },
     ];
   },
 };
