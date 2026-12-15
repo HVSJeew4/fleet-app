@@ -31,3 +31,4 @@
 ## Issues
 
 
+**PR:** pending — open via https://github.com/HVSJeew4/fleet-app/compare/specclaw/003-parts-stock-ledger...specclaw/004-maintenance-records?expand=1 (stacked on 003)
