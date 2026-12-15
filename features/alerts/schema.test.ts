@@ -6,19 +6,19 @@ const ID = '3f1c2b9a-1d2e-4f5a-8b6c-7d8e9f0a1b2c';
 
 describe('parseAlertFilters (AC-11)', () => {
   it('defaults to unacknowledged', () => {
-    expect(parseAlertFilters({})).toEqual({ ack: 'open' });
+    expect(parseAlertFilters({})).toEqual({ ack: 'open', page: 1 });
   });
 
   it('keeps valid filters', () => {
     expect(
-      parseAlertFilters({ type: 'service_due', level: 'overdue', vehicle: ID, ack: 'all' })
-    ).toEqual({ type: 'service_due', level: 'overdue', vehicle: ID, ack: 'all' });
+      parseAlertFilters({ type: 'service_due', level: 'overdue', vehicle: ID, ack: 'all', page: '3' })
+    ).toEqual({ type: 'service_due', level: 'overdue', vehicle: ID, ack: 'all', page: 3 });
   });
 
   it('drops invalid values instead of throwing', () => {
-    expect(parseAlertFilters({ type: 'nope', level: 'ok', vehicle: 'x', ack: 'some' })).toEqual({
-      ack: 'open',
-    });
+    expect(
+      parseAlertFilters({ type: 'nope', level: 'ok', vehicle: 'x', ack: 'some', page: '0' })
+    ).toEqual({ ack: 'open', page: 1 });
   });
 
   it('takes the first of repeated params', () => {

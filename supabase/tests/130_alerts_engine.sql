@@ -7,7 +7,7 @@
 -- Alerts x1..x4 are raised by hand (source_table 'tests') for acknowledgement.
 
 begin;
-select plan(37);
+select plan(43);
 select tests.seed_fixtures();
 
 insert into vehicles (id, registration_no, make, model, vehicle_type, fuel_type,
@@ -229,6 +229,28 @@ select is(fn_run_scheduled_jobs('2026-12-22 13:00+00') -> 'weekly', 'false'::jso
 select pg_temp.stamp('jobs.weekly_last_run', '2026-12-13 13:00+00');
 select is(fn_run_scheduled_jobs('2026-12-22 13:00+00') -> 'weekly', 'true'::jsonb,
   'AC-2: a stamp nine days old catches up');
+
+-- ---------------------------------------------------------------------------
+-- 0019 / FR-6: no client can reach the alert-writing functions
+-- ---------------------------------------------------------------------------
+create or replace function pg_temp.client_can_run(p_sig text)
+returns boolean language sql as $$
+  select has_function_privilege('anon', p_sig, 'execute')
+      or has_function_privilege('authenticated', p_sig, 'execute')
+$$;
+
+select ok(not pg_temp.client_can_run('fn_raise_alert(alert_type, uuid, text, uuid, alert_level, text, text)'),
+  'FR-6: clients cannot call fn_raise_alert');
+select ok(not pg_temp.client_can_run('fn_clear_alerts_for_source(alert_type, text, uuid)'),
+  'FR-6: clients cannot call fn_clear_alerts_for_source');
+select ok(not pg_temp.client_can_run('fn_sync_document_alerts(uuid, doc_type)'),
+  'FR-6: clients cannot call fn_sync_document_alerts');
+select ok(not pg_temp.client_can_run('recalc_service_status(uuid)'),
+  'FR-6: clients cannot call recalc_service_status');
+select ok(not pg_temp.client_can_run('fn_nightly_alert_sweep()'),
+  'FR-6: clients cannot call fn_nightly_alert_sweep');
+select ok(not pg_temp.client_can_run('fn_weekly_stale_trip_sweep()'),
+  'FR-6: clients cannot call fn_weekly_stale_trip_sweep');
 
 select * from finish();
 rollback;

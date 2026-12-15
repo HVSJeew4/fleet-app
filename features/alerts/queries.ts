@@ -101,7 +101,9 @@ export async function alertInbox(
   const { data, error, count } = await query
     .order('level', { ascending: false })
     .order('created_at', { ascending: false })
-    .limit(INBOX_PAGE_SIZE);
+    // id breaks ties so pages never overlap or skip a row.
+    .order('id', { ascending: true })
+    .range((filters.page - 1) * INBOX_PAGE_SIZE, filters.page * INBOX_PAGE_SIZE - 1);
 
   if (error !== null) throw error;
 

@@ -30,6 +30,7 @@ export const alertFiltersSchema = z.object({
   level: z.enum(OPEN_ALERT_LEVELS).optional(),
   vehicle: z.guid().optional(),
   ack: z.enum(ACK_FILTERS).default('open'),
+  page: z.coerce.number().int().min(1).max(1000).default(1),
 });
 
 export type AlertFilters = z.infer<typeof alertFiltersSchema>;

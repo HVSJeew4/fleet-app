@@ -39,3 +39,8 @@
 - T7: first alerts.spec run failed AC-14 — the thresholds form had a `key` of its values, so a successful save remounted it and dropped the "saved" message. The save itself had worked (alert.stale_trip_days 7→8 live). Key removed; the value was restored to 7 (one-row update, `where value = 8`) — this reverts the test's own side effect.
 - T7 gate: alerts.spec 4/4; full e2e serially on a production server 57 passed / 19 skipped / 0 failed; lint 0; tsc 0; vitest 361/361; db:test 263/263; build OK.
 - E2E leaves behind: acknowledged alerts (2 per run) and the deactivated vehicle rule `e2e_check` on DEMO-004 (reactivated, not duplicated, by the next run).
+- Verify round 1 (independent agent): PARTIAL — 14/16 MET, AC-11 nuance, AC-12 partial; 1 BLOCK.
+  - BLOCK confirmed live (read-only `has_function_privilege`): anon and authenticated could execute fn_raise_alert, fn_clear_alerts_for_source, fn_sync_document_alerts, recalc_service_status, fn_nightly_alert_sweep, fn_weekly_stale_trip_sweep (pre-existing since 0004/0010).
+  - Fix: migration 0019 revokes them from public, anon and authenticated, plus 6 pgTAP assertions in 130. Dry run with 0019 inlined: 269/269. Not yet applied live (needs go-ahead).
+  - WARN paging: inbox now pages (`page` param, Previous/Next, stable order by id).
+  - WARN AC-12: the e2e test now asserts the bell text equals the default total (or 99+) and covers paging. Spec FR-6, FR-8 and AC-12 amended.

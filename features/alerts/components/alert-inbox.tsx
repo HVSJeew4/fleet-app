@@ -25,16 +25,20 @@ import { alertSourceHref } from './format';
 /**
  * The alerts inbox table (FR-8, FR-9, FR-10).
  *
+ * One page of up to INBOX_PAGE_SIZE rows; the page adds Previous / Next.
  * Selection is client state; the bulk form posts the selected ids as hidden
  * inputs, so each row's own Acknowledge form never nests inside it.
  */
 export function AlertInbox({
   rows,
   total,
+  offset,
   emptyMessage,
 }: {
   rows: InboxAlert[];
   total: number;
+  /** Rows before this page, for the "Showing 51–100 of 250" line. */
+  offset: number;
   emptyMessage: string;
 }) {
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
@@ -83,7 +87,7 @@ export function AlertInbox({
           {selected.size > 0 ? ` (${selected.size})` : ''}
         </Button>
         <span className="text-sm text-muted-foreground" data-testid="alerts-total">
-          {strings.alerts.showing(rows.length, total)}
+          {strings.alerts.showing(offset + 1, offset + rows.length, total)}
         </span>
         {state.error === undefined ? null : (
           <span role="alert" className="text-sm text-destructive">

@@ -56,6 +56,17 @@ test('AC-12: the fleet manager filters the inbox and acknowledges an alert', asy
   await expect(page.getByTestId('alerts-last-checked')).not.toContainText('Not checked yet');
 
   const before = await inboxTotal(page);
+  // The bell counts the same rows as the default inbox (FR-12), capped at 99+.
+  await expect(page.getByTestId('alert-bell-count')).toHaveText(before > 99 ? '99+' : String(before));
+
+  // FR-8: page size 50, with a way past it.
+  if (before > 50) {
+    await page.getByTestId('alerts-next').click();
+    await page.waitForURL(/page=2/);
+    await expect(page.getByTestId('alerts-total')).toContainText(`Showing 51–`);
+    await page.getByTestId('alerts-prev').click();
+    await page.waitForURL(/\/app\/alerts$/);
+  }
 
   await page.getByTestId('alert-filter-level').click();
   await page.getByRole('option', { name: 'Upcoming' }).click();

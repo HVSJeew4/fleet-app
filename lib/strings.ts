@@ -694,7 +694,11 @@ export const strings = {
     acknowledgedBy: (name: string, when: string) => `${name}, ${when}`,
     empty: 'No open alerts match these filters.',
     emptyUnacknowledged: 'Every open alert has been acknowledged.',
-    showing: (shown: number, total: number) => `Showing ${shown} of ${total}.`,
+    showing: (from: number, to: number, total: number) =>
+      total === 0 ? 'No alerts.' : `Showing ${from}–${to} of ${total}.`,
+    previous: 'Previous',
+    next: 'Next',
+    pages: 'Pages',
     errors: {
       forbidden: 'You do not have permission to acknowledge alerts.',
       nothingSelected: 'Select at least one alert.',

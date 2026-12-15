@@ -30,6 +30,7 @@
   - `fn_acknowledge_alerts(p_ids uuid[]) returns integer` is security definer and requires an active owner, fleet_manager or editor (42501 otherwise).
   - It sets `acknowledged_by = auth.uid()` and `acknowledged_at = now()` on the listed alerts that are open and not yet acknowledged, and returns the count.
   - The direct update policies `alerts_owner_ack`, `alerts_fm_ack` and `alerts_editor_ack` are dropped, so no client can update `alerts` directly.
+  - No client (anon or authenticated) can execute the alert-writing functions `fn_raise_alert`, `fn_clear_alerts_for_source`, `fn_sync_document_alerts`, `recalc_service_status`, `fn_nightly_alert_sweep` or `fn_weekly_stale_trip_sweep` (migration 0019, added at verify).
 - **FR-7 — Escalation re-raises (unchanged, now tested).** An acknowledged alert whose level rises is un-acknowledged by `fn_raise_alert` (existing EC-09).
 
 ### Console
@@ -38,7 +39,7 @@
   - Lists open alerts, worst level first and then newest.
   - Columns: level badge, type, title and message, vehicle registration (linked), raised time, and acknowledged by / at.
   - Filters in the URL: `type`, `level`, `vehicle`, `ack` (`open` = unacknowledged, default, | `all`).
-  - Page size 50 with a total count.
+  - Page size 50 with a total count, and Previous / Next links (`page` in the URL).
 - **FR-9 — Acknowledge from the inbox.**
   - A checkbox per row, a select-all checkbox, and an "Acknowledge selected" button.
   - A per-row "Acknowledge" button.
@@ -102,7 +103,7 @@
 | AC-9 | Acknowledging an alert already acknowledged or cleared changes nothing and is not counted. An acknowledged alert that escalates is un-acknowledged. | pgTAP 130 |
 | AC-10 | All earlier suites (010–120) still pass with 0018 applied. | `npm run db:test` |
 | AC-11 | Schemas: the rule schema rejects no intervals, a bad slug, km out of range, and both or neither scope. The threshold schema rejects zero, negatives and values over the bounds. Alert filter parsing defaults to `ack=open`. | Vitest |
-| AC-12 | E2E: the FM opens `/app/alerts`, filters by level and acknowledges one alert, which leaves the default list. The bell count drops by one. | Playwright |
+| AC-12 | E2E: the FM opens `/app/alerts` from the bell, and the bell shows the default inbox total (or "99+" above 99). The FM pages past 50, filters by level and acknowledges one alert, which leaves the default list, and the default total drops by one. | Playwright |
 | AC-13 | E2E: the FM creates a vehicle-level rule in Settings and sees it on that vehicle's Services section with a level badge. The FM then deactivates it, and it is gone from the section. | Playwright |
 | AC-14 | E2E: the FM changes a threshold and sees it saved after a reload. The owner sees Settings read-only, with no save or add buttons. The editor is sent away from `/app/settings`. | Playwright |
 | AC-15 | E2E: the vehicle page shows a Services section with rows and badges, and an Alerts row can be acknowledged there. | Playwright |
@@ -118,3 +119,8 @@
 - **EC-6.** Acknowledging an empty array returns 0.
 - **EC-7.** A changed `locale.timezone` is honoured on the next hourly run. A malformed one falls back to Europe/Rome.
 - **EC-8.** A threshold save under the owner role is refused by RLS. The action maps this to the `forbidden` code, and the UI never offers it.
+
+## Amendments at verify (2026-12-15)
+
+- **FR-6** gained the function-execute clause. The verifier found these functions were reachable through the API (pre-existing since 0004/0010), which left defect 3 open by another route. Fixed in 0019.
+- **FR-8 / AC-12.** Paging was missing and is added. With about 250 open alerts the bell shows "99+", so a drop of one is not visible on it. AC-12 now asserts that the bell matches the default total, and that the total drops.
