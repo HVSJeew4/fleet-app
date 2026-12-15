@@ -32,7 +32,10 @@ rules already run in Postgres (changes 001 and 002) and are not repeated here.
     open trip on it (`auth_driver_vehicle`, 0007).
 - **FR-2 Startable vehicles only.** `trips_driver_insert` is replaced. It also
   requires the vehicle to be `active`, checked through a new security definer
-  helper `auth_vehicle_startable(uuid)` (decision 2). The existing unique
+  helper `auth_vehicle_startable(vehicle_id, trip_id)` (decision 2). The second
+  argument lets a replay of the driver's own already-synced start through:
+  Postgres checks an insert policy before ON CONFLICT, and by then the vehicle
+  is `on_trip`. The existing unique
   indexes still enforce "one open trip per driver and per vehicle".
 - **FR-3 Refuels follow their trip.** `refuels_driver_insert` is replaced. It
   keeps the 0007 conditions (the trip is the driver's own and still `open`)
@@ -76,8 +79,9 @@ rules already run in Postgres (changes 001 and 002) and are not repeated here.
   - If no row was updated, it re-reads the trip:
     - closed and the driver's own: `ok` (a replay);
     - otherwise: `notFound`.
-  - Every action returns a result `{ ok: true }` or
-    `{ ok: false, code, retryable: false }`; none of them redirects. A thrown
+  - Every action returns a result `{ ok: true }` or `{ ok: false, code }`
+    (every refusal is final, so there is no `retryable` flag); none of them
+    redirects. A thrown
     network error is the client's signal that it is offline.
 
 **Offline outbox (`offline/`)**
@@ -161,8 +165,10 @@ rules already run in Postgres (changes 001 and 002) and are not repeated here.
 - **FR-19 Installable.**
   - `app/manifest.ts`: name "Fleet Driver", `start_url` `/driver`, `display`
     standalone, and 192 px and 512 px icons.
-  - A Serwist service worker precaches the build assets and caches `/driver`
-    navigations network-first, falling back to the cache.
+  - A service worker caches `/driver` navigations network-first, falling back
+    to the cache, and `/_next/static` assets as they are loaded. Built: the
+    hand-written `public/sw.js` fallback (design D7), so assets are cached on
+    the first online visit rather than precached from a build manifest.
   - The worker is registered only on `/driver`, and only in production builds.
 
 **Console**

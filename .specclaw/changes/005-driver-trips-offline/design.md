@@ -41,8 +41,10 @@ filters `where driver_id = auth.uid()`.
 Each policy is dropped and recreated in 0016. 0007 is never edited.
 
 - `trips_driver_insert` keeps its current conditions and adds
-  `auth_vehicle_startable(vehicle_id)`. That helper is a security definer SQL
-  function: `exists (select 1 from vehicles where id = $1 and status = 'active')`.
+  `auth_vehicle_startable(vehicle_id, id)`. That helper is a security definer SQL
+  function: the vehicle is `active`, or a trip with this id by this driver on
+  this vehicle already exists (a replay; the insert policy is checked before
+  ON CONFLICT).
 
   The vehicle status trigger sets `on_trip` after the insert, so
   "no open trip" is covered by both the status check and the unique index.
