@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/badge';
 import { strings } from '@/lib/strings';
 import { cn } from '@/lib/utils';
-import type { AlertLevel, VehicleStatus } from '@/lib/db';
+import type { AlertLevel, IssueSeverity, IssueStatus, VehicleStatus } from '@/lib/db';
 
 /**
  * Status and alert-level badges.
@@ -153,4 +153,61 @@ export function StockStatusBadge({
 }) {
   const { tone, label } = stockBadge(qty, min);
   return <Badge className={cn(TONE[tone], className)}>{label}</Badge>;
+}
+
+/**
+ * An issue's severity and status.
+ *
+ * Change 006-issue-reporting / T6. CLAUDE.md: green ok, amber due, red
+ * broken. A minor issue reads green, a major one amber, and a stopped vehicle
+ * red. A resolved issue reads green; an open one amber until someone has
+ * started work, then upcoming.
+ */
+const SEVERITY_TONE: Record<IssueSeverity, Tone> = {
+  minor: 'ok',
+  major: 'due',
+  vehicle_stopped: 'overdue',
+};
+
+const ISSUE_STATUS_TONE: Record<IssueStatus, Tone> = {
+  reported: 'due',
+  acknowledged: 'upcoming',
+  in_progress: 'upcoming',
+  resolved: 'ok',
+};
+
+export function issueSeverityBadge(severity: IssueSeverity): { tone: Tone; label: string } {
+  return { tone: SEVERITY_TONE[severity], label: strings.issues.severities[severity] };
+}
+
+export function issueStatusBadge(status: IssueStatus): { tone: Tone; label: string } {
+  return { tone: ISSUE_STATUS_TONE[status], label: strings.issues.statuses[status] };
+}
+
+export function IssueSeverityBadge({
+  severity,
+  className,
+}: {
+  severity: IssueSeverity;
+  className?: string;
+}) {
+  const { tone, label } = issueSeverityBadge(severity);
+  return <Badge className={cn(TONE[tone], className)}>{label}</Badge>;
+}
+
+export function IssueStatusBadge({
+  status,
+  className,
+  ...rest
+}: {
+  status: IssueStatus;
+  className?: string;
+  'data-testid'?: string;
+}) {
+  const { tone, label } = issueStatusBadge(status);
+  return (
+    <Badge className={cn(TONE[tone], className)} data-status={status} {...rest}>
+      {label}
+    </Badge>
+  );
 }

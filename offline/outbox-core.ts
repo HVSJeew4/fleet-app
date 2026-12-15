@@ -1,3 +1,4 @@
+import type { ReportIssueInput } from '@/features/issues/driver-schema';
 import type { RefuelInput } from '@/features/refuels/schema';
 import type {
   ActionErrorCode,
@@ -27,7 +28,7 @@ import type { DriverSnapshot } from '@/features/trips/types';
 // Types
 // ---------------------------------------------------------------------------
 
-export type OutboxKind = 'start' | 'refuel' | 'end';
+export type OutboxKind = 'start' | 'refuel' | 'end' | 'issue';
 export type OutboxState = 'pending' | 'sending' | 'failed' | 'synced';
 
 /** What each kind carries: the parsed form values, exactly as the action takes them. */
@@ -35,6 +36,8 @@ export interface OutboxPayloads {
   start: StartTripInput;
   refuel: RefuelInput;
   end: EndTripInput;
+  /** Change 006, design D5. Like a refuel, it queues behind its trip's start. */
+  issue: ReportIssueInput;
 }
 
 interface OutboxItemBase {
@@ -116,6 +119,8 @@ function send(item: OutboxItem, senders: Senders): Promise<ActionResult> {
       return senders.refuel(item.payload);
     case 'end':
       return senders.end(item.payload);
+    case 'issue':
+      return senders.issue(item.payload);
   }
 }
 

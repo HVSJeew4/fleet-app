@@ -3,6 +3,7 @@
 import { liveQuery } from 'dexie';
 import { useCallback, useEffect, useState } from 'react';
 
+import { reportIssue } from '@/features/issues/driver-actions';
 import { logRefuel } from '@/features/refuels/actions';
 import { endTrip, startTrip } from '@/features/trips/actions';
 
@@ -34,6 +35,7 @@ const senders: Senders = {
   start: startTrip,
   refuel: logRefuel,
   end: endTrip,
+  issue: reportIssue,
 };
 
 export interface UseOutbox {

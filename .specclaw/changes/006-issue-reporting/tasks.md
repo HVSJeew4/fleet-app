@@ -53,7 +53,7 @@ This change follows the same wave shape as 003 to 005:
 
 ### Wave 3 — Application
 
-- [ ] `T4` — Issue schemas and actions, outbox kind `issue`, snapshot issues
+- [x] `T4` — Issue schemas and actions, outbox kind `issue`, snapshot issues
   - Files:
     - features/issues/schema.ts, features/issues/schema.test.ts
     - features/issues/actions.ts, features/issues/actions.test.ts
@@ -65,7 +65,7 @@ This change follows the same wave shape as 003 to 005:
   - Kind: impl
   - Notes: covers FR-5, FR-6, FR-8 (data), FR-11, FR-12 (action), D5 and D6,
     and AC-9 … AC-11.
-- [ ] `T5` — Driver Report issue screen and My issues
+- [x] `T5` — Driver Report issue screen and My issues
   - Files:
     - features/trips/components/driver/report-issue-screen.tsx
     - features/trips/components/driver/home-screen.tsx
@@ -76,7 +76,7 @@ This change follows the same wave shape as 003 to 005:
   - Estimate: medium
   - Kind: impl
   - Notes: FR-7 and FR-8.
-- [ ] `T6` — Console board, detail, status actions, New issue, Log repair prefill, nav and links
+- [x] `T6` — Console board, detail, status actions, New issue, Log repair prefill, nav and links
   - Files:
     - features/issues/queries.ts, features/issues/components/*
     - app/app/issues/**

@@ -74,6 +74,32 @@ function refuelItem(tripId: string, createdAt: number): OutboxItem {
   };
 }
 
+function issueItem(tripId: string, createdAt: number): OutboxItem {
+  return {
+    id: nextId(),
+    kind: 'issue',
+    tripId,
+    createdAt,
+    state: 'pending',
+    attempts: 0,
+    ownerId: 'driver-a',
+    label: 'Major · Brakes',
+    payload: {
+      id: nextId(),
+      trip_id: tripId,
+      reported_at: '2026-12-15T11:00:00.000Z',
+      category: 'brakes',
+      severity: 'major',
+      description: 'Brakes pull to the left',
+      location_text: undefined,
+      odometer_km: 500300,
+      fixed_by_driver: false,
+      driver_fix_notes: undefined,
+      driver_cost: undefined,
+    },
+  };
+}
+
 function endItem(tripId: string, createdAt: number, extra: Partial<OutboxItem> = {}): OutboxItem {
   return {
     id: nextId(),
@@ -119,6 +145,7 @@ function snapshot(open: boolean, extra: Partial<DriverSnapshot> = {}): DriverSna
       },
     ],
     history: [],
+    issues: [],
     ...extra,
   };
 }
@@ -165,6 +192,7 @@ function scriptedSenders(answer: (kind: string, tripId: string) => ActionResult 
     start: (p) => reply('start', p.id),
     refuel: (p) => reply('refuel', p.trip_id),
     end: (p) => reply('end', p.trip_id),
+    issue: (p) => reply('issue', p.trip_id),
   };
   return { senders, sent };
 }
@@ -360,6 +388,63 @@ describe('runSync, further cases', () => {
 // ---------------------------------------------------------------------------
 // FR-9 pruning
 // ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// Change 006, AC-11 and EC-1: kind `issue`
+// ---------------------------------------------------------------------------
+
+describe('kind issue (change 006, AC-11)', () => {
+  it('is sent through senders.issue, after the start of its trip', async () => {
+    const items = [startItem(LOCAL_TRIP, 1), issueItem(LOCAL_TRIP, 2)];
+    const store = new MemoryStore(items);
+    const { senders, sent } = scriptedSenders(() => ({ ok: true }));
+
+    expect(await runSync(store, senders)).toEqual({ synced: 2, stop: 'done' });
+    expect(sent).toEqual([`start:${LOCAL_TRIP}`, `issue:${LOCAL_TRIP}`]);
+  });
+
+  it('waits behind a queued start that the server refuses (EC-1)', async () => {
+    const items = [startItem(LOCAL_TRIP, 1), issueItem(LOCAL_TRIP, 2)];
+    const store = new MemoryStore(items);
+    const { senders, sent } = scriptedSenders((kind) =>
+      kind === 'start' ? { ok: false, code: 'vehicleUnavailable' } : { ok: true }
+    );
+
+    expect(await runSync(store, senders)).toEqual({ synced: 0, stop: 'failed' });
+
+    const [start, issue] = items as [OutboxItem, OutboxItem];
+    expect(store.state(start)).toMatchObject({ state: 'failed', error: 'vehicleUnavailable' });
+    expect(store.state(issue).state).toBe('pending');
+    expect(sent).toEqual([`start:${LOCAL_TRIP}`]);
+  });
+
+  it('a refused issue blocks the end queued behind it', async () => {
+    const items = [issueItem(SERVER_TRIP, 1), endItem(SERVER_TRIP, 2)];
+    const store = new MemoryStore(items);
+    const { senders, sent } = scriptedSenders((kind) =>
+      kind === 'issue' ? { ok: false, code: 'tripClosed' } : { ok: true }
+    );
+
+    expect(await runSync(store, senders)).toEqual({ synced: 0, stop: 'failed' });
+    expect(sent).toEqual([`issue:${SERVER_TRIP}`]);
+  });
+
+  it('effectiveTrip ignores issue items, whatever their state', () => {
+    const issues = [
+      issueItem(SERVER_TRIP, 1),
+      { ...issueItem(LOCAL_TRIP, 2), state: 'failed' as const },
+      { ...issueItem(LOCAL_TRIP, 3), state: 'synced' as const },
+    ];
+
+    expect(effectiveTrip(snapshot(true), issues)).toEqual(effectiveTrip(snapshot(true), []));
+    expect(effectiveTrip(snapshot(false), issues)).toBeNull();
+
+    const withStart = [startItem(LOCAL_TRIP, 0), ...issues];
+    expect(effectiveTrip(snapshot(false), withStart)).toEqual(
+      effectiveTrip(snapshot(false), [startItem(LOCAL_TRIP, 0)])
+    );
+  });
+});
 
 describe('pruneSynced (FR-9)', () => {
   it('returns only synced items older than 7 days', () => {

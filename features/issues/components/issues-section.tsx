@@ -1,3 +1,6 @@
+import Link from 'next/link';
+import type { Route } from 'next';
+
 import { Section } from '@/features/shared/section';
 import { Badge } from '@/components/ui/badge';
 import { strings } from '@/lib/strings';
@@ -8,7 +11,8 @@ import { ISSUES_PAGE_SIZE, recentIssues } from '../queries';
 /**
  * Issues and breakdowns reported against one vehicle.
  *
- * Change 002-vehicles-documents-detail / T13. Spec FR-20.
+ * Change 002-vehicles-documents-detail / T13. Spec FR-20. Change 006 FR-14:
+ * each row links to the issue's page.
  *
  * The empty message says "none reported", not "none" — the difference matters
  * when someone is deciding whether to send this truck out.
@@ -39,7 +43,12 @@ export async function IssuesSection({ vehicleId }: { vehicleId: string }) {
               >
                 {i.severity.replace('_', ' ')}
               </Badge>
-              <span className="min-w-0 flex-1 truncate">{i.description}</span>
+              <Link
+                href={`/app/issues/${i.id}` as Route}
+                className="min-w-0 flex-1 truncate underline-offset-4 hover:underline"
+              >
+                {i.description}
+              </Link>
               <span className="ml-auto text-muted-foreground capitalize">
                 {i.status.replace('_', ' ')}
               </span>

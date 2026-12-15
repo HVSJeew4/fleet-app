@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { alertBadge, stockBadge, stockStatus, vehicleBadge } from './status-badge';
+import {
+  alertBadge,
+  issueSeverityBadge,
+  issueStatusBadge,
+  stockBadge,
+  stockStatus,
+  vehicleBadge,
+} from './status-badge';
 import { strings } from '@/lib/strings';
 import type { AlertLevel, VehicleStatus } from '@/lib/db';
 
@@ -104,5 +111,23 @@ describe('stockBadge (003 NFR-3)', () => {
   it('is green at or above the minimum', () => {
     expect(stockStatus(5, 5)).toBe('ok');
     expect(stockBadge(8, 5).tone).toBe('ok');
+  });
+});
+
+describe('issue badges (006)', () => {
+  it('reads minor green, major amber and a stopped vehicle red', () => {
+    expect(issueSeverityBadge('minor').tone).toBe('ok');
+    expect(issueSeverityBadge('major').tone).toBe('due');
+    expect(issueSeverityBadge('vehicle_stopped').tone).toBe('overdue');
+    expect(issueSeverityBadge('vehicle_stopped').label).toBe(
+      strings.issues.severities.vehicle_stopped
+    );
+  });
+
+  it('reads a resolved issue green and an unresolved one never green', () => {
+    expect(issueStatusBadge('resolved').tone).toBe('ok');
+    for (const s of ['reported', 'acknowledged', 'in_progress'] as const) {
+      expect(issueStatusBadge(s).tone).not.toBe('ok');
+    }
   });
 });

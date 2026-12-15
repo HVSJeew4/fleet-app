@@ -144,7 +144,10 @@ export async function saveSnapshot(snapshot: DriverSnapshot, savedAt: number): P
 
 export async function loadSnapshot(): Promise<{ snapshot: DriverSnapshot; savedAt: number } | null> {
   const row = await database().snapshot.get(SNAPSHOT_KEY);
-  return row === undefined ? null : { snapshot: row.snapshot, savedAt: row.savedAt };
+  if (row === undefined) return null;
+  // A snapshot stored before change 006 has no `issues`: read it as none.
+  const stored: Omit<DriverSnapshot, 'issues'> & Partial<Pick<DriverSnapshot, 'issues'>> = row.snapshot;
+  return { snapshot: { ...stored, issues: stored.issues ?? [] }, savedAt: row.savedAt };
 }
 
 /**

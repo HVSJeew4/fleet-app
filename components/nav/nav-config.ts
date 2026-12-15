@@ -68,7 +68,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: strings.nav.issues,
     icon: 'TriangleAlert',
     roles: CONSOLE,
-    built: false, // change 004
+    built: true, // change 006
   },
   {
     href: '/app/trips',

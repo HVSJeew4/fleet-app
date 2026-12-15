@@ -155,3 +155,11 @@ export const MAINTENANCE_DELETE_ROLES: readonly UserRole[] = ['fleet_manager'];
  * own" -- only a driver creates them. Change 005-driver-trips-offline, FR-6 .. FR-8.
  */
 export const DRIVER_WRITE_ROLES: readonly UserRole[] = ['driver'];
+
+/**
+ * Who may write issues from the console: change their status and log one on
+ * a driver's behalf. ARCHITECTURE 6.2: "Issues | Read | Read, write | Read,
+ * write | Create; read own" -- the Owner reads only, and a driver reports
+ * through the driver app. Change 006-issue-reporting, design D8.
+ */
+export const ISSUE_WRITE_ROLES: readonly UserRole[] = ['fleet_manager', 'editor'];

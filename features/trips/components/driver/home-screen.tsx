@@ -12,7 +12,8 @@ import { formatDateTime, formatKm, WarningList, type Screen } from './shared';
 /**
  * Driver home: the trip in progress, its warnings and the four big actions.
  *
- * Change 005-driver-trips-offline / T7. Spec FR-12, AC-14.
+ * Change 005-driver-trips-offline / T7. Spec FR-12, AC-14. Report issue is
+ * live from change 006 (FR-7), like Refuel only with an effective open trip.
  *
  * Which buttons are live follows the effective trip (FR-11), not only the
  * server snapshot, so a trip started with no signal can be refuelled and
@@ -105,10 +106,9 @@ export function HomeScreen({
         <BigAction
           label={strings.driver.reportIssue}
           Icon={TriangleAlert}
-          disabled
-          title={strings.nav.comingSoon}
+          disabled={!open}
           testId="driver-action-issue"
-          onClick={() => undefined}
+          onClick={() => onNavigate('issue')}
         />
         <BigAction
           label={strings.driver.endTrip}
@@ -149,14 +149,12 @@ function BigAction({
   label,
   Icon,
   disabled,
-  title,
   testId,
   onClick,
 }: {
   label: string;
   Icon: typeof LogIn;
   disabled: boolean;
-  title?: string;
   testId: string;
   onClick: () => void;
 }) {
@@ -165,7 +163,6 @@ function BigAction({
       type="button"
       variant={disabled ? 'outline' : 'default'}
       disabled={disabled}
-      title={title}
       onClick={onClick}
       data-testid={testId}
       className="flex h-auto min-h-24 flex-col gap-2 whitespace-normal rounded-xl p-4 text-base"

@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AlertLevelBadge } from '@/features/shared/status-badge';
 import type { DriverWarning } from '@/features/trips/types';
+import type { IssueSeverity } from '@/lib/db';
 import { strings } from '@/lib/strings';
 
 /**
@@ -13,7 +14,7 @@ import { strings } from '@/lib/strings';
  * Change 005-driver-trips-offline / T7. Spec FR-12 … FR-17.
  */
 
-export type Screen = 'home' | 'start' | 'refuel' | 'end' | 'history' | 'outbox';
+export type Screen = 'home' | 'start' | 'refuel' | 'end' | 'issue' | 'history' | 'outbox';
 
 /**
  * A typed reading from a text box: blank is undefined (the schema says
@@ -39,6 +40,16 @@ export function formatDateTime(value: string | number): string {
     minute: '2-digit',
   });
 }
+
+/**
+ * Severity colours (change 006, FR-7): green minor, amber major, red vehicle
+ * stopped, from the status tokens.
+ */
+export const SEVERITY_TONE: Record<IssueSeverity, string> = {
+  minor: 'bg-status-ok-surface text-status-ok',
+  major: 'bg-status-upcoming-surface text-status-upcoming',
+  vehicle_stopped: 'bg-status-overdue-surface text-status-overdue',
+};
 
 export function ScreenHeader({ title, onBack }: { title: string; onBack: () => void }) {
   return (

@@ -137,6 +137,7 @@ function linesTotal(lines: LineValues[]): number {
 export function MaintenanceForm({
   record,
   vehicleId,
+  issueId,
   vehicles,
   serviceTypes,
   issues,
@@ -146,6 +147,11 @@ export function MaintenanceForm({
   record?: MaintenanceDetail;
   /** The vehicle whose service types and issues are offered. */
   vehicleId: string;
+  /**
+   * An issue to preselect on create (change 006, D9: Log repair). It must be
+   * one of `issues`; the page checks. A record that fixes an issue is a repair.
+   */
+  issueId?: string;
   vehicles: VehicleOption[];
   serviceTypes: string[];
   issues: IssueOption[];
@@ -173,8 +179,9 @@ export function MaintenanceForm({
     resolver,
     defaultValues: {
       vehicle_id: saved?.vehicle_id ?? vehicleId,
-      issue_id: text(saved?.issue_id),
-      record_type: text(saved?.record_type),
+      issue_id: saved === undefined ? text(issueId) : text(saved.issue_id),
+      record_type:
+        saved === undefined ? (issueId === undefined ? '' : 'repair') : saved.record_type,
       category: text(saved?.category),
       service_type: text(saved?.service_type),
       date: saved?.date ?? today(),

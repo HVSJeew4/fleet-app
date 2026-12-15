@@ -1,4 +1,12 @@
-import type { AlertLevel, DriverHistoryRow, Json, TripOptionRow } from '@/lib/db';
+import type {
+  AlertLevel,
+  DriverHistoryRow,
+  IssueSeverity,
+  IssueStatus,
+  Json,
+  PartCategory,
+  TripOptionRow,
+} from '@/lib/db';
 
 /**
  * The driver snapshot: everything the /driver client app needs to draw its
@@ -23,6 +31,16 @@ export interface DriverOpenTrip {
   start_odometer_km: number;
 }
 
+/** One of the driver's own issues, for My issues (change 006, FR-8, D6). */
+export interface DriverIssue {
+  id: string;
+  reported_at: string;
+  severity: IssueSeverity;
+  status: IssueStatus;
+  category: PartCategory;
+  description: string;
+}
+
 export interface DriverSnapshot {
   /**
    * Whose snapshot this is. Outbox items are tagged with it, so a shared phone
@@ -33,6 +51,8 @@ export interface DriverSnapshot {
   openTripWarnings: DriverWarning[];
   options: TripOptionRow[];
   history: DriverHistoryRow[];
+  /** The driver's 20 latest own issues, newest first (change 006, FR-8). */
+  issues: DriverIssue[];
 }
 
 /** Levels a driver is warned about (FR-ALR-08). `ok` is never shown. */

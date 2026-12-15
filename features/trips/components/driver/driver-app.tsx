@@ -14,6 +14,7 @@ import { HistoryScreen } from './history-screen';
 import { HomeScreen } from './home-screen';
 import { OutboxScreen } from './outbox-screen';
 import { RefuelScreen } from './refuel-screen';
+import { ReportIssueScreen } from './report-issue-screen';
 import type { Screen } from './shared';
 import { StartTripScreen } from './start-trip-screen';
 import { SyncBadge } from './sync-badge';
@@ -35,7 +36,7 @@ import { SyncBadge } from './sync-badge';
  * refreshed (online only) so the snapshot catches up with the outbox.
  */
 
-const SCREENS: readonly Screen[] = ['home', 'start', 'refuel', 'end', 'history', 'outbox'];
+const SCREENS: readonly Screen[] = ['home', 'start', 'refuel', 'end', 'issue', 'history', 'outbox'];
 
 function parseScreen(value: string | null): Screen {
   return SCREENS.find((s) => s === value) ?? 'home';
@@ -146,11 +147,19 @@ export function DriverApp({ initialSnapshot }: { initialSnapshot: DriverSnapshot
       {screen === 'refuel' && trip !== null ? (
         <RefuelScreen trip={trip} enqueue={enqueue} onDone={goBack} />
       ) : null}
+      {screen === 'issue' && trip !== null ? (
+        <ReportIssueScreen trip={trip} enqueue={enqueue} onDone={goBack} />
+      ) : null}
       {screen === 'end' && trip !== null ? (
         <EndTripScreen trip={trip} enqueue={enqueue} onDone={goBack} />
       ) : null}
       {screen === 'history' ? (
-        <HistoryScreen history={snapshot?.history ?? []} onBack={goBack} />
+        <HistoryScreen
+          history={snapshot?.history ?? []}
+          issues={snapshot?.issues ?? []}
+          items={items}
+          onBack={goBack}
+        />
       ) : null}
       {screen === 'outbox' ? (
         <OutboxScreen items={items} retry={retry} remove={remove} onBack={goBack} />
@@ -161,12 +170,14 @@ export function DriverApp({ initialSnapshot }: { initialSnapshot: DriverSnapshot
 
 /**
  * A screen that makes no sense in the current state (Start with a trip open,
- * Refuel or End without one, say from a stale URL) falls back to Home, the
+ * Refuel, Report issue or End without one, say from a stale URL) falls back to Home, the
  * same rule that disables those buttons there (FR-12).
  */
 function resolveScreen(requested: Screen, trip: EffectiveTrip | null): Screen {
   if (requested === 'start' && trip !== null) return 'home';
-  if ((requested === 'refuel' || requested === 'end') && trip === null) return 'home';
+  if ((requested === 'refuel' || requested === 'issue' || requested === 'end') && trip === null) {
+    return 'home';
+  }
   return requested;
 }
 
