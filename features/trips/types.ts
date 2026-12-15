@@ -24,6 +24,11 @@ export interface DriverOpenTrip {
 }
 
 export interface DriverSnapshot {
+  /**
+   * Whose snapshot this is. Outbox items are tagged with it, so a shared phone
+   * never replays one driver's queue under another driver's session.
+   */
+  driverId: string;
   openTrip: DriverOpenTrip | null;
   openTripWarnings: DriverWarning[];
   options: TripOptionRow[];

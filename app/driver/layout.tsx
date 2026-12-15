@@ -1,6 +1,6 @@
 import { requireRole } from '@/lib/auth';
 import { strings } from '@/lib/strings';
-import { signOut } from '@/app/(auth)/login/actions';
+import { DriverSignOutButton } from '@/features/pwa/driver-sign-out';
 import { RegisterServiceWorker } from '@/features/pwa/register-sw';
 
 /**
@@ -17,9 +17,9 @@ import { RegisterServiceWorker } from '@/features/pwa/register-sw';
  * it on each button, and the one that gets forgotten is the one a driver taps
  * at a service station in the rain.
  *
- * The PWA manifest, service worker and offline outbox are change 004. The sync
- * indicator is therefore absent rather than faked: a permanent "Synced" badge
- * with nothing behind it would be worse than none.
+ * Change 005 / T7: the sync badge lives inside the driver app
+ * (features/trips/components/driver), which owns the outbox. Sign-out clears
+ * the phone's cached page and snapshot first (shared phones).
  */
 export default async function DriverLayout({
   children,
@@ -37,14 +37,7 @@ export default async function DriverLayout({
           </p>
         </div>
 
-        <form action={signOut}>
-          <button
-            type="submit"
-            className="rounded-md px-3 text-sm font-medium text-foreground/80"
-          >
-            {strings.auth.signOut}
-          </button>
-        </form>
+        <DriverSignOutButton />
       </header>
 
       <main className="flex-1 p-4">

@@ -22,7 +22,7 @@ import { DRIVER_WARNING_LEVELS, type DriverOpenTrip, type DriverSnapshot } from 
 
 export const DRIVER_HISTORY_LIMIT = 20;
 
-export async function driverSnapshot(): Promise<DriverSnapshot> {
+export async function driverSnapshot(driverId: string): Promise<DriverSnapshot> {
   const supabase = await createClient();
 
   const [trip, options, history] = await Promise.all([
@@ -71,6 +71,7 @@ export async function driverSnapshot(): Promise<DriverSnapshot> {
   }
 
   return {
+    driverId,
     openTrip,
     openTripWarnings,
     options: options.data,

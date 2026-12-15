@@ -96,7 +96,7 @@ This change follows the same wave shape as 003 and 004:
 
 ### Wave 4 — Screens and journeys
 
-- [ ] `T7` — Driver app screens and the console check summary
+- [x] `T7` — Driver app screens and the console check summary
   - Files:
     - features/trips/components/driver/*.tsx
     - app/driver/page.tsx, app/driver/layout.tsx

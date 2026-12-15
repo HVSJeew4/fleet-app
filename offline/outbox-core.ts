@@ -40,6 +40,12 @@ export interface OutboxPayloads {
 interface OutboxItemBase {
   /** Client UUID of the outbox item. */
   id: string;
+  /**
+   * The driver who saved it. Only that driver's session ever sends it: the
+   * actions take driver_id from the session, so a shared phone would
+   * otherwise file one driver's trip under the next driver's name.
+   */
+  ownerId: string;
   /** The trip the item belongs to: the new trip's id for a start. */
   tripId: string;
   /** ms since epoch; strictly increasing per phone, so it orders the queue. */

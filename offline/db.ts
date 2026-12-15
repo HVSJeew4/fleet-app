@@ -52,37 +52,44 @@ function database(): FleetDriverDb {
 // Outbox
 // ---------------------------------------------------------------------------
 
-export const dexieStore: OutboxStore = {
-  async listUnsynced() {
-    return database()
-      .outbox.orderBy('createdAt')
-      .filter((i) => i.state !== 'synced')
-      .toArray();
-  },
-  async get(id) {
-    return database().outbox.get(id);
-  },
-  async update(id, patch: OutboxPatch) {
-    // Dexie deletes a property set to undefined, which is how `error` clears.
-    await database().outbox.update(id, patch);
-  },
-};
+/** The store for one driver: other drivers' items are never listed or sent. */
+export function dexieStoreFor(ownerId: string): OutboxStore {
+  return {
+    async listUnsynced() {
+      return database()
+        .outbox.orderBy('createdAt')
+        .filter((i) => i.ownerId === ownerId && i.state !== 'synced')
+        .toArray();
+    },
+    async get(id) {
+      return database().outbox.get(id);
+    },
+    async update(id, patch: OutboxPatch) {
+      // Dexie deletes a property set to undefined, which is how `error` clears.
+      await database().outbox.update(id, patch);
+    },
+  };
+}
 
-/** Every item, oldest first, for the outbox screen and effectiveTrip. */
-export function allItems(): Promise<OutboxItem[]> {
-  return database().outbox.orderBy('createdAt').toArray();
+/** One driver's items, oldest first, for the outbox screen and effectiveTrip. */
+export function allItemsFor(ownerId: string): Promise<OutboxItem[]> {
+  return database()
+    .outbox.orderBy('createdAt')
+    .filter((i) => i.ownerId === ownerId)
+    .toArray();
 }
 
 /**
  * Save a new item as `pending`. createdAt is kept strictly increasing, so two
  * saves in the same millisecond still sync in the order they were made.
  */
-export async function addItem(draft: OutboxDraft): Promise<OutboxItem> {
+export async function addItem(draft: OutboxDraft, ownerId: string): Promise<OutboxItem> {
   const db = database();
   return db.transaction('rw', db.outbox, async () => {
     const last = await db.outbox.orderBy('createdAt').last();
     const item: OutboxItem = {
       ...draft,
+      ownerId,
       id: crypto.randomUUID(),
       createdAt: Math.max(Date.now(), (last?.createdAt ?? 0) + 1),
       state: 'pending',
@@ -138,4 +145,12 @@ export async function saveSnapshot(snapshot: DriverSnapshot, savedAt: number): P
 export async function loadSnapshot(): Promise<{ snapshot: DriverSnapshot; savedAt: number } | null> {
   const row = await database().snapshot.get(SNAPSHOT_KEY);
   return row === undefined ? null : { snapshot: row.snapshot, savedAt: row.savedAt };
+}
+
+/**
+ * Forget the stored snapshot (sign-out on a shared phone). The outbox is left
+ * alone on purpose: unsent items are the driver's work and must not be lost.
+ */
+export async function clearSnapshot(): Promise<void> {
+  await database().snapshot.delete(SNAPSHOT_KEY);
 }

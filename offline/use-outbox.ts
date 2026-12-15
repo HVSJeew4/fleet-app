@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { logRefuel } from '@/features/refuels/actions';
 import { endTrip, startTrip } from '@/features/trips/actions';
 
-import { addItem, allItems, dexieStore, pruneOldItems, removeFailedItem, retryItem } from './db';
+import { addItem, allItemsFor, dexieStoreFor, pruneOldItems, removeFailedItem, retryItem } from './db';
 import {
   runSync,
   type OutboxDraft,
@@ -44,23 +44,31 @@ export interface UseOutbox {
   syncNow: () => Promise<SyncOutcome | null>;
 }
 
-export function useOutbox(): UseOutbox {
+/**
+ * `ownerId` is the signed-in driver (from the snapshot). Null until it is
+ * known: then nothing is listed and nothing is sent.
+ */
+export function useOutbox(ownerId: string | null): UseOutbox {
   const [items, setItems] = useState<OutboxItem[] | null>(null);
 
   useEffect(() => {
-    const subscription = liveQuery(allItems).subscribe({
+    if (ownerId === null) return;
+    const subscription = liveQuery(() => allItemsFor(ownerId)).subscribe({
       next: setItems,
       // IndexedDB unavailable (private mode, quota): show an empty outbox
       // rather than a spinner forever. Saving will surface the error.
       error: () => setItems([]),
     });
     return () => subscription.unsubscribe();
-  }, []);
+  }, [ownerId]);
 
   // A failed run (IndexedDB error) resolves to null; the next trigger retries.
   const syncNow = useCallback(
-    () => runSync(dexieStore, senders).catch((): SyncOutcome | null => null),
-    []
+    async (): Promise<SyncOutcome | null> =>
+      ownerId === null
+        ? null
+        : runSync(dexieStoreFor(ownerId), senders).catch((): SyncOutcome | null => null),
+    [ownerId]
   );
 
   useEffect(() => {
@@ -77,11 +85,12 @@ export function useOutbox(): UseOutbox {
 
   const enqueue = useCallback(
     async (draft: OutboxDraft) => {
-      const item = await addItem(draft);
+      if (ownerId === null) throw new Error('No signed-in driver to own this item');
+      const item = await addItem(draft, ownerId);
       void syncNow();
       return item;
     },
-    [syncNow]
+    [ownerId, syncNow]
   );
 
   const retry = useCallback(

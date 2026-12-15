@@ -39,6 +39,7 @@ function startItem(tripId: string, createdAt: number, extra: Partial<OutboxItem>
     createdAt,
     state: 'pending',
     attempts: 0,
+    ownerId: 'driver-a',
     payload: {
       id: tripId,
       vehicle_id: VEHICLE_B,
@@ -60,6 +61,7 @@ function refuelItem(tripId: string, createdAt: number): OutboxItem {
     createdAt,
     state: 'pending',
     attempts: 0,
+    ownerId: 'driver-a',
     payload: {
       id: nextId(),
       trip_id: tripId,
@@ -80,6 +82,7 @@ function endItem(tripId: string, createdAt: number, extra: Partial<OutboxItem> =
     createdAt,
     state: 'pending',
     attempts: 0,
+    ownerId: 'driver-a',
     payload: {
       trip_id: tripId,
       end_at: '2026-12-15T18:00:00.000Z',
@@ -93,6 +96,7 @@ function endItem(tripId: string, createdAt: number, extra: Partial<OutboxItem> =
 
 function snapshot(open: boolean, extra: Partial<DriverSnapshot> = {}): DriverSnapshot {
   return {
+    driverId: 'driver-a',
     openTrip: open
       ? {
           id: SERVER_TRIP,

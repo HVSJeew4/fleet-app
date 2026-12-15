@@ -20,8 +20,7 @@ import { BROWSER_THEME_COLORS } from '@/lib/theme';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/driver',
-    // TODO(strings): move to lib/strings once the driver strings land there.
-    name: 'Fleet Driver',
+    name: strings.driver.appName,
     short_name: strings.app.shortName,
     start_url: '/driver',
     scope: '/driver',
