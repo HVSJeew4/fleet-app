@@ -41,7 +41,7 @@ This change follows the same wave shape as 003 and 004:
 
 ### Wave 2 — Live apply
 
-- [ ] `T3` — Apply 0016 live and regenerate the types
+- [x] `T3` — Apply 0016 live and regenerate the types
   - Files: lib/database.types.ts, lib/db.ts
   - Depends: T2
   - Estimate: small

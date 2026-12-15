@@ -1335,6 +1335,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["user_role"]
       }
+      auth_vehicle_startable: {
+        Args: { p_trip_id: string; p_vehicle_id: string }
+        Returns: boolean
+      }
       fn_alert_level: {
         Args: {
           p_current_km: number
@@ -1366,6 +1370,31 @@ export type Database = {
       fn_document_level: {
         Args: { p_expiry_date: string; p_today?: string }
         Returns: Database["public"]["Enums"]["alert_level"]
+      }
+      fn_driver_trip_history: {
+        Args: { p_limit?: number }
+        Returns: {
+          distance_km: number
+          end_at: string
+          litres_per_100km: number
+          litres_refuelled: number
+          registration_no: string
+          start_at: string
+          status: Database["public"]["Enums"]["trip_status"]
+          trip_id: string
+        }[]
+      }
+      fn_driver_trip_options: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          current_odometer_km: number
+          make: string
+          model: string
+          registration_no: string
+          tank_capacity_l: number
+          vehicle_id: string
+          warnings: Json
+        }[]
       }
       fn_nightly_alert_sweep: {
         Args: Record<PropertyKey, never>

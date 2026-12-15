@@ -78,3 +78,11 @@ export type MaintenancePartRow = Tables<'maintenance_parts'>;
 export type MaintenanceRecordType = Enums<'maintenance_record_type'>;
 export type PerformedBy = Enums<'performed_by'>;
 export type UserNameRow = Views<'v_user_names'>;
+
+// Change 005-driver-trips-offline (migration 0016).
+export type TripOptionRow = Database['public']['Functions']['fn_driver_trip_options']['Returns'][number];
+export type DriverHistoryRow = Database['public']['Functions']['fn_driver_trip_history']['Returns'][number];
+export type TripRow = Tables<'trips'>;
+export type RefuelRow = Tables<'refuels'>;
+export type CheckItem = Enums<'check_item'>;
+export type CheckResult = Enums<'check_result'>;
