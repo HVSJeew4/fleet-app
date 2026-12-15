@@ -35,11 +35,12 @@ rules already run in Postgres (changes 001 and 002) and are not repeated here.
   helper `auth_vehicle_startable(uuid)` (decision 2). The existing unique
   indexes still enforce "one open trip per driver and per vehicle".
 - **FR-3 Refuels follow their trip.** `refuels_driver_insert` is replaced. It
-  requires the trip to be the driver's own, to still be `open`, and to have
-  `trips.vehicle_id = refuels.vehicle_id`. Today a driver could file a refuel
-  against any vehicle id.
-- **FR-4 Checks follow an open trip.** `trip_checks_driver_insert` is replaced.
-  It requires the parent trip to be the driver's own and `open`.
+  keeps the 0007 conditions (the trip is the driver's own and still `open`)
+  and adds `trips.vehicle_id = refuels.vehicle_id`. Today a driver could file
+  a refuel against any vehicle id.
+- **FR-4 Checks follow an open trip.** No change is needed:
+  `trip_checks_driver_insert` already requires an own, `open` trip (0007).
+  AC-5 pins that behaviour as a regression test.
 - **FR-5 Driver history.** `fn_driver_trip_history(p_limit int default 20)` is
   a security definer function.
   - It returns the caller's own trips, newest first, at most
@@ -183,7 +184,7 @@ rules already run in Postgres (changes 001 and 002) and are not repeated here.
   round trip, and nothing is lost after a reload.
 - **NFR-4** No `any`. Types are regenerated after 0016.
 - **NFR-5** 0016 changes no data and is reversible. To reverse it: drop the
-  three functions, then recreate the three old policies. The header gives the
+  three functions, then recreate the two old policies. The header gives the
   SQL.
 
 ## Acceptance Criteria

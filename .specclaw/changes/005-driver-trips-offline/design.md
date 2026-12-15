@@ -36,7 +36,7 @@ Execute is revoked from public and anon and granted to authenticated.
 The history function selects from `v_trip_metrics` joined to `vehicles`, and
 filters `where driver_id = auth.uid()`.
 
-**D2. Tighten three insert policies.**
+**D2. Tighten two insert policies.**
 
 Each policy is dropped and recreated in 0016. 0007 is never edited.
 
@@ -46,12 +46,13 @@ Each policy is dropped and recreated in 0016. 0007 is never edited.
 
   The vehicle status trigger sets `on_trip` after the insert, so
   "no open trip" is covered by both the status check and the unique index.
-- `refuels_driver_insert` requires a trip that is the driver's own, still
-  `open`, and on the same vehicle.
+- `refuels_driver_insert` keeps its 0007 conditions (an own, `open` trip)
+  and adds `trips.vehicle_id = refuels.vehicle_id`.
 
   The `trips` subquery runs under the driver's RLS, and
   `trips_driver_select` lets them see their own trips. So no helper is needed.
-- `trip_checks_driver_insert` adds `trips.status = 'open'`.
+- `trip_checks_driver_insert` already requires an open trip in 0007, so it is
+  left unchanged.
 
 **D3. One client app at `/driver`.**
 

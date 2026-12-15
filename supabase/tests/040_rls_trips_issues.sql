@@ -17,6 +17,12 @@ values ('00000000-0000-0000-0000-00000000c002',
         200000, 'open')
 on conflict (id) do nothing;
 
+-- An idle active vehicle. Since 0016 a busy vehicle is refused by RLS first
+-- (42501), so FR-14 must be tested where only the unique index can object.
+insert into vehicles (id, registration_no, make, model, vehicle_type, fuel_type, current_odometer_km)
+values ('00000000-0000-0000-0000-00000000a040', 'TEST-040', 'Volvo', 'FH', 'tractor', 'diesel', 150000)
+on conflict (id) do nothing;
+
 -- ---------------------------------------------------------------------------
 -- AC-D4: driver isolation
 -- ---------------------------------------------------------------------------
@@ -54,7 +60,7 @@ select lives_ok(
 -- ---------------------------------------------------------------------------
 select throws_ok(
   $$insert into trips (vehicle_id, driver_id, start_odometer_km)
-    values ('00000000-0000-0000-0000-00000000a002',
+    values ('00000000-0000-0000-0000-00000000a040',
             '00000000-0000-0000-0000-0000000000d1', 150000)$$,
   '23505',
   null,

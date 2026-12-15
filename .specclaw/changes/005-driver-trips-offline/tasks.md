@@ -18,7 +18,7 @@ This change follows the same wave shape as 003 and 004:
 
 ### Wave 1 — SQL
 
-- [ ] `T1` — Migration 0016: the driver read functions and tightened insert policies
+- [x] `T1` — Migration 0016: the driver read functions and tightened insert policies
   - Files: supabase/migrations/0016_driver_trips.sql
   - Estimate: medium
   - Kind: migration
@@ -27,7 +27,7 @@ This change follows the same wave shape as 003 and 004:
     - Recreate each policy with every 0007 condition plus the new one.
     - Revoke execute from public and anon.
     - The header gives the reverse SQL. Write no data.
-- [ ] `T2` — pgTAP 110_driver_trips.sql
+- [x] `T2` — pgTAP 110_driver_trips.sql
   - Files: supabase/tests/110_driver_trips.sql
   - Depends: T1
   - Estimate: medium
