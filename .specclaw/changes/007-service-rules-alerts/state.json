@@ -1,0 +1,11 @@
+{
+  "change": "007-service-rules-alerts",
+  "phase": "tasks",
+  "branch": "",
+  "phases": {
+    "proposal": {"status":"approved","at":"2026-12-15T16:39:47Z"},
+    "spec": {"status":"done","at":"2026-12-15T16:41:27Z"},
+    "design": {"status":"done","at":"2026-12-15T16:42:31Z"},
+    "tasks": {"status":"done","at":"2026-12-15T16:42:43Z"}
+  }
+}
