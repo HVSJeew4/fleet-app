@@ -99,7 +99,7 @@ The same four-wave shape as 003:
     - Cover AC-14 … AC-17.
     - Create a dedicated E2E- part with opening stock 10, so the stock figures are exact.
     - Delete the record at the end of AC-14, so the run leaves no maintenance row.
-- [ ] `T8` — Full gate
+- [x] `T8` — Full gate
   - Files: (none)
   - Estimate: small
   - Kind: test
