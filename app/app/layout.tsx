@@ -2,6 +2,7 @@ import { requireRole, CONSOLE_ROLES } from '@/lib/auth';
 import { Sidebar } from '@/components/nav/sidebar';
 import { UserMenu } from '@/components/nav/user-menu';
 import { navItemsForRole } from '@/components/nav/nav-config';
+import { bellCounts } from '@/features/alerts/queries';
 
 /**
  * Console shell.
@@ -20,6 +21,7 @@ export default async function ConsoleLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const user = await requireRole(CONSOLE_ROLES);
   const items = navItemsForRole(user.profile.role);
+  const bell = await bellCounts();
 
   return (
     <div className="flex min-h-dvh">
@@ -31,7 +33,7 @@ export default async function ConsoleLayout({
             Fleet Maintenance
           </p>
           <div className="hidden md:block" />
-          <UserMenu fullName={user.profile.full_name} role={user.profile.role} />
+          <UserMenu fullName={user.profile.full_name} role={user.profile.role} bell={bell} />
         </header>
 
         {/* pb-20 on phones clears the fixed bottom bar. */}

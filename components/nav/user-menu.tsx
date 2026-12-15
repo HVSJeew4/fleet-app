@@ -1,9 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import { useTheme } from 'next-themes';
 import { Bell, LogOut, Moon, Sun } from 'lucide-react';
 
 import { strings } from '@/lib/strings';
+import { cn } from '@/lib/utils';
 import type { UserRole } from '@/lib/db';
 import { signOut } from '@/app/(auth)/login/actions';
 
@@ -12,31 +14,45 @@ import { signOut } from '@/app/(auth)/login/actions';
  *
  * Change 001-foundation-auth-shell / T16. Spec FR-38.
  *
- * The bell is a placeholder. BRD FR-ALR-06 wants "a notification bell, an
- * alerts list, and colour-coded badges on vehicles"; the alerts module is
- * change 005. It renders with no count rather than a fake one — a demo badge
- * reading "3" would be a lie told to the client.
+ * The bell (change 007, FR-12) links to the alerts inbox and counts open,
+ * unacknowledged alerts: red when any is overdue or expired, amber otherwise.
+ * BRD FR-ALR-06: "a notification bell, an alerts list, and colour-coded badges".
  */
 export function UserMenu({
   fullName,
   role,
+  bell,
 }: {
   fullName: string;
   role: UserRole;
+  /** Open unacknowledged alerts, and how many of them are overdue or expired (FR-12). */
+  bell: { unacknowledged: number; urgent: number };
 }) {
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
     <div className="flex items-center gap-1">
-      <button
-        type="button"
-        disabled
-        title={strings.nav.comingSoon}
-        aria-label={strings.nav.notifications}
-        className="relative flex size-9 cursor-not-allowed items-center justify-center rounded-md text-muted-foreground/60"
+      <Link
+        href="/app/alerts"
+        aria-label={strings.alerts.bellLabel(bell.unacknowledged)}
+        title={strings.alerts.bellLabel(bell.unacknowledged)}
+        className="relative flex size-9 items-center justify-center rounded-md text-foreground/80 hover:bg-accent hover:text-accent-foreground"
+        data-testid="alert-bell"
       >
         <Bell className="size-4" aria-hidden="true" />
-      </button>
+        {bell.unacknowledged === 0 ? null : (
+          <span
+            data-testid="alert-bell-count"
+            data-urgent={bell.urgent > 0}
+            className={cn(
+              'absolute -right-0.5 -top-0.5 min-w-4 rounded-full px-1 text-center text-[10px] font-semibold leading-4 text-background',
+              bell.urgent > 0 ? 'bg-status-overdue' : 'bg-status-upcoming'
+            )}
+          >
+            {bell.unacknowledged > 99 ? '99+' : bell.unacknowledged}
+          </span>
+        )}
+      </Link>
 
       {/*
         Both icons are rendered and the `dark` class picks one, rather than

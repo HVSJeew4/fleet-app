@@ -22,6 +22,7 @@ import { TripsSection } from '@/features/trips/components/trips-section';
 import { RefuelsSection } from '@/features/refuels/components/refuels-section';
 import { PartsUsedSection } from '@/features/parts/components/parts-used-section';
 import { AlertsSection } from '@/features/alerts/components/alerts-section';
+import { ServicesSection } from '@/features/service-rules/components/services-section';
 
 export const metadata: Metadata = { title: strings.nav.vehicles };
 
@@ -87,6 +88,10 @@ export default async function VehicleDetailPage({
       <div className="grid gap-6 lg:grid-cols-2">
         <Suspense fallback={<SectionSkeleton title={strings.vehicles.detail.alerts} />}>
           <AlertsSection vehicleId={id} computedAt={summary.alerts_computed_at} />
+        </Suspense>
+
+        <Suspense fallback={<SectionSkeleton title={strings.services.title} />}>
+          <ServicesSection vehicleId={id} />
         </Suspense>
 
         <Suspense fallback={<SectionSkeleton title={strings.vehicles.detail.issues} />}>

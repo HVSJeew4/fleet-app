@@ -35,3 +35,4 @@
   - The removed status row is DEMO-004's overridden type-level engine_oil (defect 1, now fixed); 0 open service alerts without a status row.
   - New: 2 open_trip_stale alerts for trips open since 2026-12-04. Levels moved because they were last computed at seed time.
   - Vehicles, rules, maintenance, issues and trips counts unchanged. db:test live: 263/263. Types regenerated.
+- T5/T6: select-all folded into alert-inbox.tsx (selection is client state there), so no select-all.tsx; format.ts added for source links and Rome times. Inbox vehicle filter reuses maintenance vehicleOptions.

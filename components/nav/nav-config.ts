@@ -82,7 +82,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: strings.nav.alerts,
     icon: 'Bell',
     roles: CONSOLE,
-    built: false, // change 005
+    built: true, // change 007
   },
   {
     href: '/app/parts',
@@ -111,7 +111,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: strings.nav.settings,
     icon: 'Settings',
     roles: MANAGERS,
-    built: false, // change 005
+    built: true, // change 007
   },
   {
     href: '/app/import',

@@ -57,12 +57,12 @@ This change follows the same wave shape as 005 and 006:
   - Notes:
     - Covers AC-11.
     - Actions: authorizeRole → Zod → write → revalidatePath.
-- [ ] `T5` — Alerts inbox, bell, vehicle Services section and acknowledging on the vehicle page
+- [x] `T5` — Alerts inbox, bell, vehicle Services section and acknowledging on the vehicle page
   - Files: app/app/alerts/page.tsx, features/alerts/components/alert-inbox.tsx, features/alerts/components/inbox-filters.tsx, features/alerts/components/select-all.tsx, features/alerts/components/ack-button.tsx, features/alerts/components/alerts-section.tsx, features/service-rules/components/services-section.tsx, app/app/vehicles/[id]/page.tsx, app/app/layout.tsx, components/nav/user-menu.tsx, components/nav/nav-config.ts
   - Depends: T4
   - Estimate: medium
   - Kind: impl
-- [ ] `T6` — Settings page: rules table, rule form (new and edit), thresholds form
+- [x] `T6` — Settings page: rules table, rule form (new and edit), thresholds form
   - Files: app/app/settings/page.tsx, app/app/settings/rules/new/page.tsx, app/app/settings/rules/[id]/page.tsx, features/service-rules/components/rules-table.tsx, features/service-rules/components/rule-form.tsx, features/settings/components/thresholds-form.tsx
   - Depends: T4
   - Estimate: medium

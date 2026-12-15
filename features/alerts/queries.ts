@@ -159,20 +159,3 @@ export async function lastChecked(): Promise<string | null> {
   if (error !== null || data === null) return null;
   return typeof data.value === 'string' ? data.value : null;
 }
-
-export interface AlertVehicleOption {
-  id: string;
-  registration_no: string;
-}
-
-/** Every vehicle, for the inbox's vehicle filter. */
-export async function alertVehicleOptions(): Promise<AlertVehicleOption[]> {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from('vehicles')
-    .select('id, registration_no')
-    .order('registration_no', { ascending: true });
-
-  if (error !== null) throw error;
-  return data ?? [];
-}
