@@ -55,7 +55,7 @@ This change follows the same wave shape as 003 and 004:
 
 ### Wave 3 — Core
 
-- [ ] `T4` — Schemas and idempotent actions for start, refuel and end
+- [x] `T4` — Schemas and idempotent actions for start, refuel and end
   - Files:
     - features/trips/schema.ts, features/trips/schema.test.ts
     - features/trips/actions.ts, features/trips/actions.test.ts
@@ -70,7 +70,7 @@ This change follows the same wave shape as 003 and 004:
     - Follow FR-6 … FR-8 and FR-18, and design D5, D6 and D8.
     - The actions return an ActionResult and never redirect.
     - Covers AC-10 and AC-11.
-- [ ] `T5` — Offline outbox core and Dexie adapter
+- [x] `T5` — Offline outbox core and Dexie adapter
   - Files:
     - offline/outbox-core.ts, offline/outbox-core.test.ts
     - offline/db.ts, offline/use-outbox.ts

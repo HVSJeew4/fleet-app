@@ -55,3 +55,40 @@ export async function recentTrips(vehicleId: string): Promise<SectionResult<Trip
     return { rows: data ?? [], total: count ?? (data?.length ?? 0) };
   });
 }
+
+export interface TripCheckSummary {
+  /** Number of check rows on the trip; 0 means no pre-trip check was logged. */
+  total: number;
+  /** The items marked Not OK, in enum order as stored. */
+  notOk: string[];
+}
+
+/**
+ * Pre-trip check summary per trip, for the trips shown on a vehicle page.
+ *
+ * Change 005-driver-trips-offline / T7. Spec FR-20, design D9. One query for
+ * at most TRIPS_PAGE_SIZE x 5 rows. Errors return an empty map: the summary
+ * is a hint beside the trip, and the section must still render without it.
+ */
+export async function tripCheckSummaries(
+  tripIds: string[]
+): Promise<Map<string, TripCheckSummary>> {
+  const out = new Map<string, TripCheckSummary>();
+  if (tripIds.length === 0) return out;
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from('trip_checks')
+    .select('trip_id, item, result')
+    .in('trip_id', tripIds);
+
+  if (error !== null || data === null) return out;
+
+  for (const row of data) {
+    const s = out.get(row.trip_id) ?? { total: 0, notOk: [] };
+    s.total += 1;
+    if (row.result === 'not_ok') s.notOk.push(row.item);
+    out.set(row.trip_id, s);
+  }
+  return out;
+}

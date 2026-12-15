@@ -148,3 +148,10 @@ export const MAINTENANCE_WRITE_ROLES: readonly UserRole[] = ['fleet_manager', 'e
 
 /** Only the Fleet Manager deletes a maintenance record (BRD: Editor "no deletion"). */
 export const MAINTENANCE_DELETE_ROLES: readonly UserRole[] = ['fleet_manager'];
+
+/**
+ * Who may write trips, checks and refuels from the driver app. ARCHITECTURE
+ * 6.2: "Trips, checks, refuels | ... | Create and update own open trip; read
+ * own" -- only a driver creates them. Change 005-driver-trips-offline, FR-6 .. FR-8.
+ */
+export const DRIVER_WRITE_ROLES: readonly UserRole[] = ['driver'];

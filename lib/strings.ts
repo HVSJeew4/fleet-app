@@ -106,6 +106,17 @@ export const strings = {
     syncFailed: 'Not sent',
     retry: 'Retry',
     outbox: 'Outbox',
+    // Change 005, design D6: one message per ActionResult code. An outbox item
+    // that the server refused stores the code; the screen shows this text.
+    errors: {
+      forbidden: 'Your session has ended. Sign in again, then press Retry.',
+      invalid: 'Some values were not accepted. Check the form and try again.',
+      tripAlreadyOpen: 'You already have a trip in progress, or this vehicle is already on a trip.',
+      vehicleUnavailable: 'This vehicle cannot be started now. Choose another vehicle.',
+      tripClosed: 'This trip is already closed, so the refuel could not be saved.',
+      notFound: 'This trip could not be found.',
+      unexpected: 'The server could not save this. Press Retry, and tell your fleet manager if it keeps happening.',
+    },
   },
 
   common: {
@@ -185,6 +196,9 @@ export const strings = {
       breakdowns: 'Breakdowns',
       openIssues: 'Open issues',
       openAlerts: 'Open alerts',
+      // Change 005 FR-20: the pre-trip check result per trip.
+      checksOk: 'Checks OK',
+      checksNotOk: (n: number) => `${n} Not OK`,
       // Decision D4. pg_cron arrives in change 005, so "never computed" is the
       // expected state, and it is not the same as "nothing wrong".
       notEvaluated: 'Not evaluated yet',

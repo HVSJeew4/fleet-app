@@ -16,7 +16,7 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['lib/**/*.test.ts', 'features/**/*.test.ts'],
+    include: ['lib/**/*.test.ts', 'features/**/*.test.ts', 'offline/**/*.test.ts'],
     exclude: ['node_modules', '.next', 'tests/e2e'],
     coverage: {
       provider: 'v8',

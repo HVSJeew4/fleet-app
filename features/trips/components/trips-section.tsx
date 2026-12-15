@@ -2,7 +2,12 @@ import { Section } from '@/features/shared/section';
 import { strings } from '@/lib/strings';
 import { formatDate } from '@/lib/utils';
 
-import { TRIPS_PAGE_SIZE, recentTrips } from '../queries';
+import {
+  TRIPS_PAGE_SIZE,
+  recentTrips,
+  tripCheckSummaries,
+  type TripCheckSummary,
+} from '../queries';
 
 /**
  * Recent trips for one vehicle.
@@ -11,6 +16,9 @@ import { TRIPS_PAGE_SIZE, recentTrips } from '../queries';
  */
 export async function TripsSection({ vehicleId }: { vehicleId: string }) {
   const result = await recentTrips(vehicleId);
+  const checks = await tripCheckSummaries(
+    result.status === 'ok' ? result.rows.flatMap((t) => (t.trip_id === null ? [] : [t.trip_id])) : []
+  );
 
   return (
     <Section
@@ -31,6 +39,7 @@ export async function TripsSection({ vehicleId }: { vehicleId: string }) {
                   embed. */}
               <span>{t.driver?.full_name ?? '—'}</span>
               <span className="text-muted-foreground capitalize">{t.status}</span>
+              <CheckSummary summary={t.trip_id === null ? undefined : checks.get(t.trip_id)} />
               {/* distance_km comes from v_trip_metrics (AC-16). */}
               <span className="ml-auto tabular-nums">
                 {t.distance_km === null
@@ -42,5 +51,24 @@ export async function TripsSection({ vehicleId }: { vehicleId: string }) {
         </ul>
       )}
     </Section>
+  );
+}
+
+/** Spec FR-20: "Checks OK", or "n Not OK" in the red status colour. */
+function CheckSummary({ summary }: { summary: TripCheckSummary | undefined }) {
+  if (summary === undefined || summary.total === 0) {
+    return <span className="text-muted-foreground">—</span>;
+  }
+  if (summary.notOk.length === 0) {
+    return <span className="text-status-ok">{strings.vehicles.detail.checksOk}</span>;
+  }
+  return (
+    <span
+      data-testid="trip-checks-not-ok"
+      title={summary.notOk.join(', ')}
+      className="rounded px-1.5 bg-status-overdue-surface text-status-overdue"
+    >
+      {strings.vehicles.detail.checksNotOk(summary.notOk.length)}
+    </span>
   );
 }
