@@ -21,6 +21,9 @@ import { formatEur, formatQty } from './format';
  * Quantities are stored unsigned; the movement type says which way they went,
  * and the database applies the sign (movement_sign in migration 0014). This
  * list shows the type rather than re-deriving a sign.
+ *
+ * Change 004 / T5 (003 FR-14 follow-up): each row says who made it, "by
+ * <name>", or "by Unknown" when the name is not available.
  */
 export async function MovementList({ partId, unit }: { partId: string; unit: string }) {
   const result = await partMovements(partId);
@@ -43,6 +46,7 @@ export async function MovementList({ partId, unit }: { partId: string; unit: str
                 <TableHead className="text-right">{strings.parts.movement.quantity}</TableHead>
                 <TableHead className="text-right">{strings.parts.movement.unitCost}</TableHead>
                 <TableHead>{strings.parts.movement.note}</TableHead>
+                <TableHead>{strings.parts.movement.author}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -68,6 +72,11 @@ export async function MovementList({ partId, unit }: { partId: string; unit: str
                   </TableCell>
                   <TableCell className="text-muted-foreground">
                     {m.supplier ?? m.reason ?? '—'}
+                  </TableCell>
+                  <TableCell className="whitespace-nowrap text-muted-foreground">
+                    <span data-testid="movement-author">
+                      {strings.common.by(m.author ?? strings.common.unknownUser)}
+                    </span>
                   </TableCell>
                 </TableRow>
               ))}

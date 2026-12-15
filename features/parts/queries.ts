@@ -3,6 +3,7 @@ import 'server-only';
 import { CONSOLE_ROLES } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import { loadSection, type SectionResult } from '@/features/shared/section-result';
+import { userNames } from '@/features/shared/user-names';
 import type { PartRow, PartUsageRow, StockMovementRow, Views } from '@/lib/db';
 
 /**
@@ -79,10 +80,11 @@ export async function getPart(id: string): Promise<PartRow | null> {
   return data;
 }
 
-/** The part's ledger, newest first, bounded (FR-14). */
-export async function partMovements(
-  partId: string
-): Promise<SectionResult<StockMovementRow>> {
+/** A movement with its author's display name, null when unknown (004 FR-14). */
+export type PartMovement = StockMovementRow & { author: string | null };
+
+/** The part's ledger, newest first, bounded (FR-14), with "by <name>" (004 FR-14). */
+export async function partMovements(partId: string): Promise<SectionResult<PartMovement>> {
   return loadSection(CONSOLE_ROLES, async () => {
     const supabase = await createClient();
 
@@ -95,7 +97,15 @@ export async function partMovements(
       .limit(PARTS_PAGE_SIZE);
 
     if (error !== null) throw error;
-    return { rows: data ?? [], total: count ?? (data?.length ?? 0) };
+
+    // One v_user_names lookup for the page, not a join (004 design decision 5).
+    const movements = data ?? [];
+    const names = await userNames(movements.map((m) => m.created_by));
+    const rows = movements.map((m) => ({
+      ...m,
+      author: m.created_by === null ? null : (names.get(m.created_by) ?? null),
+    }));
+    return { rows, total: count ?? rows.length };
   });
 }
 

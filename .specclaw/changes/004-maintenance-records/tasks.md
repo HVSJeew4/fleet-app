@@ -54,7 +54,7 @@ The same four-wave shape as 003:
 
 ### Wave 3 — Module
 
-- [ ] `T4` — Schema, actions, queries, strings, roles
+- [x] `T4` — Schema, actions, queries, strings, roles
   - Files: features/maintenance/schema.ts, features/maintenance/schema.test.ts, features/maintenance/actions.ts, features/maintenance/actions.test.ts, features/maintenance/queries.ts, lib/strings.ts, lib/auth.ts
   - Estimate: large
   - Kind: impl
@@ -65,7 +65,7 @@ The same four-wave shape as 003:
     - `deleteMaintenance` is FM only. Map hint `linked_issue` to a strings message. Zero rows deleted means not found.
     - Queries: listMaintenance(filters) with page size 50 and count exact; getMaintenance; recordMovements (by source_id); serviceTypesFor; openIssuesFor; userNames(ids).
     - Tests: AC-12 and AC-13.
-- [ ] `T5` — "by <name>" on part movements (003 FR-14 follow-up)
+- [x] `T5` — "by <name>" on part movements (003 FR-14 follow-up)
   - Files: features/parts/queries.ts, features/parts/components/movement-list.tsx, lib/strings.ts
   - Estimate: small
   - Kind: impl
