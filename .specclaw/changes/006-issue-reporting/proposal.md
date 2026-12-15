@@ -1,7 +1,7 @@
 # Proposal: Issue reporting and the issue workflow
 
 **Created:** 2026-12-15
-**Status:** 🟡 Draft
+**Status:** ✅ Approved
 **Builds on:** 005-driver-trips-offline (stacked until 003, 004 and 005 merge)
 
 ## Problem
@@ -107,6 +107,9 @@ status and date (FR-USR-04 "view own submissions").
 - editing issue text from the console. Only the status changes here.
   A small edit form can come later if the client asks.
 
+**Added by decision 3:** a console "New issue" form for the Fleet Manager and
+the Editor, for any vehicle.
+
 ## Impact
 
 - **Files:**
@@ -140,3 +143,18 @@ status and date (FR-USR-04 "view own submissions").
    trip, as FR-BRK-01 says, so the issue is always tied to a trip and a
    vehicle. Between trips the driver calls the manager, who can log the issue
    from the console.
+
+## Decisions (2026-12-15)
+
+1. Only a **Minor** issue may be marked fixed by the driver. It is saved as
+   `resolved`. A Major or Vehicle Stopped issue always starts at `reported`.
+2. The Fleet Manager and the Editor may resolve any issue without a repair
+   record. "Log repair" stays the normal route.
+3. Drivers report during an open trip. The Fleet Manager and the Editor also
+   get a console "New issue" form for any vehicle.
+4. Party panel skipped.
+
+Found while planning: the live seed holds 36 Minor fixed-by-driver issues
+still at `reported`. Decision 1 means they should be `resolved`, so 0017
+carries a one-time update of exactly those rows. The live apply needs the
+user's explicit go-ahead.

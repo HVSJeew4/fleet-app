@@ -1,0 +1,11 @@
+{
+  "change": "006-issue-reporting",
+  "phase": "tasks",
+  "branch": "",
+  "phases": {
+    "proposal": {"status":"approved","at":"2026-12-15T14:57:48Z"},
+    "spec": {"status":"done","at":"2026-12-15T14:59:36Z"},
+    "design": {"status":"done","at":"2026-12-15T14:59:47Z"},
+    "tasks": {"status":"done","at":"2026-12-15T14:59:58Z"}
+  }
+}
