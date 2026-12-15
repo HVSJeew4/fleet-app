@@ -129,13 +129,21 @@ select ok(
 -- ---------------------------------------------------------------------------
 -- Issues: a driver creates their own and reads only their own
 -- ---------------------------------------------------------------------------
+-- Since 0017 a driver reports against their own open trip on that vehicle,
+-- and c001 was closed above, so d1 is put on a fresh trip first.
+set local role postgres;
+insert into trips (id, vehicle_id, driver_id, start_odometer_km, status)
+values ('00000000-0000-0000-0000-00000000c041', '00000000-0000-0000-0000-00000000a001',
+        '00000000-0000-0000-0000-0000000000d1', 100800, 'open');
+
 select tests.authenticate_as('00000000-0000-0000-0000-0000000000d1');
 
 select lives_ok(
   $$insert into issues
-      (id, vehicle_id, reported_by, severity, description, category)
+      (id, vehicle_id, trip_id, reported_by, severity, description, category)
     values ('00000000-0000-0000-0000-00000000f001',
             '00000000-0000-0000-0000-00000000a001',
+            '00000000-0000-0000-0000-00000000c041',
             '00000000-0000-0000-0000-0000000000d1',
             'major', 'Engine warning light and loss of power', 'engine')$$,
   'driver may report an issue (BRD FR-BRK-01)'

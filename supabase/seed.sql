@@ -386,7 +386,8 @@ begin
           ((i + t) % 5) >= 2,
           case when ((i + t) % 5) >= 2 then 'Replaced at a service area' end,
           case when ((i + t) % 5) >= 2 then 40 + ((i * 11 + t) % 180) end,
-          'reported'
+          -- Change 006 decision 1: a minor driver fix is saved resolved.
+          case when ((i + t) % 5) >= 2 then 'resolved'::issue_status else 'reported'::issue_status end
         );
 
         -- Majors and stopped vehicles get a repair logged against the issue,

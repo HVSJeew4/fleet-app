@@ -19,7 +19,7 @@ This change follows the same wave shape as 003 to 005:
 
 ### Wave 1 — SQL
 
-- [ ] `T1` — Migration 0017: issue trip policy, insert and status guards, data fix; seed edit
+- [x] `T1` — Migration 0017: issue trip policy, insert and status guards, data fix; seed edit
   - Files: supabase/migrations/0017_issue_workflow.sql, supabase/seed.sql
   - Estimate: medium
   - Kind: migration
@@ -27,7 +27,7 @@ This change follows the same wave shape as 003 to 005:
     - Follow design D1–D4.
     - The header gives the reverse SQL.
     - The data fix is the last statement.
-- [ ] `T2` — pgTAP 120_issues.sql, then a dry run of every suite
+- [x] `T2` — pgTAP 120_issues.sql, then a dry run of every suite
   - Files: supabase/tests/120_issues.sql
   - Depends: T1
   - Estimate: medium
