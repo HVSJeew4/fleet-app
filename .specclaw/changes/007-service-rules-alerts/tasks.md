@@ -17,7 +17,7 @@ This change follows the same wave shape as 005 and 006:
 
 ### Wave 1 — SQL
 
-- [ ] `T1` — Migration 0018: pg_cron and schedule, recalc clean-up, rule/settings/trip triggers, acknowledge RPC
+- [x] `T1` — Migration 0018: pg_cron and schedule, recalc clean-up, rule/settings/trip triggers, acknowledge RPC
   - Files: supabase/migrations/0018_alert_engine_schedule.sql
   - Estimate: medium
   - Kind: migration
@@ -25,7 +25,7 @@ This change follows the same wave shape as 005 and 006:
     - Follow design D1–D8.
     - The header gives the reverse SQL.
     - The cron schedule is the last statement.
-- [ ] `T2` — pgTAP 130_alerts_engine.sql, then a dry run of every suite
+- [x] `T2` — pgTAP 130_alerts_engine.sql, then a dry run of every suite
   - Files: supabase/tests/130_alerts_engine.sql
   - Depends: T1
   - Estimate: medium
