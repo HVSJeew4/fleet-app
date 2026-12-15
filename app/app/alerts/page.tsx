@@ -66,10 +66,10 @@ export default async function AlertsPage({
         </p>
       </div>
 
-      <InboxFilters key={JSON.stringify(filters)} filters={filters} vehicles={vehicles} />
+      <InboxFilters key={`filters-${JSON.stringify(filters)}`} filters={filters} vehicles={vehicles} />
 
       <AlertInbox
-        key={JSON.stringify(filters)}
+        key={`inbox-${JSON.stringify(filters)}`}
         rows={inbox.rows}
         total={inbox.total}
         offset={(filters.page - 1) * INBOX_PAGE_SIZE}

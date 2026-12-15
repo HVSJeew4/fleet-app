@@ -44,3 +44,4 @@
   - Fix: migration 0019 revokes them from public, anon and authenticated, plus 6 pgTAP assertions in 130. Dry run with 0019 inlined: 269/269. Not yet applied live (needs go-ahead).
   - WARN paging: inbox now pages (`page` param, Previous/Next, stable order by id).
   - WARN AC-12: the e2e test now asserts the bell text equals the default total (or 99+) and covers paging. Spec FR-6, FR-8 and AC-12 amended.
+- Verify round 2 (2026-12-16): 0019 applied live after a before-snapshot. Six alert writers are now false for anon and authenticated; fn_acknowledge_alerts and fn_save_maintenance are unchanged. db:test live 269/269 (one earlier attempt failed on a TLS error before any test ran). The first e2e re-run failed AC-12 on a real bug: InboxFilters and AlertInbox shared a sibling key, so filter bars piled up on every filter or page change. Fixed with distinct key prefixes and confirmed by a probe (1 bar after next/prev). Final e2e 57 passed / 19 skipped / 0 failed.
