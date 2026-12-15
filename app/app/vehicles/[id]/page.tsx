@@ -3,7 +3,12 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CONSOLE_ROLES, requireRole, VEHICLE_WRITE_ROLES } from '@/lib/auth';
+import {
+  CONSOLE_ROLES,
+  MAINTENANCE_WRITE_ROLES,
+  requireRole,
+  VEHICLE_WRITE_ROLES,
+} from '@/lib/auth';
 import { strings } from '@/lib/strings';
 
 import { SectionSkeleton } from '@/features/shared/section';
@@ -56,7 +61,12 @@ export default async function VehicleDetailPage({
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
-      <VehicleHeader summary={summary} vehicle={vehicle} mayWrite={mayWrite} />
+      <VehicleHeader
+        summary={summary}
+        vehicle={vehicle}
+        mayWrite={mayWrite}
+        mayLogMaintenance={MAINTENANCE_WRITE_ROLES.includes(user.profile.role)}
+      />
 
       <Card className="gap-4 py-4">
         <CardHeader className="gap-0 px-4">
