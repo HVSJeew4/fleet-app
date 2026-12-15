@@ -1331,6 +1331,10 @@ export type Database = {
     Functions: {
       auth_driver_vehicle: { Args: { p_vehicle_id: string }; Returns: boolean }
       auth_is_active: { Args: Record<PropertyKey, never>; Returns: boolean }
+      auth_issue_trip_ok: {
+        Args: { p_issue_id: string; p_trip_id: string; p_vehicle_id: string }
+        Returns: boolean
+      }
       auth_role: {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["user_role"]
@@ -1443,6 +1447,10 @@ export type Database = {
       fn_weekly_stale_trip_sweep: {
         Args: Record<PropertyKey, never>
         Returns: undefined
+      }
+      issue_status_rank: {
+        Args: { p_status: Database["public"]["Enums"]["issue_status"] }
+        Returns: number
       }
       movement_sign: {
         Args: { p_type: Database["public"]["Enums"]["movement_type"] }

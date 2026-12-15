@@ -86,3 +86,6 @@ export type TripRow = Tables<'trips'>;
 export type RefuelRow = Tables<'refuels'>;
 export type CheckItem = Enums<'check_item'>;
 export type CheckResult = Enums<'check_result'>;
+
+// Change 006-issue-reporting.
+export type IssueRow = Tables<'issues'>;

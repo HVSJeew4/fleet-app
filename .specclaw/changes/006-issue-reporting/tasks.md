@@ -40,7 +40,7 @@ This change follows the same wave shape as 003 to 005:
 
 ### Wave 2 — Live apply
 
-- [ ] `T3` — Apply 0017 live with snapshots, run db:test, regenerate types
+- [x] `T3` — Apply 0017 live with snapshots, run db:test, regenerate types
   - Files: lib/database.types.ts, lib/db.ts
   - Depends: T2
   - Estimate: small
