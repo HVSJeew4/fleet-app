@@ -138,3 +138,13 @@ export const VEHICLE_WRITE_ROLES: readonly UserRole[] = ['owner', 'fleet_manager
  * Change 003-parts-stock-ledger, NFR-1.
  */
 export const PARTS_WRITE_ROLES: readonly UserRole[] = ['fleet_manager', 'editor'];
+
+/**
+ * Who may write maintenance records. ARCHITECTURE 6.2: "Maintenance records |
+ * Read | Read, write, delete | Read, write | None" -- the Owner reads only.
+ * Change 004-maintenance-records, NFR-1.
+ */
+export const MAINTENANCE_WRITE_ROLES: readonly UserRole[] = ['fleet_manager', 'editor'];
+
+/** Only the Fleet Manager deletes a maintenance record (BRD: Editor "no deletion"). */
+export const MAINTENANCE_DELETE_ROLES: readonly UserRole[] = ['fleet_manager'];
