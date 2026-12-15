@@ -1,7 +1,7 @@
 # 🦞 SpecClaw Dashboard
 
 **Project:** Fleet Maintenance System
-**Last Updated:** 2026-12-15 04:52 UTC
+**Last Updated:** 2026-12-15 09:01 UTC
 
 ## Active Changes
 
@@ -11,7 +11,8 @@
 
 ## Pending Proposals
 
-_None._
+
+- 📋 **005-driver-trips-offline** — proposal ready, awaiting planning
 
 ## Recently Completed
 
