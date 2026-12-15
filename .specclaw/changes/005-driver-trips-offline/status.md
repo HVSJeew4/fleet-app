@@ -43,3 +43,5 @@
 **T8 (2026-12-15):** driver.spec.ts 3/3 on the driver project (online journey with brakes Not OK seen by the FM, offline journey syncing 3 items on reconnect, manifest). Full gate: lint 0, tsc 0, vitest 279/279, db:test 203/203, build ok, e2e 47 passed / 11 skipped / 2 failed — both failures were 60 s page-load timeouts in maintenance.spec under 3 parallel workers on the dev server; re-run with --workers=1 passed 3/3. The timed-out runs left two E2E maintenance records (1ceae5e0…, 93cb3696…) on E2E- parts; removal awaits the user's decision.
 
 **Cleanup (2026-12-15, user approved):** the two leftover E2E maintenance records were deleted; reversal movements returned both E2E parts to 10.
+
+**PR:** pending — open via https://github.com/HVSJeew4/fleet-app/compare/specclaw/004-maintenance-records...specclaw/005-driver-trips-offline?expand=1 (stacked on 004)
