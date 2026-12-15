@@ -29,3 +29,9 @@
 
 - Live probe 2026-12-15 (read-only): pg_cron 1.6.4 available, not installed; 8 service rules; 351 service_status rows; 245 open alerts, 0 acknowledged.
 - T1/T2 2026-12-15: dry run of every suite with 0018 inlined — 263 passed, 0 failed (226 earlier + 37 new). Post-dry check: pg_cron not installed, 0 jobs.* keys, 245 open / 434 total alerts, 3 ack policies, 351 status rows — nothing persisted.
+- T3 2026-12-15 17:20 UTC: 0018 applied live after a successful before-snapshot (chained). First run: {nightly: true, weekly: true}.
+  - Before: pg_cron none; 434 alerts total, 245 open; 351 status rows (68 upcoming / 25 due / 77 overdue / 181 ok); 3 ack policies.
+  - After: pg_cron 1.6.4; job `fleet-hourly` `0 * * * *` active; 439 total (non-decreasing, AC-16), 250 open; 350 status rows (67 / 9 / 97 / 177); 0 ack policies; jobs.* stamps set.
+  - The removed status row is DEMO-004's overridden type-level engine_oil (defect 1, now fixed); 0 open service alerts without a status row.
+  - New: 2 open_trip_stale alerts for trips open since 2026-12-04. Levels moved because they were last computed at seed time.
+  - Vehicles, rules, maintenance, issues and trips counts unchanged. db:test live: 263/263. Types regenerated.

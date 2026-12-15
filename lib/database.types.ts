@@ -1343,6 +1343,7 @@ export type Database = {
         Args: { p_trip_id: string; p_vehicle_id: string }
         Returns: boolean
       }
+      fn_acknowledge_alerts: { Args: { p_ids: string[] }; Returns: number }
       fn_alert_level: {
         Args: {
           p_current_km: number
@@ -1416,6 +1417,11 @@ export type Database = {
         }
         Returns: string
       }
+      fn_recalc_rule_scope: {
+        Args: { p_vehicle_id: string; p_vehicle_type: string }
+        Returns: undefined
+      }
+      fn_run_scheduled_jobs: { Args: { p_now?: string }; Returns: Json }
       fn_save_maintenance: {
         Args: { p_lines: Json; p_record: Json }
         Returns: string

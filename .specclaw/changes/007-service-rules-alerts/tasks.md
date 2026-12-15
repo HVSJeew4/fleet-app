@@ -37,7 +37,7 @@ This change follows the same wave shape as 005 and 006:
 
 ### Wave 2 — Live apply (needs go-ahead)
 
-- [ ] `T3` — Snapshot, apply 0018 live, snapshot, regenerate types
+- [x] `T3` — Snapshot, apply 0018 live, snapshot, regenerate types
   - Files: lib/database.types.ts
   - Depends: T2
   - Estimate: small
