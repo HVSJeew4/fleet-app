@@ -1,7 +1,7 @@
 # Proposal: Driver trips with offline outbox
 
 **Created:** 2026-12-15
-**Status:** 🟡 Draft
+**Status:** ✅ Approved
 **Builds on:** 004-maintenance-records (branch stacked on it until 003 and 004 merge)
 
 ## Problem
@@ -148,3 +148,12 @@ tables. They now show:
    the manager on the vehicle page, without blocking the trip and without an
    alert. Alerts come in step 5.
 4. **Split:** is trips first (005) and issues next (006) the right order?
+
+## Decisions (2026-12-15)
+
+1. Dependencies approved: `dexie` and Serwist. Fall back to a hand-written
+   service worker if Serwist does not work cleanly with Next 16 / Turbopack.
+2. Trip start offers vehicles that are `active` and have no open trip.
+3. A Not OK check item is recorded and highlighted for the manager. It does
+   not block the trip.
+4. Party panel skipped. Trips go first (005), issues next (006).
