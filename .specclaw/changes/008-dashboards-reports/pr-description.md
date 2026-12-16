@@ -74,7 +74,7 @@ The three full-suite failures were timeouts in earlier specs (007 alerts AC-15, 
 ## Known and declared
 
 - The fleet-average line is drawn in muted text ink, not amber as design D7 said. Status colours mean good or bad, and an average is neither.
-- **Live test debris:** one timed-out 004 e2e run left a repair record (`8509a3cc-…`) using 2 of its own throwaway part `E2E-1797415493008`. It is not deleted pending the developer's decision.
+- **Live test debris, removed:** a timed-out 004 e2e run left a repair record (`8509a3cc-…`, DEMO-001, €70). With the developer's go-ahead it was deleted as the Fleet Manager under RLS, and the ledger reversed its 2 units.
 
 ## Not in this PR
 
