@@ -18,7 +18,7 @@ The waves follow the same pattern as 005 to 008:
 
 ### Wave 1 — SQL
 
-- [ ] `T1` — Migration 0021: the six report functions; pgTAP 150 with hand-computed fixtures; a dry run of every suite
+- [x] `T1` — Migration 0021: the six report functions; pgTAP 150 with hand-computed fixtures; a dry run of every suite
   - Files: supabase/migrations/0021_list_report_functions.sql, supabase/tests/150_list_reports.sql
   - Estimate: large
   - Kind: migration
