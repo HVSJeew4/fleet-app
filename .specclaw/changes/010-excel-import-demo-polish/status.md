@@ -13,7 +13,7 @@
 | Design | ✅ Done |  |
 | Tasks | ✅ Done |  |
 | Build | 🔨 In-progress |  |
-| Verify | ⏳ Pending | |
+| Verify | ⚠️ Partial | PARTIAL |
 
 ## Task Progress
 
