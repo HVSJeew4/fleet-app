@@ -43,7 +43,7 @@ The waves are the same as in 005 to 007:
 
 ### Wave 3 — Code
 
-- [ ] `T4` — Shared range schema, formatters, strings, dashboard schema and queries, nav fix
+- [x] `T4` — Shared range schema, formatters, strings, dashboard schema and queries, nav fix
   - Files: features/reports/schema.ts, features/reports/schema.test.ts, features/reports/format.ts, features/reports/format.test.ts, features/reports/queries.ts, features/dashboard/schema.ts, features/dashboard/queries.ts, lib/strings.ts, components/nav/nav-config.ts
   - Depends: T3
   - Estimate: medium

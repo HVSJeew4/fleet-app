@@ -61,7 +61,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: strings.nav.maintenance,
     icon: 'Wrench',
     roles: CONSOLE,
-    built: false, // change 003
+    built: true, // change 004; flag fixed in 008
   },
   {
     href: '/app/issues',
@@ -89,7 +89,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: strings.nav.parts,
     icon: 'Package',
     roles: CONSOLE,
-    built: false, // change 003
+    built: true, // change 003; flag fixed in 008
   },
   {
     href: '/app/reports',
