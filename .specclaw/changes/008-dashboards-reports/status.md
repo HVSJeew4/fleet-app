@@ -28,3 +28,4 @@
 ## Notes
 
 - Live volume 2026-12-16 (read-only): 1,499 trips (2025-12-21 … 2026-12-15), 2,924 refuels, 377 maintenance records (from 2022-12-10), 151 documents.
+- T1/T2 2026-12-16: dry run with 0020 inlined in every suite — 302 passed, 0 failed (269 + 33). Post-dry check: 0 functions, 0 TEST- vehicles, 0 year-2000 trips live.

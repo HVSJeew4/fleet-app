@@ -17,14 +17,14 @@ The waves are the same as in 005 to 007:
 
 ### Wave 1 — SQL
 
-- [ ] `T1` — Migration 0020: fn_fleet_dashboard, fn_vehicle_timeline
+- [x] `T1` — Migration 0020: fn_fleet_dashboard, fn_vehicle_timeline
   - Files: supabase/migrations/0020_dashboard_functions.sql
   - Estimate: medium
   - Kind: migration
   - Notes:
     - Follow design D1–D5.
     - The header gives the reverse SQL.
-- [ ] `T2` — pgTAP 140_dashboard.sql with hand-computed fixtures, then a dry run of every suite
+- [x] `T2` — pgTAP 140_dashboard.sql with hand-computed fixtures, then a dry run of every suite
   - Files: supabase/tests/140_dashboard.sql
   - Depends: T1
   - Estimate: medium
