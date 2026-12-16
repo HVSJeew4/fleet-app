@@ -54,12 +54,12 @@ The waves follow the same pattern as 005 to 008:
 
 ### Wave 4 — Pages and export
 
-- [ ] `T5` — Report page, table, filters, pager, export buttons; reports home
+- [x] `T5` — Report page, table, filters, pager, export buttons; reports home
   - Files: app/app/reports/[slug]/page.tsx, app/app/reports/page.tsx, features/reports/components/report-table.tsx, features/reports/components/report-filters.tsx, features/reports/components/export-buttons.tsx, features/reports/components/pager.tsx
   - Depends: T4
   - Estimate: medium
   - Kind: impl
-- [ ] `T6` — Export route handler
+- [x] `T6` — Export route handler
   - Files: app/app/reports/[slug]/export/route.ts
   - Depends: T4
   - Estimate: small

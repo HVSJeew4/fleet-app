@@ -781,8 +781,6 @@ export const strings = {
     pickVehicle: 'Vehicle',
     pickVehiclePlaceholder: 'Choose a vehicle',
     open: 'Open report',
-    listReportsSoon:
-      'Fleet list reports (maintenance, breakdowns, fuel, parts, documents, services) with Excel and CSV export arrive in the next update.',
     range: {
       this_month: 'This month',
       last_3_months: 'Last 3 months',
@@ -858,6 +856,7 @@ export const strings = {
       failedBody: 'No rows are shown rather than a wrong list. Try again, and tell your fleet manager if it keeps happening.',
       showing: (from: number, to: number, total: number) =>
         total === 0 ? 'No rows.' : `Showing ${from}–${to} of ${total.toLocaleString('en-GB')}.`,
+      pastEnd: (total: number) => `This page is past the end; ${total.toLocaleString('en-GB')} rows in all.`,
       previous: 'Previous',
       next: 'Next',
       yes: 'Yes',
