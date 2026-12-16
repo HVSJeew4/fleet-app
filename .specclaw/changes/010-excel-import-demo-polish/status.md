@@ -52,3 +52,7 @@
   - **Bug found:** React 19 resets a form after its action, which emptied the file input behind an enabled Import button; the input is `required`, so the browser silently refused to submit. `import-panel.tsx` now submits by hand (`onSubmit` → `startTransition(formAction)`), so the checked file stays selected.
   - **Second run:** `import.spec.ts` 6 of 6 pass (5 `@dry`, plus the import → refused again → Owner undo → clean check journey). Before and after: vehicles 50, documents 151, maintenance 377, parts 83, movements 210, alerts 445, service_status 350, stamped vehicles 0. One `import_runs` row remains, status `undone` (`fleet-e2e-0e32b1.xlsx`), kept as the audit trail.
   - `reports.spec.ts`: new AC-11 label test (maintenance report, its CSV, expiry calendar); 7 of 7 pass.
+- **T8 (2026-12-16):** 0023 written, not applied. Dry run with 0023 inlined into every suite: 451 of 451 (424 earlier + 27 in 170). Live after: profiles 7, active owners 1, no test logins, no new function or trigger.
+  - The guard also runs on delete, so the last active Owner cannot be deleted either.
+  - A null `auth.uid()` (SQL editor, migrations, service role) skips the caller rules but not the last-Owner rule.
+  - "The last active Owner cannot be demoted by another Owner" (AC-8) cannot be reached literally: a second active Owner means the first is not the last, and an inactive Owner can do nothing. 170 tests the rule on the system path (deactivate, demote, delete), plus "an Owner may deactivate another Owner while one remains".

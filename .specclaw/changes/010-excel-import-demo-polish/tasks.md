@@ -86,7 +86,7 @@
 
 ### Wave 5 — Users and nav
 
-- [ ] `T8` — Migration 0023: profile guard trigger and `fn_add_profile`; pgTAP 170; dry run
+- [x] `T8` — Migration 0023: profile guard trigger and `fn_add_profile`; pgTAP 170; dry run
   - Files: supabase/migrations/0023_user_admin.sql, supabase/tests/170_users.sql
   - Estimate: medium
   - Kind: migration
