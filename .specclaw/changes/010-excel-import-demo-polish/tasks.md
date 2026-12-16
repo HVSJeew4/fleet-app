@@ -19,7 +19,7 @@
 
 ### Wave 1 — Parser and import SQL
 
-- [ ] `T1` — Swap `xlsx` to the SheetJS 0.20.x CDN tarball; verify the checksum; the 009 writer tests and build still pass
+- [x] `T1` — Swap `xlsx` to the SheetJS 0.20.x CDN tarball; verify the checksum; the 009 writer tests and build still pass
   - Files: package.json, package-lock.json
   - Estimate: small
   - Kind: config
