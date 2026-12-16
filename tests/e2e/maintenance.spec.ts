@@ -54,9 +54,20 @@ async function createPart(page: Page): Promise<{ partNo: string; url: string }> 
   return { partNo, url: page.url() };
 }
 
+/**
+ * The part page shows `qty`. Change 010 / T10 (design D11): waits on the
+ * figure itself, reloading until the save has landed, not on page timing.
+ */
 async function expectStock(page: Page, partUrl: string, qty: string): Promise<void> {
-  await page.goto(partUrl);
-  await expect(page.getByTestId('part-stock')).toHaveText(qty);
+  await expect
+    .poll(
+      async () => {
+        await page.goto(partUrl);
+        return (await page.getByTestId('part-stock').textContent())?.trim();
+      },
+      { timeout: 30_000, intervals: [500, 1_000, 2_000] }
+    )
+    .toBe(qty);
 }
 
 /** Set the quantity of the first parts line on the open form. */
@@ -66,6 +77,9 @@ async function setFirstLineQuantity(page: Page, qty: string): Promise<void> {
 }
 
 test.describe('fleet manager', () => {
+  // A dozen server round trips; a slow full run needs more than the default.
+  test.describe.configure({ timeout: 180_000 });
+
   test.beforeEach(async ({ page }) => {
     await signIn(page, MANAGER);
   });
@@ -132,10 +146,14 @@ test.describe('fleet manager', () => {
     await page.getByRole('option', { name: 'Service' }).click();
     await expect(page).toHaveURL(/[?&]type=service/);
 
+    // Change 010 / T10: the URL changes before the filtered list arrives, so
+    // count only once the repairs are gone from the table.
+    const repairs = page.locator('[data-testid="maintenance-row"][data-record-type="repair"]');
+    await expect(repairs).toHaveCount(0, { timeout: 30_000 });
     const rows = page.getByTestId('maintenance-row');
+    await expect(rows.first()).toBeVisible();
     const n = await rows.count();
     expect(n).toBeGreaterThan(0);
-    await expect(page.locator('[data-testid="maintenance-row"][data-record-type="repair"]')).toHaveCount(0);
     await expect(page.locator('[data-testid="maintenance-row"][data-record-type="service"]')).toHaveCount(n);
     await expect(page.getByTestId('maintenance-count')).toHaveText(new RegExp(`^${n} / \\d+$`));
   });

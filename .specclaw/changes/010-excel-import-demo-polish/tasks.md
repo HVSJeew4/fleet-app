@@ -102,7 +102,7 @@
 
 ### Wave 6 — Stability, docs, gate
 
-- [ ] `T10` — State-based waits in the alerts and maintenance specs; the NFR-1 service-role grep test
+- [x] `T10` — State-based waits in the alerts and maintenance specs; the NFR-1 service-role grep test
   - Files: tests/e2e/alerts.spec.ts, tests/e2e/maintenance.spec.ts, tests/unit/no-service-role.test.ts
   - Estimate: small
   - Kind: test

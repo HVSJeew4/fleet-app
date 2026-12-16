@@ -62,3 +62,9 @@
   - Types regenerated; live `db:test` 451 of 451.
   - Users page, actions (11 Vitest), nav (no "soon" items; Trips and fuel → `/app/reports/trips`; `/app/trips` redirects).
   - `users.spec.ts` 5 of 5 and `dashboard.spec.ts` 4 of 4 (nav assertion extended for AC-12). FR-21's "dedicated fixture profile" needs a new login, which only the Supabase dashboard can create, so the spec uses Demo Driver C (driver3): Editor and back, with an `afterAll` restore. Profiles identical before and after.
+- **T10 (2026-12-16):** state-based waits (design D11).
+  - maintenance AC-15: counts rows only after the repair rows have left the table (the URL changes before the filtered list arrives).
+  - maintenance AC-14+17: `expectStock` polls the part page until the figure lands (30 s); the describe block gets 180 s.
+  - alerts AC-15: 30 s waits on the alert row and the acknowledged state, then a reload confirms it stuck.
+  - NFR-1 guard is `lib/no-service-role.test.ts` (Vitest only includes `lib/`, `features/`, `offline/`, so not `tests/unit/` as the design said). Checked by planting a leak: it failed, naming the file.
+  - alerts + maintenance specs 7 of 7. Live after vs before: parts +1 and movements +5 (the E2E part; parts cannot be deleted and the ledger is append-only, as on every earlier run), unacknowledged alerts −2 (AC-12, AC-15); vehicles, maintenance and rules unchanged.

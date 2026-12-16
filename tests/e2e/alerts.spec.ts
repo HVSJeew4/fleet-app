@@ -103,9 +103,13 @@ test('AC-15: the vehicle page shows Services and acknowledges an alert', async (
   await expect(page.getByTestId('service-row').first()).toBeVisible();
 
   const alertRow = page.locator(`[data-testid="vehicle-alert-row"][data-alert-id="${id}"]`);
-  await expect(alertRow).toBeVisible();
+  await expect(alertRow).toBeVisible({ timeout: 30_000 });
   await alertRow.getByTestId(`alert-ack-${id}`).click();
-  await expect(alertRow.getByTestId(`alert-ack-${id}`)).toHaveCount(0);
+  // Change 010 / T10 (design D11): wait on the acknowledged state, which
+  // arrives after the action and the page's revalidation, however slow.
+  await expect(alertRow.getByTestId(`alert-ack-${id}`)).toHaveCount(0, { timeout: 30_000 });
+  await page.reload();
+  await expect(page.getByTestId(`alert-ack-${id}`)).toHaveCount(0);
 });
 
 test('AC-13: a vehicle rule shows on that vehicle, and deactivating removes it', async ({ page }) => {
