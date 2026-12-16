@@ -91,7 +91,7 @@ export default async function DashboardPage({
             </p>
           ) : null}
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid items-start gap-4 lg:grid-cols-2">
             <MonthTrend
               title={c.maintenancePerMonth}
               data={result.data.months.map((m) => ({ month: m.month, value: m.maintenance_cost }))}
@@ -189,7 +189,7 @@ export default async function DashboardPage({
             />
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid items-start gap-4 lg:grid-cols-2">
             <ProblemTable rows={result.data.top_problems} range={range} />
             <LowStockTable stock={result.data.stock} />
           </div>

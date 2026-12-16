@@ -58,6 +58,15 @@ const FORMATS = {
 
 export type FormatKey = keyof typeof FORMATS;
 
+const compact = new Intl.NumberFormat('en-GB', { notation: 'compact', maximumFractionDigits: 1 });
+
+/** Axis ticks stay short (12k, €45k); the tooltip and the table carry the full value and unit. */
+function tick(format: FormatKey): (v: number) => string {
+  if (format === 'eur') return (v) => `${strings.common.currency}${compact.format(v)}`;
+  if (format === 'eurPerKm') return (v) => `${strings.common.currency}${v.toFixed(2)}`;
+  return (v) => compact.format(v);
+}
+
 const AXIS_TICK = { fill: 'var(--muted-foreground)', fontSize: 12 };
 const TOOLTIP_STYLE = {
   background: 'var(--popover)',
@@ -66,6 +75,7 @@ const TOOLTIP_STYLE = {
   color: 'var(--popover-foreground)',
   fontSize: 12,
 };
+const TOOLTIP_ITEM = { color: 'var(--popover-foreground)' };
 
 function ChartCard({
   title,
@@ -152,9 +162,10 @@ export function MonthTrend({
     <>
       <CartesianGrid vertical={false} stroke="var(--border)" />
       <XAxis dataKey="label" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: 'var(--border)' }} minTickGap={16} />
-      <YAxis tick={AXIS_TICK} tickLine={false} axisLine={false} width={72} tickFormatter={(v: number) => f(v)} />
+      <YAxis tick={AXIS_TICK} tickLine={false} axisLine={false} width={56} tickFormatter={tick(format)} />
       <Tooltip
         contentStyle={TOOLTIP_STYLE}
+              itemStyle={TOOLTIP_ITEM}
         cursor={kind === 'bar' ? { fill: 'var(--muted)' } : { stroke: 'var(--border)' }}
         formatter={(v) => [f(typeof v === 'number' ? v : null), title]}
       />
@@ -174,7 +185,7 @@ export function MonthTrend({
             <LineChart data={points} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
               {axes}
               <Line
-                type="monotone"
+                type="linear"
                 dataKey="value"
                 stroke="var(--chart-1)"
                 strokeWidth={2}
@@ -258,7 +269,7 @@ export function RankedBars({
               tick={AXIS_TICK}
               tickLine={false}
               axisLine={false}
-              tickFormatter={(v: number) => f(v)}
+              tickFormatter={tick(format)}
             />
             <YAxis
               type="category"
@@ -270,6 +281,7 @@ export function RankedBars({
             />
             <Tooltip
               contentStyle={TOOLTIP_STYLE}
+              itemStyle={TOOLTIP_ITEM}
               cursor={{ fill: 'var(--muted)' }}
               formatter={(v) => [f(typeof v === 'number' ? v : null), title]}
             />
@@ -337,10 +349,11 @@ export function ShareBars({ title, data, testId }: { title: string; data: ShareP
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} layout="vertical" margin={{ top: 0, right: 16, bottom: 0, left: 0 }}>
             <CartesianGrid horizontal={false} stroke="var(--border)" />
-            <XAxis type="number" tick={AXIS_TICK} tickLine={false} axisLine={false} tickFormatter={(v: number) => formatEur(v)} />
+            <XAxis type="number" tick={AXIS_TICK} tickLine={false} axisLine={false} tickFormatter={tick('eur')} />
             <YAxis type="category" dataKey="label" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: 'var(--border)' }} width={120} />
             <Tooltip
               contentStyle={TOOLTIP_STYLE}
+              itemStyle={TOOLTIP_ITEM}
               cursor={{ fill: 'var(--muted)' }}
               formatter={(v, _name, item) => {
                 const count = (item.payload as SharePoint | undefined)?.count ?? 0;

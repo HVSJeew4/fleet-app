@@ -139,7 +139,7 @@ export default async function VehicleReportPage({
             </CardContent>
           </Card>
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid items-start gap-4 lg:grid-cols-2">
             <MonthTrend
               title={v.fuelTrend}
               data={report.data.months.map((m) => ({ month: m.month, value: m.litres_per_100km }))}
@@ -158,7 +158,7 @@ export default async function VehicleReportPage({
         </>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid items-start gap-4 lg:grid-cols-2">
         <Suspense fallback={<SectionSkeleton title={strings.services.title} />}>
           <ServicesSection vehicleId={id} />
         </Suspense>

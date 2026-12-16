@@ -118,7 +118,8 @@ export function Sidebar({ items }: { items: readonly NavItem[] }) {
           items would be all a manager could see on a 375px screen. */}
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-20 flex justify-around border-t border-border bg-card px-2 py-1.5 md:hidden"
+        // Scrolls sideways: since 008 a manager has eight built screens, wider than a 375px phone.
+        className="fixed inset-x-0 bottom-0 z-20 flex justify-between overflow-x-auto border-t border-border bg-card px-2 py-1.5 md:hidden"
       >
         {items.filter(isBuilt).map((item) => {
           const Icon = ICONS[item.icon] ?? LayoutDashboard;
