@@ -31,3 +31,7 @@
   - SheetJS publishes no checksum file on the CDN, and no `.sha256`, `.sha512` or `.sha1` exists. So the tarball was fetched independently with curl, and its sha512 matches the lockfile integrity: `sha512-oLDq3jw7AcLqKWH2AhCpVTZl8mf6X2YReP+Neh0SJUzV/BdZYjth94tG5toiMB1PPrYtxOCfaoUCkvtuH+3AJA==`.
   - This is a consistency check between two downloads, not proof against a CDN-side compromise. Stated as such for the PR.
   - 009 report tests 53/53, typecheck and lint clean. `npm audit`: 0 vulnerabilities, though it no longer covers xlsx.
+- **T2 (2026-12-16):** 0022 + pgTAP 160 (63 assertions). Dry run with 0022 inlined in every suite: 424 passed, 0 failed. Post-check live: no 0022 objects, 50 vehicles, 83 parts. Not applied live.
+  - The dry run found and fixed 2 defects:
+    - history for a vehicle that is both in the file and already stored got through;
+    - the transaction-local `app.import_run_id` outlived `fn_import` within the caller's transaction, so a later direct insert could stamp a row. It is now cleared before returning.

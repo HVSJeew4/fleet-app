@@ -26,7 +26,7 @@
   - Notes:
     - Design D10, spec FR-1, AC-1.
     - Record the tarball URL, the lockfile integrity and the CDN-published sha in status.md, for the PR.
-- [ ] `T2` — Migration 0022: `import_runs`, the `import_run_id` columns, the stamp guard, `fn_import` (validate, write, dry run), `fn_undo_import`; pgTAP 160; dry run of every suite
+- [x] `T2` — Migration 0022: `import_runs`, the `import_run_id` columns, the stamp guard, `fn_import` (validate, write, dry run), `fn_undo_import`; pgTAP 160; dry run of every suite
   - Files: supabase/migrations/0022_import.sql, supabase/tests/160_import.sql
   - Estimate: large
   - Kind: migration
