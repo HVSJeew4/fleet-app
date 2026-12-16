@@ -35,3 +35,8 @@
   - The dry run found and fixed 2 defects:
     - history for a vehicle that is both in the file and already stored got through;
     - the transaction-local `app.import_run_id` outlived `fn_import` within the caller's transaction, so a later direct insert could stamp a row. It is now cleared before returning.
+- **T3 (2026-12-16):** 0022 applied live with the developer's go-ahead.
+  - Snapshot before and after unchanged: vehicles 50, documents 151, maintenance 377, parts 83, movements 210, open alerts 250, service_status 350, profiles 7.
+  - Grants: anon cannot execute `fn_import`, `fn_undo_import` or the helpers; authenticated can execute the two public functions.
+  - `import_runs` has RLS on, with 3 policies. 4 guard triggers. 0 stamped rows.
+  - Types regenerated; typecheck clean; `db:test` 424/424 live.

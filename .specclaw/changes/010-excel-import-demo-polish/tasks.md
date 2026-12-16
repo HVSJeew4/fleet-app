@@ -38,7 +38,7 @@
 
 ### Wave 2 — Live
 
-- [ ] `T3` — Snapshot, apply 0022 live, verify grants and policies, regenerate types
+- [x] `T3` — Snapshot, apply 0022 live, verify grants and policies, regenerate types
   - Files: lib/database.types.ts
   - Depends: T2
   - Estimate: small

@@ -132,6 +132,46 @@ export type Database = {
         }
         Relationships: []
       }
+      import_runs: {
+        Row: {
+          counts: NonNullable<Json>
+          created_at: string
+          created_by: string | null
+          file_name: string
+          id: string
+          status: string
+          undone_at: string | null
+          undone_by: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          counts?: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          file_name: string
+          id?: string
+          status?: string
+          undone_at?: string | null
+          undone_by?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          counts?: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          file_name?: string
+          id?: string
+          status?: string
+          undone_at?: string | null
+          undone_by?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       issues: {
         Row: {
           category: Database["public"]["Enums"]["maintenance_category"]
@@ -317,6 +357,7 @@ export type Database = {
           garage_location: string | null
           garage_name: string | null
           id: string
+          import_run_id: string | null
           issue_id: string | null
           labour_cost: number
           labour_hours: number | null
@@ -345,6 +386,7 @@ export type Database = {
           garage_location?: string | null
           garage_name?: string | null
           id?: string
+          import_run_id?: string | null
           issue_id?: string | null
           labour_cost?: number
           labour_hours?: number | null
@@ -372,6 +414,7 @@ export type Database = {
           garage_location?: string | null
           garage_name?: string | null
           id?: string
+          import_run_id?: string | null
           issue_id?: string | null
           labour_cost?: number
           labour_hours?: number | null
@@ -389,6 +432,13 @@ export type Database = {
           work_done?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "maintenance_records_import_run_id_fkey"
+            columns: ["import_run_id"]
+            isOneToOne: false
+            referencedRelation: "import_runs"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "maintenance_records_issue_id_fkey"
             columns: ["issue_id"]
@@ -419,6 +469,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           id: string
+          import_run_id: string | null
           min_stock: number
           name: string
           part_no: string | null
@@ -436,6 +487,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          import_run_id?: string | null
           min_stock?: number
           name: string
           part_no?: string | null
@@ -452,6 +504,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          import_run_id?: string | null
           min_stock?: number
           name?: string
           part_no?: string | null
@@ -462,7 +515,15 @@ export type Database = {
           updated_at?: string
           updated_by?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "parts_import_run_id_fkey"
+            columns: ["import_run_id"]
+            isOneToOne: false
+            referencedRelation: "import_runs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
@@ -957,6 +1018,7 @@ export type Database = {
           doc_type: Database["public"]["Enums"]["doc_type"]
           expiry_date: string | null
           id: string
+          import_run_id: string | null
           issue_date: string | null
           notes: string | null
           provider: string | null
@@ -972,6 +1034,7 @@ export type Database = {
           doc_type: Database["public"]["Enums"]["doc_type"]
           expiry_date?: string | null
           id?: string
+          import_run_id?: string | null
           issue_date?: string | null
           notes?: string | null
           provider?: string | null
@@ -986,6 +1049,7 @@ export type Database = {
           doc_type?: Database["public"]["Enums"]["doc_type"]
           expiry_date?: string | null
           id?: string
+          import_run_id?: string | null
           issue_date?: string | null
           notes?: string | null
           provider?: string | null
@@ -995,6 +1059,13 @@ export type Database = {
           vehicle_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "vehicle_documents_import_run_id_fkey"
+            columns: ["import_run_id"]
+            isOneToOne: false
+            referencedRelation: "import_runs"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "vehicle_documents_vehicle_id_fkey"
             columns: ["vehicle_id"]
@@ -1019,6 +1090,7 @@ export type Database = {
           engine_no: string | null
           fuel_type: string
           id: string
+          import_run_id: string | null
           make: string
           model: string
           notes: string | null
@@ -1040,6 +1112,7 @@ export type Database = {
           engine_no?: string | null
           fuel_type: string
           id?: string
+          import_run_id?: string | null
           make: string
           model: string
           notes?: string | null
@@ -1060,6 +1133,7 @@ export type Database = {
           engine_no?: string | null
           fuel_type?: string
           id?: string
+          import_run_id?: string | null
           make?: string
           model?: string
           notes?: string | null
@@ -1073,7 +1147,15 @@ export type Database = {
           vin?: string | null
           year?: number | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "vehicles_import_run_id_fkey"
+            columns: ["import_run_id"]
+            isOneToOne: false
+            referencedRelation: "import_runs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
@@ -1405,6 +1487,19 @@ export type Database = {
         Args: { p_from: string; p_to: string; p_vehicle_id?: string }
         Returns: Json
       }
+      fn_import: {
+        Args: { p_dry_run: boolean; p_file_name: string; p_sheets: Json }
+        Returns: Json
+      }
+      fn_import_check_rows: {
+        Args: { p_rows: Json; p_sheet: string; p_spec: Json }
+        Returns: Json
+      }
+      fn_import_norm_service_type: { Args: { p: string }; Returns: string }
+      fn_import_rownum: {
+        Args: { p_ord: number; p_row: Json }
+        Returns: number
+      }
       fn_nightly_alert_sweep: {
         Args: Record<PropertyKey, never>
         Returns: undefined
@@ -1604,6 +1699,7 @@ export type Database = {
         Args: { p_part_id: string }
         Returns: undefined
       }
+      fn_undo_import: { Args: { p_run_id: string }; Returns: Json }
       fn_vehicle_timeline: {
         Args: { p_from: string; p_to: string; p_vehicle_id: string }
         Returns: {
