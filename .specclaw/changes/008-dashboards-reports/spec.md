@@ -13,7 +13,7 @@
   - maintenance: `date`;
   - issue: `reported_at`;
   - refuel: `at`;
-  - trip: `end_at`, closed trips only.
+  - trip: `end_at`, closed trips with a positive distance only (a mistyped odometer cannot subtract kilometres).
 - **Breakdown:** an issue with severity `major` or `vehicle_stopped`. This matches `v_vehicle_summary`.
 - **Planned / unplanned:** `record_type` `service` / `repair`.
 - **Litres per 100 km:** from `v_trip_metrics` over the closed trips ending in the range that have both distance and fuel recorded. The formula is `sum(litres) × 100 / sum(distance)`, and it is null when there is no such trip. The fleet average uses the same formula over all vehicles.
