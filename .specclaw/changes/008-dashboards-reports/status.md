@@ -13,7 +13,7 @@
 | Design | ✅ Done |  |
 | Tasks | ✅ Done |  |
 | Build | ⏳ Pending |  |
-| Verify | ⏳ Pending |  |
+| Verify | ✅ Passed | PASS |
 
 ## Task Progress
 
@@ -34,3 +34,5 @@
 - Deviation from D7: the fleet-average reference line uses the muted text ink, not `--status-upcoming`. Status colours mean good/bad (CLAUDE.md, dataviz rules); an average is neither.
 - Out-of-task fix: the phone bottom bar now scrolls sideways. FR-9 makes Maintenance, Parts and Reports built, so a manager has 8 items (~512px) on a 375px screen; without it the last items were unreachable. Fixed elements do not change scrollWidth, so responsive.spec would not have caught it.
 - T7 2026-12-16: dashboard.spec 4/4 on console (driver project skips, as designed). Gate: lint 0, tsc 0, Vitest 379/379, db:test 302/302 live.
+- T7 full e2e 2026-12-16 (production build, serial): 56 passed, 23 skipped, 3 failed, 2 did not run, in 19.8 min. The three failures were in earlier specs (alerts AC-15; maintenance AC-14+17 and AC-15) and were timeouts under a slow run. Rerunning alerts + maintenance alone: 7/7 passed (2.8 min), which also covers the 2 that did not run. dashboard.spec 4/4.
+- Test debris from the timed-out maintenance run: repair record 8509a3cc-205a-4b17-9bab-3fade454b65c uses 2 of its own throwaway part E2E-1797415493008 (part b9f4abfd…, stock 8). Not deleted — awaiting the developer's decision.

@@ -25,7 +25,7 @@
 --         breakdowns 4, downtime 2.
 
 begin;
-select plan(33);
+select plan(41);
 select tests.seed_fixtures();
 
 insert into vehicles (id, registration_no, make, model, vehicle_type, fuel_type, current_odometer_km)
@@ -72,6 +72,21 @@ values
 
 insert into vehicle_documents (vehicle_id, doc_type, expiry_date)
 values ('00000000-0000-0000-0000-00000000a141', 'insurance', '2000-03-01');
+
+-- Verify WARN-1 (008): an alert raised in range on A (timeline kind 'alert'),
+-- EC-3 in 2001 on D (downtime with no end: cost counts, downtime does not),
+-- and a part below its minimum with negative stock, so it ranks first in low_items.
+insert into alerts (vehicle_id, alert_type, level, title, source_table, source_id, created_at)
+values ('00000000-0000-0000-0000-00000000a141', 'data_quality', 'due', 'T140 alert', 'test140',
+        '00000000-0000-0000-0000-0000000e1401', '2000-01-20 10:00+01');
+
+insert into maintenance_records (vehicle_id, record_type, category, date, odometer_km, performed_by,
+                                 labour_cost, parts_cost, downtime_start, downtime_end)
+values ('00000000-0000-0000-0000-00000000a144', 'repair', 'engine', '2001-01-15', 100, 'external', 10, 0,
+        '2001-01-15 08:00+01', null);
+
+insert into parts (id, name, part_no, qty_in_stock, min_stock, unit_cost)
+values ('00000000-0000-0000-0000-0000000b1401', 'AAA T140 part', 'T140-LOW', -1, 5, 12.00);
 
 -- ---------------------------------------------------------------------------
 -- Run as the fleet manager and keep the document.
@@ -168,7 +183,33 @@ select is(pg_temp.num(pg_temp.veh('TEST-142') -> 'distance_km'), 600::numeric,
 
 -- AC-8: timeline
 select is((select count(*) from fn_vehicle_timeline('00000000-0000-0000-0000-00000000a141', '2000-01-01', '2000-03-31')),
-  8::bigint, 'AC-8: every event of vehicle A in range (2 maint, 2 issues, 2 trips, 1 refuel, 1 document)');
+  9::bigint, 'AC-8: every event of vehicle A in range (2 maint, 2 issues, 2 trips, 1 refuel, 1 document, 1 alert)');
+select is((select title from fn_vehicle_timeline('00000000-0000-0000-0000-00000000a141', '2000-01-01', '2000-03-31')
+           where kind = 'alert'), 'T140 alert', 'AC-8: an alert raised in range is a timeline event');
+
+-- EC-3: downtime with no end is not downtime; its cost still counts.
+create temp table doc_ec3 as select fn_fleet_dashboard('2001-01-01', '2001-01-31') as d;
+select is(pg_temp.num((select d #> '{totals,downtime_days}' from doc_ec3)), 0::numeric,
+  'EC-3: downtime with no end adds no downtime');
+select is(pg_temp.num((select d #> '{totals,maintenance_cost}' from doc_ec3)), 10::numeric,
+  'EC-3: the record''s cost still counts');
+
+-- Current-state blocks (not range-based): checked against an independent read
+-- of the same rows, since live data is in them too.
+select is(pg_temp.num((select d #> '{stock,value}' from doc)),
+  (select coalesce(sum(greatest(qty_in_stock, 0) * unit_cost), 0) from parts),
+  'FR-2: stock value is on-hand quantity times unit cost, negative stock ignored');
+select is(pg_temp.num((select d #> '{stock,low_count}' from doc)),
+  (select count(*)::numeric from parts where qty_in_stock < min_stock), 'FR-2: low-stock count');
+select is((select d #>> '{stock,low_items,0,part_no}' from doc), 'T140-LOW',
+  'FR-2: low items are worst ratio first');
+select is(pg_temp.num((select d #> '{alerts,service,due}' from doc)),
+  (select count(*)::numeric from alerts where cleared_at is null and alert_type = 'service_due' and level = 'due'),
+  'FR-2: open service alerts by level');
+select is(pg_temp.num((select d #> '{alerts,other}' from doc)),
+  (select count(*)::numeric from alerts where cleared_at is null
+     and alert_type not in ('service_due', 'document_expiry')),
+  'FR-2: other open alerts, including the fixture alert');
 select is((select kind from fn_vehicle_timeline('00000000-0000-0000-0000-00000000a141', '2000-01-01', '2000-03-31') limit 1),
   'document', 'AC-8: newest first');
 select ok(not exists (

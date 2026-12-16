@@ -65,7 +65,7 @@ The waves are the same as in 005 to 007:
 
 ### Wave 4 — E2E and gate
 
-- [ ] `T7` — Playwright dashboard.spec.ts; full gate
+- [x] `T7` — Playwright dashboard.spec.ts; full gate
   - Files: tests/e2e/dashboard.spec.ts
   - Depends: T5, T6
   - Estimate: medium
