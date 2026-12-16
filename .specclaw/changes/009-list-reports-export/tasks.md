@@ -67,7 +67,7 @@ The waves follow the same pattern as 005 to 008:
 
 ### Wave 5 — E2E and gate
 
-- [ ] `T7` — Playwright reports.spec.ts; full gate
+- [x] `T7` — Playwright reports.spec.ts; full gate
   - Files: tests/e2e/reports.spec.ts
   - Depends: T5, T6
   - Estimate: medium
