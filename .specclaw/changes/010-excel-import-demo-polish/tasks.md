@@ -92,7 +92,7 @@
   - Kind: migration
   - Notes:
     - Design D6, spec FR-17 (function), FR-18, AC-8.
-- [ ] `T9` — Snapshot, apply 0023 live (go-ahead), regenerate types; Users page (list, role, active, add person) and its actions; nav: Users built, Trips and fuel goes to the Trips report, `/app/trips` redirects; `users.spec.ts`; the 008 nav assertion
+- [x] `T9` — Snapshot, apply 0023 live (go-ahead), regenerate types; Users page (list, role, active, add person) and its actions; nav: Users built, Trips and fuel goes to the Trips report, `/app/trips` redirects; `users.spec.ts`; the 008 nav assertion
   - Files: lib/database.types.ts, features/users/*.ts, features/users/components/*.tsx, app/app/users/page.tsx, app/app/trips/page.tsx, components/nav/nav-config.ts, lib/strings.ts, tests/e2e/users.spec.ts, tests/e2e/dashboard.spec.ts
   - Depends: T8
   - Estimate: large

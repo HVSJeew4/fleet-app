@@ -1426,6 +1426,15 @@ export type Database = {
         Returns: boolean
       }
       fn_acknowledge_alerts: { Args: { p_ids: string[] }; Returns: number }
+      fn_add_profile: {
+        Args: {
+          p_email: string
+          p_full_name: string
+          p_phone?: string
+          p_role: Database["public"]["Enums"]["user_role"]
+        }
+        Returns: string
+      }
       fn_alert_level: {
         Args: {
           p_current_km: number

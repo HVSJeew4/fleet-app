@@ -56,3 +56,9 @@
   - The guard also runs on delete, so the last active Owner cannot be deleted either.
   - A null `auth.uid()` (SQL editor, migrations, service role) skips the caller rules but not the last-Owner rule.
   - "The last active Owner cannot be demoted by another Owner" (AC-8) cannot be reached literally: a second active Owner means the first is not the last, and an inactive Owner can do nothing. 170 tests the rule on the system path (deactivate, demote, delete), plus "an Owner may deactivate another Owner while one remains".
+- **T9 (2026-12-16):** 0023 applied live with the developer's go-ahead.
+  - Before: profiles 7 (owner, fleet_manager, editor, 4 drivers, all active), 1 active owner, vehicles 50, parts 83, no 0023 objects. Apply: ok. The first after-snapshot hit a Supabase Management API 502 (Cloudflare); retried once the API recovered: profiles and roles unchanged, both functions present, trigger enabled.
+  - Grants: anon cannot execute `fn_add_profile`; authenticated can; authenticated cannot execute the trigger function; `fn_add_profile` is security definer.
+  - Types regenerated; live `db:test` 451 of 451.
+  - Users page, actions (11 Vitest), nav (no "soon" items; Trips and fuel → `/app/reports/trips`; `/app/trips` redirects).
+  - `users.spec.ts` 5 of 5 and `dashboard.spec.ts` 4 of 4 (nav assertion extended for AC-12). FR-21's "dedicated fixture profile" needs a new login, which only the Supabase dashboard can create, so the spec uses Demo Driver C (driver3): Editor and back, with an `afterAll` restore. Profiles identical before and after.

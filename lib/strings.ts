@@ -111,14 +111,16 @@ export const strings = {
     back: 'Back',
     save: 'Save',
     saving: 'Saving…',
-    saveFailed: 'This phone could not save the form. Try again, and tell your fleet manager if it keeps happening.',
+    saveFailed:
+      'This phone could not save the form. Try again, and tell your fleet manager if it keeps happening.',
     loading: 'Loading…',
     savedOnPhoneHint: 'Saved on phone. It will be sent when you have signal.',
     startedAt: 'Started',
     startOdometer: 'Start odometer',
     unsentCount: (n: number) => `${n} not sent`,
     openOutbox: 'Open outbox',
-    noSnapshot: 'Could not load your data. Connect to the internet and open the app again.',
+    noSnapshot:
+      'Could not load your data. Connect to the internet and open the app again.',
     // Start trip (FR-13)
     vehicle: 'Vehicle',
     chooseVehicle: 'Choose a vehicle',
@@ -146,7 +148,8 @@ export const strings = {
     endFuel: 'Fuel in tank at end (litres)',
     remarks: 'Remarks (optional)',
     distance: 'Distance',
-    endBelowStart: 'The end reading is lower than the start reading. Check it. You can still save, and the fleet manager will be told.',
+    endBelowStart:
+      'The end reading is lower than the start reading. Check it. You can still save, and the fleet manager will be told.',
     // My history (FR-16)
     historyEmpty: 'No trips yet.',
     historyDate: 'Date',
@@ -187,17 +190,20 @@ export const strings = {
       resolved: 'Resolved',
     },
     remove: 'Remove',
-    removeConfirm: 'Remove this item from the phone? It was not sent, and it will be lost.',
+    removeConfirm:
+      'Remove this item from the phone? It was not sent, and it will be lost.',
     // Change 005, design D6: one message per ActionResult code. An outbox item
     // that the server refused stores the code; the screen shows this text.
     errors: {
       forbidden: 'Your session has ended. Sign in again, then press Retry.',
       invalid: 'Some values were not accepted. Check the form and try again.',
-      tripAlreadyOpen: 'You already have a trip in progress, or this vehicle is already on a trip.',
+      tripAlreadyOpen:
+        'You already have a trip in progress, or this vehicle is already on a trip.',
       vehicleUnavailable: 'This vehicle cannot be started now. Choose another vehicle.',
       tripClosed: 'This trip is already closed, so this could not be saved.',
       notFound: 'This trip could not be found.',
-      unexpected: 'The server could not save this. Press Retry, and tell your fleet manager if it keeps happening.',
+      unexpected:
+        'The server could not save this. Press Retry, and tell your fleet manager if it keeps happening.',
     },
   },
 
@@ -209,7 +215,8 @@ export const strings = {
     notFoundTitle: 'Page not found',
     notFoundBody: 'That page does not exist, or you do not have access to it.',
     errorTitle: 'Something went wrong',
-    errorBody: 'The page could not be loaded. Try again, and tell your fleet manager if it keeps happening.',
+    errorBody:
+      'The page could not be loaded. Try again, and tell your fleet manager if it keeps happening.',
     backToDashboard: 'Back to dashboard',
     theme: 'Theme',
     km: 'km',
@@ -259,7 +266,8 @@ export const strings = {
       notes: 'Notes',
     },
     // The odometer is maintained by a trigger on trip close (ARCHITECTURE 7).
-    odometerHelp: 'Set the starting reading. After this it updates itself when trips close.',
+    odometerHelp:
+      'Set the starting reading. After this it updates itself when trips close.',
     detail: {
       overview: 'Overview',
       documents: 'Documents',
@@ -374,7 +382,8 @@ export const strings = {
       compatible: 'Compatible vehicle types',
       compatibleHint: 'Comma-separated, e.g. tractor, rigid',
       openingStock: 'Opening stock',
-      openingStockHint: 'Recorded once as an opening balance. Later changes go through stock in or a stocktake.',
+      openingStockHint:
+        'Recorded once as an opening balance. Later changes go through stock in or a stocktake.',
       stockNotEditable: 'Stock is changed with Stock in or Stocktake, not here.',
       save: 'Save part',
       cancel: 'Cancel',
@@ -561,11 +570,13 @@ export const strings = {
       body: 'The parts it used go back into stock as correction movements. This cannot be undone.',
       confirm: 'Delete record',
       cancel: 'Cancel',
-      linkedExplain: 'This record fixes an issue and cannot be deleted. Edit the repair instead.',
+      linkedExplain:
+        'This record fixes an issue and cannot be deleted. Edit the repair instead.',
     },
     errors: {
       forbidden: 'You do not have permission to change maintenance records.',
-      notFound: 'That maintenance record does not exist, or you do not have access to it.',
+      notFound:
+        'That maintenance record does not exist, or you do not have access to it.',
       invalidPayload:
         'The record could not be saved: a part line or the linked issue does not match this record. Reload and try again.',
       linkedIssue:
@@ -656,7 +667,8 @@ export const strings = {
     subtitle: 'Open alerts across the fleet, worst first.',
     lastChecked: 'Last checked',
     notChecked: 'Not checked yet',
-    bellLabel: (n: number) => (n === 0 ? 'No unacknowledged alerts' : `${n} unacknowledged alerts`),
+    bellLabel: (n: number) =>
+      n === 0 ? 'No unacknowledged alerts' : `${n} unacknowledged alerts`,
     columns: {
       level: 'Level',
       type: 'Type',
@@ -732,14 +744,16 @@ export const strings = {
       scopeVehicle: 'One vehicle',
       typeLabel: (t: string) => `All ${t} vehicles`,
       service: 'Service type',
-      serviceHelp: 'Lowercase words joined by underscores, e.g. engine_oil. Must match the service type used on maintenance records.',
+      serviceHelp:
+        'Lowercase words joined by underscores, e.g. engine_oil. Must match the service type used on maintenance records.',
       intervalKm: 'Every (km)',
       intervalMonths: 'Every (months)',
       intervalHelp: 'Fill one or both; whichever comes first.',
       active: 'Active',
       inactive: 'Inactive',
       activeLabel: 'Rule is active',
-      activeHelp: 'Untick to stop this rule alerting. Rules are deactivated, never deleted.',
+      activeHelp:
+        'Untick to stop this rule alerting. Rules are deactivated, never deleted.',
       vehicleType: 'Vehicle type',
       vehicle: 'Vehicle',
       chooseVehicle: 'Choose a vehicle',
@@ -820,9 +834,11 @@ export const strings = {
       documents: 'Current documents',
       timeline: 'Events',
       timelineEmpty: 'No events in this range.',
-      timelineCapped: (n: number) => `Showing the latest ${n} events. Narrow the range to see older ones.`,
+      timelineCapped: (n: number) =>
+        `Showing the latest ${n} events. Narrow the range to see older ones.`,
       print: 'Print',
-      failed: 'The report figures could not be loaded. Try again, and tell your fleet manager if it keeps happening.',
+      failed:
+        'The report figures could not be loaded. Try again, and tell your fleet manager if it keeps happening.',
     },
     timelineKinds: {
       maintenance: 'Maintenance',
@@ -854,10 +870,14 @@ export const strings = {
       badFormat: 'Format must be xlsx or csv.',
       empty: 'No rows in this range.',
       failedTitle: 'This report could not be loaded',
-      failedBody: 'No rows are shown rather than a wrong list. Try again, and tell your fleet manager if it keeps happening.',
+      failedBody:
+        'No rows are shown rather than a wrong list. Try again, and tell your fleet manager if it keeps happening.',
       showing: (from: number, to: number, total: number) =>
-        total === 0 ? 'No rows.' : `Showing ${from}–${to} of ${total.toLocaleString('en-GB')}.`,
-      pastEnd: (total: number) => `This page is past the end; ${total.toLocaleString('en-GB')} rows in all.`,
+        total === 0
+          ? 'No rows.'
+          : `Showing ${from}–${to} of ${total.toLocaleString('en-GB')}.`,
+      pastEnd: (total: number) =>
+        `This page is past the end; ${total.toLocaleString('en-GB')} rows in all.`,
       previous: 'Previous',
       next: 'Next',
       yes: 'Yes',
@@ -889,7 +909,8 @@ export const strings = {
       },
       breakdowns: {
         title: 'Breakdown log',
-        description: 'Major and vehicle-stopped issues, with where and who reported them.',
+        description:
+          'Major and vehicle-stopped issues, with where and who reported them.',
         columns: {
           reportedAt: 'Reported',
           vehicle: 'Vehicle',
@@ -955,7 +976,8 @@ export const strings = {
       },
       expiry: {
         title: 'Expiry calendar',
-        description: 'Documents and services falling due, with anything already overdue first.',
+        description:
+          'Documents and services falling due, with anything already overdue first.',
         columns: {
           due: 'Due',
           daysLeft: 'Days left',
@@ -972,9 +994,11 @@ export const strings = {
 
   dashboard: {
     title: 'Dashboard',
-    subtitle: 'The fleet at a glance. Status and alerts are now; costs and distance are for the range.',
+    subtitle:
+      'The fleet at a glance. Status and alerts are now; costs and distance are for the range.',
     failedTitle: 'The dashboard could not be loaded',
-    failedBody: 'No figures are shown rather than wrong ones. Try again, and tell your fleet manager if it keeps happening.',
+    failedBody:
+      'No figures are shown rather than wrong ones. Try again, and tell your fleet manager if it keeps happening.',
     oneVehicle: (reg: string) =>
       `Showing one vehicle: ${reg}. Rankings across vehicles are hidden; clear the vehicle filter to see them.`,
     noData: 'No data in this range',
@@ -995,7 +1019,8 @@ export const strings = {
       consumption: 'Fuel consumption',
       costPerKm: 'Maintenance cost per km',
       stockValue: 'Stock value',
-      lowStock: (n: number) => (n === 1 ? '1 part below minimum' : `${n} parts below minimum`),
+      lowStock: (n: number) =>
+        n === 1 ? '1 part below minimum' : `${n} parts below minimum`,
     },
     charts: {
       maintenancePerMonth: 'Maintenance cost per month',
@@ -1041,9 +1066,58 @@ export const strings = {
   section: {
     emptyDefault: 'Nothing recorded yet.',
     failedTitle: 'Could not load this section',
-    failedBody: 'The rest of the page is fine. Try again, and tell your fleet manager if it keeps happening.',
+    failedBody:
+      'The rest of the page is fine. Try again, and tell your fleet manager if it keeps happening.',
     deniedTitle: 'Not available to you',
     deniedBody: 'Your role does not include this information.',
+  },
+
+  // Change 010-excel-import-demo-polish. Users without invites (spec FR-17, FR-18).
+  users: {
+    title: 'Users',
+    intro:
+      'Everyone who can sign in. Logins are created in Supabase → Authentication; add the person here to give them a role.',
+    columns: {
+      name: 'Name',
+      email: 'Email',
+      phone: 'Phone',
+      role: 'Role',
+      status: 'Status',
+      actions: '',
+    },
+    active: 'Active',
+    inactive: 'Inactive',
+    you: 'You',
+    deactivate: 'Deactivate',
+    activate: 'Activate',
+    roleLabel: 'Role for {name}',
+    saved: 'Saved.',
+    add: {
+      button: 'Add person',
+      title: 'Add a person',
+      help: 'Create the login first in Supabase → Authentication → Add user, then add the person here.',
+      email: 'Login email',
+      fullName: 'Full name',
+      role: 'Role',
+      phone: 'Phone (optional)',
+      submit: 'Add',
+      cancel: 'Cancel',
+      done: '{name} added.',
+    },
+    validation: {
+      email: 'Enter the login email.',
+      fullName: 'Enter the full name.',
+      role: 'Choose a role.',
+    },
+    errors: {
+      own_change: 'You cannot change your own role or active status.',
+      owner_only: 'Only an Owner can change an Owner, or make someone an Owner.',
+      last_owner: 'There must always be at least one active Owner.',
+      no_login:
+        'No login exists for this email. Create it in Supabase → Authentication first.',
+      already_added: 'This person has already been added.',
+      name_required: 'Enter the full name.',
+    },
   },
 
   // Change 010-excel-import-demo-polish. One-time Excel import (spec FR-2 … FR-15).
@@ -1111,8 +1185,10 @@ export const strings = {
       },
     },
     help: {
-      vehicle_type: 'Must match the vehicle type your service rules use, for example tractor.',
-      service_type: 'For a service record: a service type from Settings → Service rules, as a label or a key.',
+      vehicle_type:
+        'Must match the vehicle type your service rules use, for example tractor.',
+      service_type:
+        'For a service record: a service type from Settings → Service rules, as a label or a key.',
       registration_no_history: 'A vehicle on the Vehicles sheet of this same file.',
       opening_stock: 'Recorded as the opening balance in the stock ledger.',
     },
@@ -1135,14 +1211,16 @@ export const strings = {
     parse: {
       notXlsx: 'Upload an Excel workbook (.xlsx).',
       tooLarge: 'The file is larger than 2 MB.',
-      zipTooLarge: 'The workbook expands to more than 50 MB. Remove unused sheets or rows and try again.',
+      zipTooLarge:
+        'The workbook expands to more than 50 MB. Remove unused sheets or rows and try again.',
       zipTooManyParts: 'The workbook has too many parts. Use the downloaded template.',
       unreadable: 'The file could not be read as an Excel workbook.',
       missingColumns: 'Missing columns: {columns}. Use the downloaded template.',
       extraColumns: 'Unknown columns: {columns}. Use the downloaded template.',
       tooManyColumns: 'The sheet has more than 40 columns.',
       tooManyRows: 'The sheet has more than 2,000 rows.',
-      noVehiclesSheet: 'The Vehicles sheet is missing, and history needs the vehicles it belongs to.',
+      noVehiclesSheet:
+        'The Vehicles sheet is missing, and history needs the vehicles it belongs to.',
     },
     cell: {
       required: 'Required.',
@@ -1165,7 +1243,8 @@ export const strings = {
       reselect:
         'To import, choose the same file again. The file is not kept on the server between the check and the import.',
       fileChanged: 'The file changed since the check. Check it again before importing.',
-      ownerReadOnly: 'Only the fleet manager uploads imports. You can review and undo them below.',
+      ownerReadOnly:
+        'Only the fleet manager uploads imports. You can review and undo them below.',
     },
     preview: {
       title: 'Check result',
@@ -1189,7 +1268,8 @@ export const strings = {
       empty: 'No imports yet.',
       header: ['Date', 'By', 'File', 'Rows', 'Status', ''],
       status: { imported: 'Imported', undone: 'Undone' },
-      counts: '{vehicles} vehicles · {documents} documents · {maintenance} maintenance · {parts} parts',
+      counts:
+        '{vehicles} vehicles · {documents} documents · {maintenance} maintenance · {parts} parts',
       undo: 'Undo',
       undoTitle: 'Undo this import?',
       undoBody:
@@ -1217,24 +1297,31 @@ export const strings = {
         'This vehicle already exists. History is imported only for vehicles that are new in this file.',
       vehicle_not_in_file: 'This registration is not on the Vehicles sheet of this file.',
       expiry_before_issue: 'The expiry date is before the issue date.',
-      service_type_unknown: 'No service rule for this vehicle type has this service type. Use one of: {detail}.',
-      service_type_no_rules: 'There are no service rules for this vehicle type. Add them in Settings first.',
+      service_type_unknown:
+        'No service rule for this vehicle type has this service type. Use one of: {detail}.',
+      service_type_no_rules:
+        'There are no service rules for this vehicle type. Add them in Settings first.',
       downtime_end_before_start: 'Downtime ends before it starts.',
       odometer_above_vehicle: 'Higher than the vehicle’s odometer ({detail} km).',
       nothing_to_import: 'Nothing to import: the file has no data rows.',
       refused_by_database: 'The database refused this row ({detail}).',
       part_exists_skipped: 'This part number already exists, so the row is skipped.',
-      part_exists_differs: 'This part number already exists, so the row is skipped. It differs in: {detail}.',
+      part_exists_differs:
+        'This part number already exists, so the row is skipped. It differs in: {detail}.',
       unknown: 'Problem: {code}.',
     },
     undo: {
       already_undone: 'This import has already been undone.',
-      has_trips: 'Trips have been recorded on vehicles from this import, so it cannot be undone.',
-      has_refuels: 'Refuels have been recorded on vehicles from this import, so it cannot be undone.',
-      has_issues: 'Issues have been reported on vehicles from this import, so it cannot be undone.',
+      has_trips:
+        'Trips have been recorded on vehicles from this import, so it cannot be undone.',
+      has_refuels:
+        'Refuels have been recorded on vehicles from this import, so it cannot be undone.',
+      has_issues:
+        'Issues have been reported on vehicles from this import, so it cannot be undone.',
       has_later_maintenance:
         'Maintenance has been recorded since on vehicles from this import, so it cannot be undone.',
-      parts_used: 'Parts from this import have been used in maintenance, so it cannot be undone.',
+      parts_used:
+        'Parts from this import have been used in maintenance, so it cannot be undone.',
       parts_moved: 'Stock of parts from this import has moved, so it cannot be undone.',
     },
   },

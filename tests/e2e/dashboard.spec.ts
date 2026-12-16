@@ -20,7 +20,7 @@ const REPORT_VEHICLE = 'DEMO-003';
 
 test.skip(
   PASSWORD === undefined || PASSWORD === '',
-  'Set DEMO_PASSWORD to run the dashboard journeys against a seeded project.'
+  'Set DEMO_PASSWORD to run the dashboard journeys against a seeded project.',
 );
 test.skip(({ isMobile }) => isMobile, 'Console journeys run on desktop.');
 test.setTimeout(120_000);
@@ -38,7 +38,9 @@ function romeToday(): string {
   return new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Rome' });
 }
 
-test('AC-11: the owner reads the dashboard and opens the top problem vehicle', async ({ page }) => {
+test('AC-11: the owner reads the dashboard and opens the top problem vehicle', async ({
+  page,
+}) => {
   await signIn(page, OWNER);
   await page.goto('/app/dashboard');
 
@@ -71,7 +73,10 @@ test('AC-12: a preset rewrites the URL and the label; a vehicle filter shows the
   await page.getByTestId('range-preset-this_month').click();
   await page.waitForURL(new RegExp(`from=${today.slice(0, 8)}01&to=${today}`));
   await expect(page.getByTestId('range-label')).toContainText('This month');
-  await expect(page.getByTestId('range-preset-this_month')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('range-preset-this_month')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
 
   await page.getByTestId('range-vehicle').click();
   await page.getByRole('option', { name: REPORT_VEHICLE, exact: true }).click();
@@ -82,7 +87,9 @@ test('AC-12: a preset rewrites the URL and the label; a vehicle filter shows the
   await expect(page.getByTestId('range-label')).toContainText('This month');
 });
 
-test('AC-13: the vehicle report shows totals, services, documents, events and Print', async ({ page }) => {
+test('AC-13: the vehicle report shows totals, services, documents, events and Print', async ({
+  page,
+}) => {
   await signIn(page, MANAGER);
   await page.goto('/app/reports');
 
@@ -110,9 +117,17 @@ test('AC-14: Maintenance, Parts and Reports are live in the nav; a driver is sen
     ['Maintenance', '/app/maintenance'],
     ['Parts and stock', '/app/parts'],
     ['Reports', '/app/reports'],
+    // Change 010 / T9, spec AC-12: nothing is "soon" any more.
+    ['Trips and fuel', '/app/reports/trips'],
+    ['Users', '/app/users'],
+    ['Import', '/app/import'],
   ] as const) {
-    await expect(sidebar.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+    await expect(sidebar.getByRole('link', { name, exact: true })).toHaveAttribute(
+      'href',
+      href,
+    );
   }
+  await expect(sidebar.getByText('soon', { exact: true })).toHaveCount(0);
 
   await page.context().clearCookies();
   await signIn(page, DRIVER);

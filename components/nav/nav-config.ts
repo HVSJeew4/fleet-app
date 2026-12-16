@@ -71,11 +71,12 @@ export const NAV_ITEMS: readonly NavItem[] = [
     built: true, // change 006
   },
   {
-    href: '/app/trips',
+    // Change 010 (design D8): trips and fuel are read in the 009 Trips report.
+    href: '/app/reports/trips' as Route,
     label: strings.nav.trips,
     icon: 'Route',
     roles: CONSOLE,
-    built: false, // change 004
+    built: true,
   },
   {
     href: '/app/alerts',
@@ -104,7 +105,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: strings.nav.users,
     icon: 'Users',
     roles: MANAGERS,
-    built: false, // change 007
+    built: true, // change 010
   },
   {
     href: '/app/settings',
