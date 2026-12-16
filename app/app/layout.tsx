@@ -25,10 +25,13 @@ export default async function ConsoleLayout({
 
   return (
     <div className="flex min-h-dvh">
-      <Sidebar items={items} />
+      {/* Change 008 FR-8: a printed report is the page, not the console chrome. */}
+      <div className="contents print:hidden">
+        <Sidebar items={items} />
+      </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-border bg-card px-4">
+        <header className="flex h-14 shrink-0 print:hidden items-center justify-between gap-4 border-b border-border bg-card px-4">
           <p className="truncate text-sm font-semibold tracking-tight md:hidden">
             Fleet Maintenance
           </p>

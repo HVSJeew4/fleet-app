@@ -57,7 +57,7 @@ The waves are the same as in 005 to 007:
   - Kind: impl
   - Notes:
     - Read the dataviz skill first.
-- [ ] `T6` — Reports home and vehicle report with timeline and print
+- [x] `T6` — Reports home and vehicle report with timeline and print
   - Files: app/app/reports/page.tsx, app/app/reports/vehicles/[id]/page.tsx, features/reports/components/timeline.tsx, features/reports/components/print-button.tsx, app/app/layout.tsx
   - Depends: T4, T5
   - Estimate: medium

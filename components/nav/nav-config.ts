@@ -96,7 +96,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: strings.nav.reports,
     icon: 'ChartColumn',
     roles: CONSOLE,
-    built: false, // change 006
+    built: true, // change 008
   },
   {
     // FR-39: an editor never sees this. BRD 6: "no user management or deletion".
