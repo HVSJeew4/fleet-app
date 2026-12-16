@@ -1,7 +1,7 @@
 # 🦞 SpecClaw Dashboard
 
 **Project:** Fleet Maintenance System
-**Last Updated:** 2026-12-16 11:55 UTC
+**Last Updated:** 2026-12-16 13:09 UTC
 
 ## Active Changes
 
@@ -12,7 +12,7 @@
 - 🔍 **006-issue-reporting** — verify PASS | 7/7 tasks (100%) | 0 failed
 - 🔍 **007-service-rules-alerts** — verify PASS | 7/7 tasks (100%) | 0 failed
 - 🔍 **008-dashboards-reports** — verify PASS | 7/7 tasks (100%) | 0 failed
-- 📝 **009-list-reports-export** — tasks done | 0/7 tasks (0%) | 0 failed
+- 🔍 **009-list-reports-export** — verify PASS | 7/7 tasks (100%) | 0 failed
 
 ## Pending Proposals
 
