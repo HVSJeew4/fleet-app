@@ -199,3 +199,69 @@ ARCHITECTURE §11 plans a Vercel preview against a Supabase staging project in t
 - (party-visionary) [WARN] A CDN tarball dependency drops out of npm audit and Dependabot, so the next SheetJS CVE will not be flagged — see party-report.md
 - (party-visionary) [NOTE] The upload-check-preview-transact pipeline is built as single-use when it is one step from reusable — see party-report.md
 - (party-visionary) [WARN] Rebuttal to party-po's NOTE: dropping import_runs is cheap today and cannot be reversed after the first real import — see party-report.md
+
+## Decisions (2026-12-16, after the party review)
+
+The developer's answers to the review's open points. Where they differ from the sections above, **these win**; spec and design follow them.
+
+**Developer decisions**
+
+1. **Real data (visionary BLOCK).** 010 proves the import with the invented `SAMPLE-` file on the current project only. The client's real sheet is imported later into a **separate production project**, so real data never mixes with `DEMO-`/`SAMPLE-` rows or e2e runs. "Staging" in this change means the current project (`hrcymuxucnikrrfcmqgj`), and it stays a demo and test database.
+2. **Provenance and undo (security BLOCK, visionary).** Approved data-model change:
+   - a new `import_runs` table (who, when, file name, counts);
+   - a nullable `import_run_id` on `vehicles`, `vehicle_documents`, `maintenance_records` and `parts`;
+   - an **Owner-only "undo this import"** function that removes exactly one run's rows, writes reversing stock-ledger entries and restores any document it replaced.
+
+   E2E cleanup uses that same function, so there are no ad-hoc deletes.
+3. **History only for new vehicles (security BLOCK).** Maintenance and document rows may only belong to vehicles created **in the same file**. A row for a registration already in the system is an error. Existing vehicles' schedules and alerts cannot be moved by an import.
+4. **Users without invite, and Trips via the report (po, ba).**
+   - `/app/users` lists people and changes role and active status. **No invite:** new users are created in the Supabase dashboard, so the app never uses the service-role key.
+   - The "Trips and fuel" nav item opens the 009 Trips report instead of a new page.
+
+**Fixes adopted without a decision (they close review findings)**
+
+- **One path, nothing trusted from the browser (architect and security BLOCKs).**
+  - The preview is a **dry run of the same Postgres function** that imports. The function checks every row itself (shape, list values, caps and matches) and refuses on any error. It never relies on an earlier check.
+  - The Import step **re-uploads the file**, and the server parses it again. Checked rows are never sent back from the browser.
+  - The server action keeps only the cell-shape checks (Zod).
+  - pgTAP calls the function directly with bad rows.
+- **Role ceiling in Postgres (security BLOCK).**
+  - Only an Owner can grant, change or deactivate the `owner` role.
+  - No one can grant a role above their own.
+  - At least one active Owner must always remain.
+  - No one can demote or deactivate themselves.
+
+  These are enforced in a function or trigger, with pgTAP covering each escalation path. Deactivation already denies access on the next request, because every RLS policy checks `auth_is_active()` (0007).
+- **Cut line (po BLOCK).** One change, as decided, but tasks are ordered with the core first: parser upgrade, import, sample file, demo data. Users, nav and the staging runbook follow, and can slip without holding back the import.
+- **Match keys, stated per sheet:**
+
+  | Sheet | Match key | When the key already exists |
+  |---|---|---|
+  | Vehicles | registration, case-insensitive and trimmed | error, because history is only for new vehicles |
+  | Documents | vehicle, type, reference, expiry | error if the vehicle exists (rule 3) |
+  | Maintenance | belongs to a new vehicle | no dedupe needed: undo replaces "re-run is safe" |
+  | Parts | part number | skipped and listed in the preview; any differing field is shown as a warning |
+
+  A second upload of the same file is refused, because its vehicles now exist. It does not import silently.
+- **Odometer.** A new vehicle's odometer in the file must be at least the highest reading in its history. Otherwise the row is an error. No odometer is ever raised by the import.
+- **Service types.**
+  - They stay free text, as everywhere else in the app.
+  - The import accepts a service type only if it matches an existing service rule (case-insensitive), and stores the rule's exact text. A typo can't break the schedule join.
+  - The demo-data rename runs in one transaction: counts checked, rules still matching afterwards, affected IDs printed, and a reverse script kept beside it. The pgTAP, e2e and fixtures that use the old keys change in the same commit.
+- **History order.** History rows are applied oldest first per vehicle. Schedules and alerts are recomputed once per vehicle at the end.
+- **Parser limits.**
+  - `.xlsx` only, at most 2 MB.
+  - Only the five template sheet names are read.
+  - `sheetRows` stops parsing at the cap: at most 2,000 data rows per sheet and 40 columns.
+  - These caps are set well above the demo fleet's scale (50 vehicles, roughly 200 maintenance rows a year in the seed), not taken from unknown client data.
+- **One source for columns.** One definition list per sheet generates the template, the Zod schemas and the Instructions sheet's allowed values. List values come from the same enums and strings the forms use.
+  - `docs/samples/import-sample.xlsx` is **generated by a script** from a text fixture, never edited by hand.
+  - `features/import/` is a registry of sheet definitions, following the 009 report pattern.
+- **Template is provisional (ba).** The template and its columns are provisional until the client's sheet is seen. Copying the client's sheet into it is a demo-prep task on the developer, outside this change's code.
+- **E2E is deterministic.** Each run uses unique `SAMPLE-<run>-` registrations and asserts the reported created counts. It undoes its run through the undo function at the end.
+- **SheetJS source.**
+  - Verify the tarball's checksum against the one SheetJS publishes before committing, and record it in the PR.
+  - A README note names the CDN dependency and where to watch for advisories, because npm audit will no longer see it.
+- **Formula text.** Imported free text is stored as typed. The 009 exports already escape a leading `= + - @`, tab and CR in every text cell (`escapeFormula`, tested). A test adds an imported `=…` value and checks the export.
+
+**Acceptance (ba).** `spec.md` gives each part a testable done condition, including: "the generated sample file imports with zero errors; the counts match the file; the undo leaves the database as before".
