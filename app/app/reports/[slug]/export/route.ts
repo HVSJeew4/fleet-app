@@ -38,7 +38,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
 
   const url = new URL(request.url);
   const format = url.searchParams.get('format');
-  if (format !== 'xlsx' && format !== 'csv') return plain(400, 'format must be xlsx or csv');
+  if (format !== 'xlsx' && format !== 'csv') return plain(400, strings.reports.list.badFormat);
 
   const search: Record<string, string> = {};
   url.searchParams.forEach((value, key) => {

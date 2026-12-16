@@ -851,6 +851,7 @@ export const strings = {
         `More than ${cap.toLocaleString('en-GB')} rows match. Narrow the range or the filters to export.`,
       tooManyResponse: (cap: number) =>
         `This export has more than ${cap.toLocaleString('en-GB')} rows. Narrow the range or the filters and try again.`,
+      badFormat: 'Format must be xlsx or csv.',
       empty: 'No rows in this range.',
       failedTitle: 'This report could not be loaded',
       failedBody: 'No rows are shown rather than a wrong list. Try again, and tell your fleet manager if it keeps happening.',

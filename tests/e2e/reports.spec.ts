@@ -16,7 +16,6 @@ import * as XLSX from 'xlsx';
  */
 
 const PASSWORD = process.env.DEMO_PASSWORD;
-const OWNER = 'owner@demo.invalid';
 const MANAGER = 'manager@demo.invalid';
 const EDITOR = 'editor@demo.invalid';
 const DRIVER = 'driver1@demo.invalid';
@@ -73,7 +72,7 @@ function csvCells(line: string): string[] {
 }
 
 test('AC-9: every report opens from the reports home without an error', async ({ page }) => {
-  await signIn(page, OWNER);
+  await signIn(page, MANAGER);
   for (const slug of SLUGS) {
     await page.goto('/app/reports');
     await page.getByTestId(`report-link-${slug}`).click();
@@ -100,6 +99,29 @@ test('AC-10: a filter rewrites the URL, narrows the rows and keeps the range', a
   expect(after).toBeLessThan(before);
   const types = await page.getByTestId('report-row').locator('td:nth-child(3)').allTextContents();
   expect(new Set(types.map((t) => t.trim()))).toEqual(new Set(['Repair']));
+
+  // The export follows the filter, not the unfiltered report.
+  const lines = await downloadCsv(page);
+  expect(lines.length).toBe(after + 2);
+});
+
+/** Click CSV export; return its non-empty lines, BOM stripped. */
+async function downloadCsv(page: Page): Promise<string[]> {
+  const [csv] = await Promise.all([page.waitForEvent('download'), page.getByTestId('export-csv').click()]);
+  const text = await readFile((await csv.path()) as string, 'utf8');
+  expect(text.charCodeAt(0)).toBe(0xfeff);
+  return text.slice(1).split('\r\n').filter((l) => l !== '');
+}
+
+test('AC-11b: an export larger than one server page carries every row', async ({ page }) => {
+  // PostgREST answers at most 1000 rows per request; the fuel log over the
+  // default 12 months is well above that, so this guards the chunked read.
+  await signIn(page, MANAGER);
+  await page.goto('/app/reports/fuel');
+  const total = await totalRows(page);
+  expect(total).toBeGreaterThan(1000);
+  const lines = await downloadCsv(page);
+  expect(lines.length).toBe(total + 2);
 });
 
 test('AC-11: CSV and Excel exports carry the page headers and every row', async ({ page }) => {
