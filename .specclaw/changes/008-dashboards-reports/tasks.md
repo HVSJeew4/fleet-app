@@ -35,7 +35,7 @@ The waves are the same as in 005 to 007:
 
 ### Wave 2 — Live apply (needs go-ahead)
 
-- [ ] `T3` — Snapshot, apply 0020 live, verify the functions exist and are not executable by anon, regenerate types
+- [x] `T3` — Snapshot, apply 0020 live, verify the functions exist and are not executable by anon, regenerate types
   - Files: lib/database.types.ts
   - Depends: T2
   - Estimate: small

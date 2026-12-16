@@ -1401,6 +1401,10 @@ export type Database = {
           warnings: Json
         }[]
       }
+      fn_fleet_dashboard: {
+        Args: { p_from: string; p_to: string; p_vehicle_id?: string }
+        Returns: Json
+      }
       fn_nightly_alert_sweep: {
         Args: Record<PropertyKey, never>
         Returns: undefined
@@ -1420,6 +1424,10 @@ export type Database = {
       fn_recalc_rule_scope: {
         Args: { p_vehicle_id: string; p_vehicle_type: string }
         Returns: undefined
+      }
+      fn_report_guard: {
+        Args: { p_from: string; p_to: string }
+        Returns: string
       }
       fn_run_scheduled_jobs: { Args: { p_now?: string }; Returns: Json }
       fn_save_maintenance: {
@@ -1449,6 +1457,17 @@ export type Database = {
       fn_sync_low_stock_alert: {
         Args: { p_part_id: string }
         Returns: undefined
+      }
+      fn_vehicle_timeline: {
+        Args: { p_from: string; p_to: string; p_vehicle_id: string }
+        Returns: {
+          amount: number
+          at: string
+          detail: string
+          kind: string
+          ref_id: string
+          title: string
+        }[]
       }
       fn_weekly_stale_trip_sweep: {
         Args: Record<PropertyKey, never>
