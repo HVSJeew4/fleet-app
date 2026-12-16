@@ -29,7 +29,7 @@ The waves follow the same pattern as 005 to 008:
 
 ### Wave 2 — Live
 
-- [ ] `T2` — Snapshot, apply 0021 live, verify the grants, regenerate types
+- [x] `T2` — Snapshot, apply 0021 live, verify the grants, regenerate types
   - Files: lib/database.types.ts
   - Depends: T1
   - Estimate: small

@@ -1425,9 +1425,155 @@ export type Database = {
         Args: { p_vehicle_id: string; p_vehicle_type: string }
         Returns: undefined
       }
+      fn_report_breakdowns: {
+        Args: {
+          p_from: string
+          p_severity?: Database["public"]["Enums"]["issue_severity"]
+          p_status?: Database["public"]["Enums"]["issue_status"]
+          p_to: string
+          p_vehicle_id?: string
+        }
+        Returns: {
+          category: string
+          description: string
+          driver_cost: number
+          fixed_by_driver: boolean
+          id: string
+          location_text: string
+          odometer_km: number
+          registration_no: string
+          reported_at: string
+          reporter_name: string
+          severity: string
+          status: string
+          total_count: number
+          total_driver_cost: number
+          vehicle_id: string
+        }[]
+      }
+      fn_report_expiry: {
+        Args: {
+          p_from: string
+          p_kind?: string
+          p_to: string
+          p_vehicle_id?: string
+        }
+        Returns: {
+          days_left: number
+          due_date: string
+          item: string
+          kind: string
+          level: string
+          ref_id: string
+          reference: string
+          registration_no: string
+          total_count: number
+          vehicle_id: string
+        }[]
+      }
+      fn_report_fuel: {
+        Args: { p_from: string; p_to: string; p_vehicle_id?: string }
+        Returns: {
+          at: string
+          cost: number
+          cost_per_litre: number
+          driver_name: string
+          id: string
+          litres: number
+          location_text: string
+          odometer_km: number
+          registration_no: string
+          total_cost: number
+          total_litres: number
+          vehicle_id: string
+        }[]
+      }
       fn_report_guard: {
         Args: { p_from: string; p_to: string }
         Returns: string
+      }
+      fn_report_maintenance: {
+        Args: {
+          p_category?: Database["public"]["Enums"]["maintenance_category"]
+          p_from: string
+          p_performed_by?: Database["public"]["Enums"]["performed_by"]
+          p_record_type?: Database["public"]["Enums"]["maintenance_record_type"]
+          p_to: string
+          p_vehicle_id?: string
+        }
+        Returns: {
+          category: string
+          date: string
+          downtime_days: number
+          garage_name: string
+          id: string
+          labour_cost: number
+          parts_cost: number
+          performed_by: string
+          problem: string
+          record_type: string
+          registration_no: string
+          service_type: string
+          total_cost: number
+          total_downtime_days: number
+          total_labour_cost: number
+          total_parts_cost: number
+          total_total_cost: number
+          vehicle_id: string
+          work_done: string
+        }[]
+      }
+      fn_report_parts_usage: {
+        Args: {
+          p_category?: Database["public"]["Enums"]["maintenance_category"]
+          p_from: string
+          p_part_id?: string
+          p_to: string
+          p_vehicle_id?: string
+        }
+        Returns: {
+          date: string
+          id: string
+          line_cost: number
+          maintenance_record_id: string
+          part_category: string
+          part_id: string
+          part_name: string
+          part_no: string
+          quantity: number
+          registration_no: string
+          total_line_cost: number
+          unit: string
+          unit_cost: number
+          vehicle_id: string
+        }[]
+      }
+      fn_report_trips: {
+        Args: {
+          p_driver_id?: string
+          p_from: string
+          p_to: string
+          p_vehicle_id?: string
+        }
+        Returns: {
+          distance_km: number
+          driver_id: string
+          driver_name: string
+          end_at: string
+          end_odometer_km: number
+          fuel_cost: number
+          id: string
+          litres: number
+          litres_per_100km: number
+          registration_no: string
+          start_at: string
+          start_odometer_km: number
+          total_distance_km: number
+          total_fuel_cost: number
+          total_litres: number
+          total_litres_per_100km: number
+          vehicle_id: string
+        }[]
       }
       fn_run_scheduled_jobs: { Args: { p_now?: string }; Returns: Json }
       fn_save_maintenance: {
