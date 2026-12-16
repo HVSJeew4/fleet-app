@@ -114,7 +114,7 @@
   - Kind: docs
   - Notes:
     - Design D12, spec FR-23 … FR-25, AC-14.
-- [ ] `T12` — Full gate: lint, typecheck, Vitest, `db:test`, build, full e2e (serial, production build); confirm the counts are back to baseline after the e2e
+- [x] `T12` — Full gate: lint, typecheck, Vitest, `db:test`, build, full e2e (serial, production build); confirm the counts are back to baseline after the e2e
   - Files: .specclaw/changes/010-excel-import-demo-polish/status.md
   - Depends: T7, T9, T10, T11
   - Estimate: medium
