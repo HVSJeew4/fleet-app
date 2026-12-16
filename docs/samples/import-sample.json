@@ -1,0 +1,179 @@
+{
+  "vehicles": [
+    {
+      "registration_no": "SAMPLE-GA101",
+      "make": "Iveco",
+      "model": "S-Way 490",
+      "vehicle_type": "tractor",
+      "fuel_type": "diesel",
+      "year": 2021,
+      "engine_no": "SAMPLE-ENG-101",
+      "tank_capacity_l": 800,
+      "purchase_date": "2021-03-15",
+      "current_odometer_km": 412500,
+      "notes": "Imported from the sample workbook."
+    },
+    {
+      "registration_no": "SAMPLE-GA102",
+      "make": "Scania",
+      "model": "R 450",
+      "vehicle_type": "tractor",
+      "fuel_type": "diesel",
+      "year": 2022,
+      "tank_capacity_l": 750.5,
+      "purchase_date": "2022-06-01",
+      "current_odometer_km": 298000
+    },
+    {
+      "registration_no": "SAMPLE-GA103",
+      "make": "Volvo",
+      "model": "FH 500",
+      "vehicle_type": "tractor",
+      "fuel_type": "lng",
+      "year": 2023,
+      "current_odometer_km": 154200
+    }
+  ],
+  "documents": [
+    {
+      "registration_no": "SAMPLE-GA101",
+      "doc_type": "insurance",
+      "provider": "Generali Italia",
+      "reference_no": "POL-2026-0101",
+      "issue_date": "2026-04-01",
+      "expiry_date": "2027-03-31"
+    },
+    {
+      "registration_no": "SAMPLE-GA101",
+      "doc_type": "road_tax",
+      "issue_date": "2026-01-01",
+      "expiry_date": "2026-12-31"
+    },
+    {
+      "registration_no": "SAMPLE-GA102",
+      "doc_type": "inspection",
+      "provider": "Motorizzazione Civile",
+      "issue_date": "2026-06-10",
+      "expiry_date": "2027-06-09"
+    },
+    {
+      "registration_no": "SAMPLE-GA103",
+      "doc_type": "insurance",
+      "provider": "UnipolSai",
+      "reference_no": "POL-2026-0103",
+      "issue_date": "2026-09-01",
+      "expiry_date": "2027-08-31",
+      "notes": "Fleet policy."
+    }
+  ],
+  "maintenance": [
+    {
+      "registration_no": "SAMPLE-GA101",
+      "date": "2026-02-10",
+      "odometer_km": 380000,
+      "record_type": "service",
+      "category": "engine",
+      "service_type": "engine_oil",
+      "work_done": "Oil and filter change.",
+      "performed_by": "in_house",
+      "labour_hours": 1.5,
+      "labour_cost": 60,
+      "parts_cost": 185.4
+    },
+    {
+      "registration_no": "SAMPLE-GA101",
+      "date": "2026-08-20",
+      "odometer_km": 405000,
+      "record_type": "service",
+      "category": "brakes",
+      "service_type": "brake_inspection",
+      "work_done": "Pads checked, rear discs within limits.",
+      "performed_by": "external",
+      "garage_name": "Officina Rossi",
+      "garage_location": "Verona",
+      "labour_cost": 120
+    },
+    {
+      "registration_no": "SAMPLE-GA101",
+      "date": "2026-10-05",
+      "odometer_km": 410200,
+      "record_type": "repair",
+      "category": "electrical",
+      "problem": "Left headlight flickering.",
+      "work_done": "Connector replaced.",
+      "fault_codes": "B1A20",
+      "performed_by": "in_house",
+      "labour_hours": 0.5,
+      "labour_cost": 20,
+      "parts_cost": 14.9,
+      "downtime_start": "2026-10-05",
+      "downtime_end": "2026-10-05"
+    },
+    {
+      "registration_no": "SAMPLE-GA102",
+      "date": "2026-05-12",
+      "odometer_km": 260000,
+      "record_type": "service",
+      "category": "engine",
+      "service_type": "air_fuel_filters",
+      "performed_by": "in_house",
+      "parts_cost": 96
+    },
+    {
+      "registration_no": "SAMPLE-GA102",
+      "date": "2026-11-02",
+      "odometer_km": 295500,
+      "record_type": "service",
+      "category": "tyres",
+      "service_type": "tyre_rotation",
+      "performed_by": "external",
+      "garage_name": "Gomme Bianchi",
+      "garage_location": "Brescia",
+      "labour_cost": 90
+    },
+    {
+      "registration_no": "SAMPLE-GA103",
+      "date": "2026-09-15",
+      "odometer_km": 150000,
+      "record_type": "service",
+      "category": "other",
+      "service_type": "annual_service",
+      "work_done": "Annual service at the dealer.",
+      "performed_by": "external",
+      "garage_name": "Volvo Trucks Milano",
+      "garage_location": "Milano",
+      "labour_hours": 4,
+      "labour_cost": 320,
+      "parts_cost": 410
+    }
+  ],
+  "parts": [
+    {
+      "part_no": "SAMPLE-FLT-01",
+      "name": "Cabin air filter",
+      "category": "engine",
+      "unit": "pcs",
+      "unit_cost": 24.5,
+      "supplier": "Ricambi Nord",
+      "min_stock": 4,
+      "opening_stock": 10
+    },
+    {
+      "part_no": "SAMPLE-BLB-01",
+      "name": "H7 headlight bulb",
+      "category": "electrical",
+      "unit": "pcs",
+      "unit_cost": 6.2,
+      "min_stock": 10,
+      "opening_stock": 25
+    },
+    {
+      "part_no": "DEMO-TYR-315",
+      "name": "Tyre 315/70 R22.5",
+      "category": "tyres",
+      "unit": "pcs",
+      "unit_cost": 410,
+      "min_stock": 4
+    }
+  ]
+}

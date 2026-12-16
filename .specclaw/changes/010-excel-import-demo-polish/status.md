@@ -40,3 +40,9 @@
   - Grants: anon cannot execute `fn_import`, `fn_undo_import` or the helpers; authenticated can execute the two public functions.
   - `import_runs` has RLS on, with 3 policies. 4 guard triggers. 0 stamped rows.
   - Types regenerated; typecheck clean; `db:test` 424/424 live.
+
+- **T4 (2026-12-16):** two deviations from design D2, both small.
+  - The workbook is read with `cellDates: false`, not `true`. A date cell then arrives as its Excel serial, and `cellToDate` turns it into yyyy-mm-dd itself, honouring the 1904 date system. `cellDates: true` builds JS Dates in the server's local zone, which can shift a date by a day; SheetJS's own `SSF.parse_date_code` is typed `any`, which rule 9 forbids.
+  - Columns are found by header, in any order and any case, rather than in template order. Missing and unknown headers are still refused and named.
+  - The zip guard trusts the sizes the central directory declares. A hand-made zip can understate them; the 2 MB upload cap bounds that, and the import is Fleet Manager only. Noted in `zip-guard.ts`.
+  - `writeWorkbook` (several sheets) was added to the 009 writer; `writeXlsx` now calls it, and the 009 tests pass unchanged.

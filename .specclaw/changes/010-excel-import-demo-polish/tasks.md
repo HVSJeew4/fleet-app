@@ -49,7 +49,7 @@
 
 ### Wave 3 — Import code and labels
 
-- [ ] `T4` — Sheet registry, Zod row schemas, zip guard, parser, template builder, sample fixture and generator, with Vitest tests (enum drift, round trip, zip-bomb refusal, header mismatch, date and number cells, EC-1 … EC-5)
+- [x] `T4` — Sheet registry, Zod row schemas, zip guard, parser, template builder, sample fixture and generator, with Vitest tests (enum drift, round trip, zip-bomb refusal, header mismatch, date and number cells, EC-1 … EC-5)
   - Files: features/import/sheets/*.ts, features/import/registry.ts, features/import/schema.ts, features/import/parse.ts, features/import/zip-guard.ts, features/import/template.ts, features/import/sample.ts, features/import/*.test.ts, features/import/sample.gen.test.ts, docs/samples/import-sample.json, docs/samples/import-sample.xlsx, package.json, lib/strings.ts
   - Depends: T1, T3
   - Estimate: large
