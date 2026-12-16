@@ -880,6 +880,7 @@ export const strings = {
       plannedVsUnplanned: 'Planned vs unplanned',
       byPerformer: 'Who did the work',
       fleetAverage: 'Fleet average',
+      showTable: 'Show as table',
       cost: 'Cost',
       count: 'Records',
       planned: 'Planned (service)',

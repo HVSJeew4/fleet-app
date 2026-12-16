@@ -50,7 +50,7 @@ The waves are the same as in 005 to 007:
   - Kind: impl
   - Notes:
     - Covers AC-10.
-- [ ] `T5` — Dashboard page: range filter, KPI cards, charts, problem and low-stock tables
+- [x] `T5` — Dashboard page: range filter, KPI cards, charts, problem and low-stock tables
   - Files: app/app/dashboard/page.tsx, features/reports/components/range-filter.tsx, features/dashboard/components/charts.tsx, features/dashboard/components/kpi-cards.tsx, features/dashboard/components/problem-table.tsx, features/dashboard/components/low-stock-table.tsx
   - Depends: T4
   - Estimate: large
