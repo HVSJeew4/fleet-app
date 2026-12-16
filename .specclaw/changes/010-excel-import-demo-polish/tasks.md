@@ -74,7 +74,7 @@
 
 ### Wave 4 — Import e2e
 
-- [ ] `T7` — `import.spec.ts`: template, errors, check, import, re-check, Owner undo, Editor kept out; `afterAll` undo; a label assertion in `reports.spec.ts`
+- [x] `T7` — `import.spec.ts`: template, errors, check, import, re-check, Owner undo, Editor kept out; `afterAll` undo; a label assertion in `reports.spec.ts`
   - Files: tests/e2e/import.spec.ts, tests/e2e/reports.spec.ts
   - Depends: T5, T6
   - Estimate: medium

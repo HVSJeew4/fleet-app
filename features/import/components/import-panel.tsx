@@ -2,7 +2,7 @@
 
 import type { Route } from 'next';
 import Link from 'next/link';
-import { useActionState, useState } from 'react';
+import { startTransition, useActionState, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -105,7 +105,19 @@ export function ImportPanel() {
 
   return (
     <div className="flex flex-col gap-6">
-      <form action={formAction} className="flex flex-col gap-3" data-testid="import-form">
+      <form
+        // Not `action={formAction}`: React resets a form after its action,
+        // which would empty the file input behind an enabled Import button.
+        // Submitting by hand keeps the checked file selected for Import.
+        onSubmit={(e) => {
+          e.preventDefault();
+          const submitter = (e.nativeEvent as SubmitEvent).submitter;
+          const data = new FormData(e.currentTarget, submitter);
+          startTransition(() => formAction(data));
+        }}
+        className="flex flex-col gap-3"
+        data-testid="import-form"
+      >
         <Label htmlFor="import-file">{p.fileLabel}</Label>
         <Input
           id="import-file"
