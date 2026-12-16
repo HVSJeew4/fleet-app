@@ -108,7 +108,7 @@
   - Kind: test
   - Notes:
     - Design D11, spec FR-22, NFR-1.
-- [ ] `T11` — README staging section and `docs/DEMO.md`
+- [x] `T11` — README staging section and `docs/DEMO.md`
   - Files: README.md, docs/DEMO.md
   - Estimate: small
   - Kind: docs
