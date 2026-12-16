@@ -37,7 +37,7 @@ The waves follow the same pattern as 005 to 008:
 
 ### Wave 3 — Shared code
 
-- [ ] `T3` — Future presets and the RangeFilter `presets`/`keep` props; CSV and XLSX writers and cells, with tests
+- [x] `T3` — Future presets and the RangeFilter `presets`/`keep` props; CSV and XLSX writers and cells, with tests
   - Files: features/reports/schema.ts, features/reports/schema.test.ts, features/reports/components/range-filter.tsx, features/reports/export/cells.ts, features/reports/export/csv.ts, features/reports/export/csv.test.ts, features/reports/export/xlsx.ts, features/reports/export/xlsx.test.ts
   - Depends: T2
   - Estimate: medium

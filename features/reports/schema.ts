@@ -15,8 +15,16 @@ import { z } from 'zod';
  * romeToday(), because the fleet's day turns over in Italy (spec definitions).
  */
 
+/** Backward-looking presets: the dashboard and the history reports. */
 export const RANGE_PRESETS = ['this_month', 'last_3_months', 'last_12_months', 'year_to_date'] as const;
-export type RangePreset = (typeof RANGE_PRESETS)[number];
+
+/**
+ * Forward-looking presets: the expiry calendar (change 009, spec FR-5).
+ * Each starts today and ends N days ahead.
+ */
+export const FUTURE_PRESETS = ['next_30_days', 'next_90_days', 'next_180_days'] as const;
+
+export type RangePreset = (typeof RANGE_PRESETS)[number] | (typeof FUTURE_PRESETS)[number];
 
 export const DEFAULT_PRESET: RangePreset = 'last_12_months';
 
@@ -43,6 +51,10 @@ function fromUtc(ms: number): string {
   return new Date(ms).toISOString().slice(0, 10);
 }
 
+function addDays(date: string, days: number): string {
+  return fromUtc(toUtc(date) + days * DAY_MS);
+}
+
 /** First day of the month `monthsBack` months before the month of `today`. */
 function monthStart(today: string, monthsBack: number): string {
   return fromUtc(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)) - 1 - monthsBack, 1));
@@ -63,11 +75,22 @@ export function presetRange(preset: RangePreset, today: string): { from: string;
       return { from: monthStart(today, 11), to: today };
     case 'year_to_date':
       return { from: `${today.slice(0, 4)}-01-01`, to: today };
+    case 'next_30_days':
+      return { from: today, to: addDays(today, 30) };
+    case 'next_90_days':
+      return { from: today, to: addDays(today, 90) };
+    case 'next_180_days':
+      return { from: today, to: addDays(today, 180) };
   }
 }
 
-function presetFor(from: string, to: string, today: string): RangePreset | 'custom' {
-  for (const preset of RANGE_PRESETS) {
+function presetFor(
+  from: string,
+  to: string,
+  today: string,
+  presets: readonly RangePreset[]
+): RangePreset | 'custom' {
+  for (const preset of presets) {
     const r = presetRange(preset, today);
     if (r.from === from && r.to === to) return preset;
   }
@@ -85,10 +108,16 @@ function validDate(value: string | undefined): string | undefined {
   return fromUtc(toUtc(value)) === value ? value : undefined;
 }
 
-/** URL params to a range. Invalid parts are dropped; a bad range becomes the default. */
+/**
+ * URL params to a range. Invalid parts are dropped; a bad range becomes the
+ * default. `defaultPreset` and `presets` let the expiry calendar look ahead
+ * (009); every 008 caller keeps the backward defaults.
+ */
 export function rangeFromParams(
   searchParams: Record<string, string | string[] | undefined>,
-  today: string
+  today: string,
+  defaultPreset: RangePreset = DEFAULT_PRESET,
+  presets: readonly RangePreset[] = RANGE_PRESETS
 ): ReportRange {
   const from = validDate(first(searchParams.from));
   const to = validDate(first(searchParams.to));
@@ -105,12 +134,12 @@ export function rangeFromParams(
   ) {
     dates = { from, to };
   } else {
-    dates = presetRange(DEFAULT_PRESET, today);
+    dates = presetRange(defaultPreset, today);
   }
 
   return {
     ...dates,
-    preset: presetFor(dates.from, dates.to, today),
+    preset: presetFor(dates.from, dates.to, today, presets),
     ...(vehicle !== undefined ? { vehicle } : {}),
   };
 }

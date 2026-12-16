@@ -34,12 +34,18 @@ export function RangeFilter({
   range,
   today,
   vehicles,
+  presets = RANGE_PRESETS,
+  keep = {},
 }: {
   basePath: string;
   range: ReportRange;
   today: string;
   /** Omit to hide the vehicle select (the vehicle report is already one vehicle). */
   vehicles?: { id: string; registration_no: string }[];
+  /** Which preset buttons to show: the expiry calendar looks ahead (009). */
+  presets?: readonly RangePreset[];
+  /** Other filters to carry through a range change; `page` is never kept. */
+  keep?: Record<string, string>;
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -48,7 +54,9 @@ export function RangeFilter({
   const r = strings.reports.range;
 
   function go(next: { from: string; to: string; vehicle?: string }) {
-    startTransition(() => router.push(`${basePath}?${rangeQuery(next)}` as Route));
+    const extra = new URLSearchParams(keep).toString();
+    const query = extra === '' ? rangeQuery(next) : `${rangeQuery(next)}&${extra}`;
+    startTransition(() => router.push(`${basePath}?${query}` as Route));
   }
 
   function onPreset(preset: RangePreset) {
@@ -63,7 +71,7 @@ export function RangeFilter({
   return (
     <div className="flex flex-col gap-3 print:hidden" aria-busy={pending} data-testid="range-filter">
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label={r.presets}>
-        {RANGE_PRESETS.map((preset) => (
+        {presets.map((preset) => (
           <Button
             key={preset}
             type="button"

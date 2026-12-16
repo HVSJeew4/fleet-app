@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { presetRange, rangeFromParams, rangeQuery, romeToday } from './schema';
+import { FUTURE_PRESETS, presetRange, rangeFromParams, rangeQuery, romeToday } from './schema';
 
 /** Change 008-dashboards-reports / T4. Spec FR-4, AC-10. */
 
@@ -78,5 +78,30 @@ describe('romeToday', () => {
     // 23:30 UTC on 31 Dec is already 1 Jan in Rome (UTC+1 in winter).
     expect(romeToday(new Date('2026-12-31T23:30:00Z'))).toBe('2027-01-01');
     expect(romeToday(new Date('2026-06-30T21:30:00Z'))).toBe('2026-06-30');
+  });
+});
+
+// Change 009-list-reports-export / T3. Spec FR-5, AC-6.
+describe('future presets (expiry calendar)', () => {
+  it('resolves next 30, 90 and 180 days from today', () => {
+    expect(presetRange('next_30_days', TODAY)).toEqual({ from: TODAY, to: '2027-01-15' });
+    expect(presetRange('next_90_days', TODAY)).toEqual({ from: TODAY, to: '2027-03-16' });
+    expect(presetRange('next_180_days', TODAY)).toEqual({ from: TODAY, to: '2027-06-14' });
+  });
+
+  it('defaults to the next 90 days when asked, and recognises the future presets', () => {
+    const r = rangeFromParams({}, TODAY, 'next_90_days', FUTURE_PRESETS);
+    expect(r).toEqual({ from: TODAY, to: '2027-03-16', preset: 'next_90_days' });
+    expect(rangeFromParams({ from: TODAY, to: '2027-01-15' }, TODAY, 'next_90_days', FUTURE_PRESETS).preset).toBe(
+      'next_30_days'
+    );
+    // A past preset's dates are custom on a page that offers only future presets.
+    expect(rangeFromParams({ from: '2026-12-01', to: TODAY }, TODAY, 'next_90_days', FUTURE_PRESETS).preset).toBe(
+      'custom'
+    );
+  });
+
+  it('keeps the 008 behaviour when no default is given', () => {
+    expect(rangeFromParams({}, TODAY).preset).toBe('last_12_months');
   });
 });
