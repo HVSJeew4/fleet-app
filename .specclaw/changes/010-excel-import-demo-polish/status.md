@@ -46,3 +46,4 @@
   - Columns are found by header, in any order and any case, rather than in template order. Missing and unknown headers are still refused and named.
   - The zip guard trusts the sizes the central directory declares. A hand-made zip can understate them; the 2 MB upload cap bounds that, and the import is Fleet Manager only. Noted in `zip-guard.ts`.
   - `writeWorkbook` (several sheets) was added to the 009 writer; `writeXlsx` now calls it, and the 009 tests pass unchanged.
+- **T5 (2026-12-16):** page, actions, template route, nav, 2 MB body limit. Probed on a production build with the five `@dry` tests of `import.spec.ts` (template download, sample check, a database-side error, Editor kept out, Owner read-only): 5 of 5 pass. Live counts after: vehicles 50, documents 151, maintenance 377, parts 83, movements 210, import_runs 0 — unchanged. Check and Import are one action with an `intent`, so both take the same path. `limits.ts` keeps SheetJS out of the browser bundle.

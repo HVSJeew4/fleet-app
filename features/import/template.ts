@@ -56,7 +56,11 @@ export function dataSheet(sheet: SheetDef, rows: Cell[][] = []): XlsxSheet {
 }
 
 export function instructionsSheet(): XlsxSheet {
-  return { name: strings.import.sheets.instructions, rows: instructionRows(), widths: [14, 20, 10, 30, 50, 60] };
+  return {
+    name: strings.import.sheets.instructions,
+    rows: instructionRows(),
+    widths: [14, 20, 10, 30, 50, 60],
+  };
 }
 
 export function buildTemplate(): Buffer {

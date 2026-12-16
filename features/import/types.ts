@@ -37,7 +37,7 @@ export const MAX_COLUMNS = 40;
 /** Pairs each enum value with its label, in the constant's order. */
 export function listValues<T extends string>(
   values: readonly T[],
-  labels: Record<T, string>
+  labels: Record<T, string>,
 ): readonly { value: T; label: string }[] {
   return values.map((value) => ({ value, label: labels[value] }));
 }

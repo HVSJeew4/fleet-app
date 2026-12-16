@@ -56,7 +56,7 @@
   - Kind: impl
   - Notes:
     - Design D1, D2, D9, spec FR-2 … FR-5, FR-15, AC-2.
-- [ ] `T5` — Import page: server actions (check, run, undo), template route, upload, preview, runs table and undo button; body size limit; nav entry built for the Owner and Fleet Manager
+- [x] `T5` — Import page: server actions (check, run, undo), template route, upload, preview, runs table and undo button; body size limit; nav entry built for the Owner and Fleet Manager
   - Files: features/import/actions.ts, features/import/queries.ts, features/import/actions.test.ts, features/import/components/*.tsx, app/app/import/page.tsx, app/app/import/template/route.ts, next.config.ts, components/nav/nav-config.ts, lib/strings.ts
   - Depends: T4
   - Estimate: large

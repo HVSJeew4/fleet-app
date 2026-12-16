@@ -67,18 +67,26 @@ export function cellToDate(v: unknown, date1904 = false): string | null {
     if (days < 61) return null;
     const t = new Date(EXCEL_EPOCH_MS + days * DAY_MS);
     const y = t.getUTCFullYear();
-    return y <= 2200 ? `${pad(y, 4)}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}` : null;
+    return y <= 2200
+      ? `${pad(y, 4)}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`
+      : null;
   }
   if (typeof v === 'string') {
     const t = v.trim();
     const match = DATE_TEXT.exec(t);
-    return match && validDate(Number(match[1]), Number(match[2]), Number(match[3])) ? t : null;
+    return match && validDate(Number(match[1]), Number(match[2]), Number(match[3]))
+      ? t
+      : null;
   }
   return null;
 }
 
 /** The text form of a cell for one column, or an error message. */
-function convert(col: ImportColumn, v: unknown, date1904: boolean): { value: string } | { error: string } {
+function convert(
+  col: ImportColumn,
+  v: unknown,
+  date1904: boolean,
+): { value: string } | { error: string } {
   switch (col.kind) {
     case 'text':
     case 'service_type': {
@@ -94,7 +102,9 @@ function convert(col: ImportColumn, v: unknown, date1904: boolean): { value: str
         return Number.isInteger(v) ? { value: String(v) } : { error: m.notWholeNumber };
       }
       const t = asText(v);
-      return INT_TEXT.test(t) ? { value: String(Number(t)) } : { error: m.notWholeNumber };
+      return INT_TEXT.test(t)
+        ? { value: String(Number(t)) }
+        : { error: m.notWholeNumber };
     }
     case 'number': {
       if (typeof v === 'number') {
@@ -109,10 +119,17 @@ function convert(col: ImportColumn, v: unknown, date1904: boolean): { value: str
     }
     case 'list': {
       const t = asText(v).toLowerCase();
-      const hit = col.values?.find((x) => x.value.toLowerCase() === t || x.label.toLowerCase() === t);
+      const hit = col.values?.find(
+        (x) => x.value.toLowerCase() === t || x.label.toLowerCase() === t,
+      );
       return hit
         ? { value: hit.value }
-        : { error: m.notAllowed.replace('{values}', (col.values ?? []).map((x) => x.label).join(', ')) };
+        : {
+            error: m.notAllowed.replace(
+              '{values}',
+              (col.values ?? []).map((x) => x.label).join(', '),
+            ),
+          };
     }
   }
 }
@@ -134,14 +151,16 @@ function columnSchema(col: ImportColumn, date1904: boolean) {
 
 /** Row schema for a sheet: input keyed by column key, output ready for fn_import. */
 export function rowSchema(sheet: SheetDef, date1904 = false) {
-  const fields = z.object(Object.fromEntries(sheet.columns.map((c) => [c.key, columnSchema(c, date1904)])));
+  const fields = z.object(
+    Object.fromEntries(sheet.columns.map((c) => [c.key, columnSchema(c, date1904)])),
+  );
   // An absent cell is a blank cell: every key is present before the checks run.
   return z.preprocess(
     (v) =>
       typeof v === 'object' && v !== null
         ? { ...Object.fromEntries(sheet.columns.map((c) => [c.key, null])), ...v }
         : v,
-    fields
+    fields,
   );
 }
 

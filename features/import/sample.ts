@@ -22,7 +22,9 @@ export type SampleFixture = Record<SheetKey, Record<string, string | number>[]>;
 export const SAMPLE_PREFIX = 'SAMPLE-';
 
 function withPrefix(v: string | number, prefix: string): string | number {
-  return typeof v === 'string' && v.startsWith(SAMPLE_PREFIX) ? prefix + v.slice(SAMPLE_PREFIX.length) : v;
+  return typeof v === 'string' && v.startsWith(SAMPLE_PREFIX)
+    ? prefix + v.slice(SAMPLE_PREFIX.length)
+    : v;
 }
 
 /**
@@ -51,16 +53,24 @@ export function applyPrefix(fixture: SampleFixture, prefix: string): SampleFixtu
   const out = {} as SampleFixture;
   for (const s of SHEETS) {
     out[s.key] = fixture[s.key].map((row) =>
-      Object.fromEntries(Object.entries(row).map(([k, v]) => [k, withPrefix(v, prefix)]))
+      Object.fromEntries(Object.entries(row).map(([k, v]) => [k, withPrefix(v, prefix)])),
     );
   }
   return out;
 }
 
-export function buildSampleWorkbook(fixture: SampleFixture, prefix = SAMPLE_PREFIX): Buffer {
+export function buildSampleWorkbook(
+  fixture: SampleFixture,
+  prefix = SAMPLE_PREFIX,
+): Buffer {
   const data = applyPrefix(fixture, prefix);
   return writeWorkbook([
     instructionsSheet(),
-    ...SHEETS.map((s) => dataSheet(s, data[s.key].map((row) => s.columns.map((c) => cellOf(c, row[c.key]))))),
+    ...SHEETS.map((s) =>
+      dataSheet(
+        s,
+        data[s.key].map((row) => s.columns.map((c) => cellOf(c, row[c.key]))),
+      ),
+    ),
   ]);
 }

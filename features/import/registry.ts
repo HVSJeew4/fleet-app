@@ -18,6 +18,11 @@ import { vehiclesSheet } from './sheets/vehicles';
  */
 
 /** Write order: vehicles before their history; parts on their own. */
-export const SHEETS: readonly SheetDef[] = [vehiclesSheet, partsSheet, documentsSheet, maintenanceSheet];
+export const SHEETS: readonly SheetDef[] = [
+  vehiclesSheet,
+  partsSheet,
+  documentsSheet,
+  maintenanceSheet,
+];
 
 export * from './types';

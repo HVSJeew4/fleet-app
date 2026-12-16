@@ -13,6 +13,11 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   typedRoutes: true,
+  // Change 010 / T5, spec FR-14: the import posts the workbook (up to 2 MB)
+  // to a server action. The client refuses a larger file before it is sent.
+  experimental: {
+    serverActions: { bodySizeLimit: '2mb' },
+  },
   async headers() {
     return [
       {

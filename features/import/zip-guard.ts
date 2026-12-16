@@ -20,7 +20,9 @@ const CDH_SIG = 0x02014b50;
 const EOCD_MIN = 22;
 const MAX_COMMENT = 0xffff;
 
-export type ZipCheck = { ok: true; entries: number; uncompressed: number } | { ok: false; reason: 'not_zip' | 'too_large' | 'too_many_entries' };
+export type ZipCheck =
+  | { ok: true; entries: number; uncompressed: number }
+  | { ok: false; reason: 'not_zip' | 'too_large' | 'too_many_entries' };
 
 export function checkZip(bytes: Uint8Array): ZipCheck {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -49,12 +51,17 @@ export function checkZip(bytes: Uint8Array): ZipCheck {
   let p = cdOffset;
   let total = 0;
   for (let n = 0; n < entries; n++) {
-    if (p + 46 > eocd || view.getUint32(p, true) !== CDH_SIG) return { ok: false, reason: 'not_zip' };
+    if (p + 46 > eocd || view.getUint32(p, true) !== CDH_SIG)
+      return { ok: false, reason: 'not_zip' };
     const size = view.getUint32(p + 24, true);
     if (size === 0xffffffff) return { ok: false, reason: 'not_zip' };
     total += size;
     if (total > MAX_UNCOMPRESSED_BYTES) return { ok: false, reason: 'too_large' };
-    p += 46 + view.getUint16(p + 28, true) + view.getUint16(p + 30, true) + view.getUint16(p + 32, true);
+    p +=
+      46 +
+      view.getUint16(p + 28, true) +
+      view.getUint16(p + 30, true) +
+      view.getUint16(p + 32, true);
   }
   return { ok: true, entries, uncompressed: total };
 }

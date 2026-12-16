@@ -14,11 +14,16 @@ import { SHEETS } from './registry';
  * enums. Both drifts fail here rather than at import time.
  */
 
-const migration = readFileSync(join(process.cwd(), 'supabase/migrations/0022_import.sql'), 'utf8');
+const migration = readFileSync(
+  join(process.cwd(), 'supabase/migrations/0022_import.sql'),
+  'utf8',
+);
 
 /** The {"k":..,"t":..} spec constant for one sheet, from 0022. */
 function sqlSpec(sheet: string): { k: string; t: string; req?: boolean; max?: number }[] {
-  const match = new RegExp(`c_${sheet} constant jsonb := '(\\[[\\s\\S]*?\\])';`).exec(migration);
+  const match = new RegExp(`c_${sheet} constant jsonb := '(\\[[\\s\\S]*?\\])';`).exec(
+    migration,
+  );
   if (!match?.[1]) throw new Error(`no spec for ${sheet} in 0022`);
   return JSON.parse(match[1]) as { k: string; t: string; req?: boolean; max?: number }[];
 }
@@ -32,7 +37,12 @@ const ENUM_OF: Record<string, readonly string[]> = {
 
 describe('import registry', () => {
   it('writes vehicles before their history', () => {
-    expect(SHEETS.map((s) => s.key)).toEqual(['vehicles', 'parts', 'documents', 'maintenance']);
+    expect(SHEETS.map((s) => s.key)).toEqual([
+      'vehicles',
+      'parts',
+      'documents',
+      'maintenance',
+    ]);
   });
 
   for (const sheet of SHEETS) {
@@ -54,7 +64,10 @@ describe('import registry', () => {
       it('lists every enum value, and only those', () => {
         for (const col of sheet.columns.filter((c) => c.kind === 'list')) {
           const t = spec.find((x) => x.k === col.key)?.t ?? '';
-          expect(col.values?.map((v) => v.value), col.key).toEqual(ENUM_OF[t]);
+          expect(
+            col.values?.map((v) => v.value),
+            col.key,
+          ).toEqual(ENUM_OF[t]);
           for (const v of col.values ?? []) expect(v.label, v.value).not.toBe('');
         }
       });
@@ -62,7 +75,9 @@ describe('import registry', () => {
       it('has unique headers, all from strings', () => {
         const headers = sheet.columns.map((c) => c.header.toLowerCase());
         expect(new Set(headers).size).toBe(headers.length);
-        expect(Object.values(strings.import.columns[sheet.key])).toEqual(sheet.columns.map((c) => c.header));
+        expect(Object.values(strings.import.columns[sheet.key])).toEqual(
+          sheet.columns.map((c) => c.header),
+        );
       });
     });
   }

@@ -18,8 +18,13 @@ const vehicle = {
   current_odometer_km: 412500,
 };
 
-function errors(result: { success: boolean; error?: { issues: { path: PropertyKey[]; message: string }[] } }) {
-  return Object.fromEntries((result.error?.issues ?? []).map((i) => [String(i.path[0]), i.message]));
+function errors(result: {
+  success: boolean;
+  error?: { issues: { path: PropertyKey[]; message: string }[] };
+}) {
+  return Object.fromEntries(
+    (result.error?.issues ?? []).map((i) => [String(i.path[0]), i.message]),
+  );
 }
 
 describe('cellToDate', () => {
@@ -55,7 +60,10 @@ describe('rowSchema', () => {
   it('trims text and leaves blank optional cells out (EC-4)', () => {
     const r = vehicles.safeParse({ ...vehicle, vin: '   ', notes: null });
     expect(r.success).toBe(true);
-    expect(r.data).toMatchObject({ registration_no: 'GA-101', current_odometer_km: '412500' });
+    expect(r.data).toMatchObject({
+      registration_no: 'GA-101',
+      current_odometer_km: '412500',
+    });
     expect(r.data?.vin).toBeUndefined();
   });
 
@@ -66,12 +74,23 @@ describe('rowSchema', () => {
 
   it('refuses text over the column length instead of cutting it (EC-4)', () => {
     const r = vehicles.safeParse({ ...vehicle, registration_no: 'X'.repeat(33) });
-    expect(errors(r).registration_no).toBe(strings.import.cell.tooLong.replace('{max}', '32'));
+    expect(errors(r).registration_no).toBe(
+      strings.import.cell.tooLong.replace('{max}', '32'),
+    );
   });
 
   it('accepts numbers as numbers or numeric text', () => {
-    const r = vehicles.safeParse({ ...vehicle, year: '2021', tank_capacity_l: 800.5, current_odometer_km: '1000' });
-    expect(r.data).toMatchObject({ year: '2021', tank_capacity_l: '800.5', current_odometer_km: '1000' });
+    const r = vehicles.safeParse({
+      ...vehicle,
+      year: '2021',
+      tank_capacity_l: 800.5,
+      current_odometer_km: '1000',
+    });
+    expect(r.data).toMatchObject({
+      year: '2021',
+      tank_capacity_l: '800.5',
+      current_odometer_km: '1000',
+    });
   });
 
   it('writes floats without binary noise or exponents', () => {
@@ -88,21 +107,33 @@ describe('rowSchema', () => {
   });
 
   it('takes a date as a serial or as yyyy-mm-dd text', () => {
-    expect(vehicles.safeParse({ ...vehicle, purchase_date: 44270 }).data?.purchase_date).toBe('2021-03-15');
-    expect(vehicles.safeParse({ ...vehicle, purchase_date: '2021-03-15' }).data?.purchase_date).toBe('2021-03-15');
-    expect(errors(vehicles.safeParse({ ...vehicle, purchase_date: '15/03/2021' }))).toEqual({
+    expect(
+      vehicles.safeParse({ ...vehicle, purchase_date: 44270 }).data?.purchase_date,
+    ).toBe('2021-03-15');
+    expect(
+      vehicles.safeParse({ ...vehicle, purchase_date: '2021-03-15' }).data?.purchase_date,
+    ).toBe('2021-03-15');
+    expect(
+      errors(vehicles.safeParse({ ...vehicle, purchase_date: '15/03/2021' })),
+    ).toEqual({
       purchase_date: strings.import.cell.notDate,
     });
   });
 
   it('stores text that starts with = as typed (EC-5)', () => {
-    expect(vehicles.safeParse({ ...vehicle, notes: '=SUM(A1)' }).data?.notes).toBe('=SUM(A1)');
+    expect(vehicles.safeParse({ ...vehicle, notes: '=SUM(A1)' }).data?.notes).toBe(
+      '=SUM(A1)',
+    );
   });
 
   it('matches list cells by label or value, any case, and stores the value', () => {
     const docs = rowSchema(documentsSheet);
-    expect(docs.safeParse({ registration_no: 'A', doc_type: 'ROAD TAX' }).data?.doc_type).toBe('road_tax');
-    expect(docs.safeParse({ registration_no: 'A', doc_type: 'road_tax' }).data?.doc_type).toBe('road_tax');
+    expect(
+      docs.safeParse({ registration_no: 'A', doc_type: 'ROAD TAX' }).data?.doc_type,
+    ).toBe('road_tax');
+    expect(
+      docs.safeParse({ registration_no: 'A', doc_type: 'road_tax' }).data?.doc_type,
+    ).toBe('road_tax');
     const bad = errors(docs.safeParse({ registration_no: 'A', doc_type: 'Tax' }));
     expect(bad.doc_type).toContain('Road tax');
   });

@@ -118,7 +118,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: strings.nav.import,
     icon: 'Upload',
     roles: MANAGERS,
-    built: false, // change 007
+    built: true, // change 010
   },
 ] as const;
 

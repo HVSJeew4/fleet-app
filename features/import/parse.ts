@@ -2,6 +2,7 @@ import { read, utils, type WorkBook, type WorkSheet } from 'xlsx';
 
 import { strings } from '@/lib/strings';
 
+import { MAX_FILE_BYTES } from './limits';
 import { SHEETS } from './registry';
 import { isBlankRow, rowSchema, type ImportRow } from './schema';
 import { MAX_COLUMNS, MAX_DATA_ROWS, type SheetDef, type SheetKey } from './types';
@@ -15,7 +16,7 @@ import { checkZip } from './zip-guard';
  * Design D2 steps 2 … 6. Server only: the browser sends the file, nothing else.
  */
 
-export const MAX_FILE_BYTES = 2 * 1024 * 1024;
+export { MAX_FILE_BYTES };
 
 export interface ImportIssue {
   /** Sheet name as the user sees it; null for a file-level problem. */
@@ -29,7 +30,8 @@ export interface ImportIssue {
 
 export type ImportSheets = Record<SheetKey, ImportRow[]>;
 
-export type ParseResult = { ok: true; sheets: ImportSheets; rows: number } | { ok: false; issues: ImportIssue[] };
+export type ParseResult =
+  { ok: true; sheets: ImportSheets; rows: number } | { ok: false; issues: ImportIssue[] };
 
 const p = strings.import.parse;
 
@@ -48,8 +50,14 @@ function headerKey(v: unknown): string {
   return v === null || v === undefined ? '' : String(v).trim().toLowerCase();
 }
 
-function readSheet(def: SheetDef, ws: WorkSheet, date1904: boolean, issues: ImportIssue[]): ImportRow[] {
-  const sheetIssue = (message: string) => issues.push({ sheet: def.name, row: 0, column: null, message });
+function readSheet(
+  def: SheetDef,
+  ws: WorkSheet,
+  date1904: boolean,
+  issues: ImportIssue[],
+): ImportRow[] {
+  const sheetIssue = (message: string) =>
+    issues.push({ sheet: def.name, row: 0, column: null, message });
 
   const ref = ws['!ref'];
   if (ref === undefined) return [];
@@ -65,22 +73,32 @@ function readSheet(def: SheetDef, ws: WorkSheet, date1904: boolean, issues: Impo
     return [];
   }
 
-  const matrix = utils.sheet_to_json<unknown[]>(ws, { header: 1, raw: true, defval: null, blankrows: true });
+  const matrix = utils.sheet_to_json<unknown[]>(ws, {
+    header: 1,
+    raw: true,
+    defval: null,
+    blankrows: true,
+  });
   const headers = (matrix[0] ?? []).map(headerKey);
   while (headers.length > 0 && headers[headers.length - 1] === '') headers.pop();
 
   // Columns are found by header, so their order does not matter; every
   // header must be one of the sheet's and every column must be present.
   const expected = def.columns.map((c) => c.header.toLowerCase());
-  const missing = def.columns.filter((c) => !headers.includes(c.header.toLowerCase())).map((c) => c.header);
+  const missing = def.columns
+    .filter((c) => !headers.includes(c.header.toLowerCase()))
+    .map((c) => c.header);
   const extra = (matrix[0] ?? [])
     .filter((h, i) => i < headers.length && !expected.includes(headerKey(h)))
     .map((h) => (h === null ? '(blank)' : String(h).trim()));
-  if (missing.length > 0) sheetIssue(p.missingColumns.replace('{columns}', missing.join(', ')));
+  if (missing.length > 0)
+    sheetIssue(p.missingColumns.replace('{columns}', missing.join(', ')));
   if (extra.length > 0) sheetIssue(p.extraColumns.replace('{columns}', extra.join(', ')));
   if (missing.length > 0 || extra.length > 0) return [];
 
-  const index = new Map(def.columns.map((c) => [c.key, headers.indexOf(c.header.toLowerCase())]));
+  const index = new Map(
+    def.columns.map((c) => [c.key, headers.indexOf(c.header.toLowerCase())]),
+  );
   const header = new Map(def.columns.map((c) => [c.key, c.header]));
   const schema = rowSchema(def, date1904);
   const out: ImportRow[] = [];
@@ -88,12 +106,19 @@ function readSheet(def: SheetDef, ws: WorkSheet, date1904: boolean, issues: Impo
   matrix.slice(1).forEach((cells, i) => {
     if (isBlankRow(cells)) return;
     const excelRow = range.s.r + i + 2;
-    const input = Object.fromEntries(def.columns.map((c) => [c.key, cells[index.get(c.key) ?? -1] ?? null]));
+    const input = Object.fromEntries(
+      def.columns.map((c) => [c.key, cells[index.get(c.key) ?? -1] ?? null]),
+    );
     const parsed = schema.safeParse(input);
     if (!parsed.success) {
       for (const issue of parsed.error.issues) {
         const key = String(issue.path[0] ?? '');
-        issues.push({ sheet: def.name, row: excelRow, column: header.get(key) ?? null, message: issue.message });
+        issues.push({
+          sheet: def.name,
+          row: excelRow,
+          column: header.get(key) ?? null,
+          message: issue.message,
+        });
       }
       return;
     }
@@ -108,7 +133,11 @@ export function parseWorkbook(bytes: Uint8Array): ParseResult {
   const zip = checkZip(bytes);
   if (!zip.ok) {
     return fileIssue(
-      zip.reason === 'too_large' ? p.zipTooLarge : zip.reason === 'too_many_entries' ? p.zipTooManyParts : p.unreadable
+      zip.reason === 'too_large'
+        ? p.zipTooLarge
+        : zip.reason === 'too_many_entries'
+          ? p.zipTooManyParts
+          : p.unreadable,
     );
   }
 
@@ -132,7 +161,12 @@ export function parseWorkbook(bytes: Uint8Array): ParseResult {
 
   const date1904 = book.Workbook?.WBProps?.date1904 === true;
   const issues: ImportIssue[] = [];
-  const sheets = { vehicles: [], documents: [], maintenance: [], parts: [] } as ImportSheets;
+  const sheets = {
+    vehicles: [],
+    documents: [],
+    maintenance: [],
+    parts: [],
+  } as ImportSheets;
 
   for (const def of SHEETS) {
     const ws = book.Sheets[def.name];

@@ -4,7 +4,12 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { parseWorkbook, type ImportSheets } from './parse';
-import { applyPrefix, buildSampleWorkbook, SAMPLE_PREFIX, type SampleFixture } from './sample';
+import {
+  applyPrefix,
+  buildSampleWorkbook,
+  SAMPLE_PREFIX,
+  type SampleFixture,
+} from './sample';
 
 /**
  * The sample workbook: generator and drift check.
@@ -17,7 +22,9 @@ import { applyPrefix, buildSampleWorkbook, SAMPLE_PREFIX, type SampleFixture } f
  */
 
 const dir = join(process.cwd(), 'docs/samples');
-const fixture = JSON.parse(readFileSync(join(dir, 'import-sample.json'), 'utf8')) as SampleFixture;
+const fixture = JSON.parse(
+  readFileSync(join(dir, 'import-sample.json'), 'utf8'),
+) as SampleFixture;
 const xlsxPath = join(dir, 'import-sample.xlsx');
 
 /** What the parser must return for the fixture: text values, no row numbers. */
@@ -26,14 +33,19 @@ function expected(prefix: string): SampleFixture {
   return Object.fromEntries(
     Object.entries(f).map(([k, rows]) => [
       k,
-      rows.map((row) => Object.fromEntries(Object.entries(row).map(([c, v]) => [c, String(v)]))),
-    ])
+      rows.map((row) =>
+        Object.fromEntries(Object.entries(row).map(([c, v]) => [c, String(v)])),
+      ),
+    ]),
   ) as SampleFixture;
 }
 
 function withoutRow(sheets: ImportSheets): SampleFixture {
   return Object.fromEntries(
-    Object.entries(sheets).map(([k, rows]) => [k, rows.map(({ _row, ...rest }) => (void _row, rest))])
+    Object.entries(sheets).map(([k, rows]) => [
+      k,
+      rows.map(({ _row, ...rest }) => (void _row, rest)),
+    ]),
   ) as SampleFixture;
 }
 
@@ -45,7 +57,9 @@ describe('import sample', () => {
   }
 
   it('round-trips through the parser with a prefix', () => {
-    const r = parseWorkbook(new Uint8Array(buildSampleWorkbook(fixture, 'SAMPLE-ab12cd-')));
+    const r = parseWorkbook(
+      new Uint8Array(buildSampleWorkbook(fixture, 'SAMPLE-ab12cd-')),
+    );
     expect(r.ok ? withoutRow(r.sheets) : r.issues).toEqual(expected('SAMPLE-ab12cd-'));
   });
 
@@ -56,6 +70,8 @@ describe('import sample', () => {
 
   it('the committed workbook matches the fixture', () => {
     const r = parseWorkbook(new Uint8Array(readFileSync(xlsxPath)));
-    expect(r.ok ? withoutRow(r.sheets) : r.issues, 'run npm run sample:import').toEqual(expected(SAMPLE_PREFIX));
+    expect(r.ok ? withoutRow(r.sheets) : r.issues, 'run npm run sample:import').toEqual(
+      expected(SAMPLE_PREFIX),
+    );
   });
 });
