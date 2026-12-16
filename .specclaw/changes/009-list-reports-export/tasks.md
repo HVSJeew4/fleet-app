@@ -44,7 +44,7 @@ The waves follow the same pattern as 005 to 008:
   - Kind: impl
   - Notes:
     - Covers AC-6 (presets), AC-7 and AC-8.
-- [ ] `T4` — The six report definitions, registry, params, list queries and strings
+- [x] `T4` — The six report definitions, registry, params, list queries and strings
   - Files: features/reports/definitions/*.ts, features/reports/definitions/params.test.ts, features/reports/list-queries.ts, lib/strings.ts
   - Depends: T3
   - Estimate: medium
