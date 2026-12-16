@@ -2,6 +2,7 @@ import type { Route } from 'next';
 import Link from 'next/link';
 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { serviceTypeLabel } from '@/lib/domain/service-type';
 import { strings } from '@/lib/strings';
 import { cn } from '@/lib/utils';
 
@@ -38,6 +39,8 @@ export function formatCell(column: ReportColumn, value: unknown): string {
       return value === true ? strings.reports.list.yes : strings.reports.list.no;
     case 'enum':
       return column.labels?.[String(value)] ?? String(value);
+    case 'service_type':
+      return column.labels?.[String(value)] ?? (serviceTypeLabel(String(value)) || '—');
     case 'eur':
       return formatEurCents(num(value));
     case 'eurPerLitre': {

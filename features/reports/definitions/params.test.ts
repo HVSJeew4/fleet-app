@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { strings } from '@/lib/strings';
+
 import { toCells } from '../export/to-cells';
 import { reportParamsFromSearch, reportQuery } from './params';
 import { REPORTS, reportFor } from './registry';
@@ -111,6 +113,20 @@ describe('toCells', () => {
     expect(total[0]).toEqual({ t: 's', v: 'Total' });
     expect(total[11]).toEqual({ t: 'n', v: 530 });
     expect(total[12]).toEqual({ t: 'n', v: 1.5 });
+  });
+
+  it('writes a service type as its label, and an expiry item by its kind (change 010, AC-11)', () => {
+    const maint = toCells(REPORTS.maintenance, [{ record_type: 'service', service_type: 'engine_oil' }]);
+    const col = REPORTS.maintenance.columns.findIndex((c) => c.key === 'service_type');
+    expect(maint[1]?.[col]).toEqual({ t: 's', v: 'Engine oil' });
+
+    const item = REPORTS.expiry.columns.findIndex((c) => c.key === 'item');
+    const expiry = toCells(REPORTS.expiry, [
+      { kind: 'service', item: 'annual_service' },
+      { kind: 'document', item: 'insurance' },
+    ]);
+    expect(expiry[1]?.[item]).toEqual({ t: 's', v: 'Annual service' });
+    expect(expiry[2]?.[item]).toEqual({ t: 's', v: strings.documents.docType.insurance });
   });
 
   it('writes no totals row for a report without totals, and Yes/No for booleans', () => {

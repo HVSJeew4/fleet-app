@@ -24,7 +24,7 @@ export const maintenanceReport: ReportDefinition = {
     { key: 'registration_no', header: s.columns.vehicle, kind: 'text', href: (r) => `/app/vehicles/${String(r.vehicle_id)}` },
     { key: 'record_type', header: s.columns.type, kind: 'enum', labels: strings.maintenance.recordTypes },
     { key: 'category', header: s.columns.category, kind: 'enum', labels: strings.parts.categories },
-    { key: 'service_type', header: s.columns.serviceType, kind: 'text' },
+    { key: 'service_type', header: s.columns.serviceType, kind: 'service_type' },
     { key: 'problem', header: s.columns.problem, kind: 'text' },
     { key: 'work_done', header: s.columns.workDone, kind: 'text' },
     { key: 'performed_by', header: s.columns.performedBy, kind: 'enum', labels: strings.maintenance.performedBy },

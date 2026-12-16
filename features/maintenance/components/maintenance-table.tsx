@@ -24,6 +24,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { serviceTypeLabel } from '@/lib/domain/service-type';
 import { strings } from '@/lib/strings';
 import { cn, formatDate } from '@/lib/utils';
 
@@ -88,7 +89,9 @@ const columns = helper.columns([
     header: strings.maintenance.columns.summary,
     cell: ({ row }) => (
       <span className="block max-w-md truncate">
-        {row.original.work_done ?? row.original.problem ?? row.original.service_type ?? '—'}
+        {row.original.work_done ??
+          row.original.problem ??
+          (row.original.service_type === null ? '—' : serviceTypeLabel(row.original.service_type))}
       </span>
     ),
   }),

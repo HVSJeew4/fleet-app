@@ -1,3 +1,4 @@
+import { serviceTypeLabel } from '@/lib/domain/service-type';
 import { strings } from '@/lib/strings';
 
 import type { ColumnKind, ReportColumn, ReportDefinition, ReportRow } from '../definitions/types';
@@ -8,7 +9,8 @@ import type { Cell } from './cells';
  * Design D8.
  *
  * Header row, data rows, then a "Total" row when the report has totals.
- * Enum values become their display labels, booleans Yes/No. Numbers stay
+ * Enum values become their display labels, service type keys their
+ * readable label (change 010, design D7), booleans Yes/No. Numbers stay
  * numbers and dates stay dates — the writers decide how each is spelled.
  */
 
@@ -47,6 +49,8 @@ export function cellFor(column: ReportColumn, value: unknown): Cell {
       return { t: 's', v: value === true ? strings.reports.list.yes : strings.reports.list.no };
     case 'enum':
       return { t: 's', v: column.labels?.[String(value)] ?? String(value) };
+    case 'service_type':
+      return { t: 's', v: column.labels?.[String(value)] ?? serviceTypeLabel(String(value)) };
     default:
       return { t: 's', v: String(value) };
   }

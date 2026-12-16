@@ -32,6 +32,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { serviceTypeLabel } from '@/lib/domain/service-type';
 import { strings } from '@/lib/strings';
 
 import { formatEur } from '@/features/parts/components/format';
@@ -403,7 +404,7 @@ export function MaintenanceForm({
                     <SelectContent>
                       {serviceTypeOptions.map((s) => (
                         <SelectItem key={s} value={s}>
-                          {s}
+                          {serviceTypeLabel(s)}
                         </SelectItem>
                       ))}
                     </SelectContent>

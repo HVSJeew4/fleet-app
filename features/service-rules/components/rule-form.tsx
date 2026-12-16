@@ -24,6 +24,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import type { ServiceRuleRow } from '@/lib/db';
+import { serviceTypeLabel } from '@/lib/domain/service-type';
 import { strings } from '@/lib/strings';
 
 import { saveServiceRule } from '../actions';
@@ -191,7 +192,7 @@ export function RuleForm({ rule, options }: { rule: ServiceRuleRow | null; optio
                 </FormControl>
                 <datalist id="service-types">
                   {options.serviceTypes.map((s) => (
-                    <option key={s} value={s} />
+                    <option key={s} value={s} label={serviceTypeLabel(s)} />
                   ))}
                 </datalist>
                 <FormDescription>{t.serviceHelp}</FormDescription>

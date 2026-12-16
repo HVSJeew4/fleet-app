@@ -20,6 +20,7 @@ import {
   MAINTENANCE_WRITE_ROLES,
   requireRole,
 } from '@/lib/auth';
+import { serviceTypeLabel } from '@/lib/domain/service-type';
 import { strings } from '@/lib/strings';
 import { formatDate } from '@/lib/utils';
 
@@ -69,7 +70,7 @@ export default async function MaintenanceDetailPage({
     { label: d.odometer, value: `${record.odometer_km.toLocaleString('en-GB')} ${strings.common.km}` },
     { label: d.type, value: strings.maintenance.recordTypes[record.record_type] },
     { label: d.category, value: strings.parts.categories[record.category] },
-    { label: d.serviceType, value: record.service_type ?? '—' },
+    { label: d.serviceType, value: serviceTypeLabel(record.service_type) || '—' },
     { label: d.performedBy, value: strings.maintenance.performedBy[record.performed_by] },
     {
       label: d.garage,

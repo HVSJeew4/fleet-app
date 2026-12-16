@@ -19,6 +19,8 @@ export type ColumnKind =
   | 'datetime'
   | 'text'
   | 'enum'
+  /** A stored service type key shown as its label (`engine_oil` -> "Engine oil"); `labels` wins when it has the value. */
+  | 'service_type'
   | 'bool'
   | 'eur'
   | 'eurPerLitre'
@@ -36,7 +38,7 @@ export interface ReportColumn {
   key: string;
   header: string;
   kind: ColumnKind;
-  /** Display labels for an enum value; an unknown value shows as itself. */
+  /** Display labels for an enum value; an unknown value shows as itself (a `service_type` one as its label). */
   labels?: Readonly<Record<string, string>>;
   /** Where the cell links on the page (never in the file). */
   href?: (row: ReportRow) => string | null;

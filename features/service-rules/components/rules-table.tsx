@@ -11,6 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { serviceTypeLabel } from '@/lib/domain/service-type';
 import { strings } from '@/lib/strings';
 
 import type { RuleListRow } from '../queries';
@@ -44,7 +45,7 @@ export function RulesTable({ rules, mayWrite }: { rules: RuleListRow[]; mayWrite
                   ? t.typeLabel(r.vehicle_type ?? '')
                   : (r.registration_no ?? '—')}
               </TableCell>
-              <TableCell className="font-medium">{r.service_type}</TableCell>
+              <TableCell className="font-medium">{serviceTypeLabel(r.service_type)}</TableCell>
               <TableCell className="text-right tabular-nums">
                 {r.interval_km === null ? '—' : r.interval_km.toLocaleString('en-GB')}
               </TableCell>

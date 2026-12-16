@@ -11,7 +11,11 @@ import { baseArgs, optionsFrom, settle, type ReportDefinition } from './types';
 
 const s = strings.reports.lists.expiry;
 
-/** Document types have labels; a service type is shown as its rule names it. */
+/**
+ * Document rows carry a doc type, which has a label; service rows carry a
+ * service type key, which the `service_type` kind turns into its readable
+ * label (change 010, design D7).
+ */
 const itemLabels: Readonly<Record<string, string>> = strings.documents.docType;
 
 export const expiryReport: ReportDefinition = {
@@ -26,7 +30,7 @@ export const expiryReport: ReportDefinition = {
     { key: 'days_left', header: s.columns.daysLeft, kind: 'count' },
     { key: 'registration_no', header: s.columns.vehicle, kind: 'text', href: (r) => `/app/vehicles/${String(r.vehicle_id)}` },
     { key: 'kind', header: s.columns.kind, kind: 'enum', labels: strings.reports.list.expiryKinds },
-    { key: 'item', header: s.columns.item, kind: 'enum', labels: itemLabels },
+    { key: 'item', header: s.columns.item, kind: 'service_type', labels: itemLabels },
     { key: 'level', header: s.columns.level, kind: 'enum', labels: strings.alertLevel },
     { key: 'reference', header: s.columns.reference, kind: 'text' },
   ],

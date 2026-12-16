@@ -64,7 +64,7 @@
   - Notes:
     - Design D2, D8, spec FR-13, FR-14.
     - Probe it on a production build with the sample file: dry run only, no real import until T7.
-- [ ] `T6` — `serviceTypeLabel` and its use on every service type display, including a 009 report column kind and export cells
+- [x] `T6` — `serviceTypeLabel` and its use on every service type display, including a 009 report column kind and export cells
   - Files: lib/domain/service-type.ts, lib/domain/service-type.test.ts, features/service-rules/components/*.tsx, features/maintenance/components/*.tsx, app/app/maintenance/[id]/page.tsx, features/reports/definitions/types.ts, features/reports/definitions/maintenance.ts, features/reports/definitions/expiry.ts, features/reports/components/report-table.tsx, features/reports/export/to-cells.ts, app/app/reports/vehicles/[id]/page.tsx
   - Estimate: medium
   - Kind: impl

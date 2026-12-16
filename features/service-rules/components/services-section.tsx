@@ -1,5 +1,6 @@
 import { AlertLevelBadge } from '@/features/shared/status-badge';
 import { Section } from '@/features/shared/section';
+import { serviceTypeLabel } from '@/lib/domain/service-type';
 import { strings } from '@/lib/strings';
 import { formatDate } from '@/lib/utils';
 
@@ -50,7 +51,7 @@ export async function ServicesSection({ vehicleId }: { vehicleId: string }) {
             <tbody className="divide-y">
               {rows.map((s) => (
                 <tr key={s.id} data-testid="service-row" data-service={s.service_type}>
-                  <td className="py-2 pr-3 font-medium">{s.service_type}</td>
+                  <td className="py-2 pr-3 font-medium">{serviceTypeLabel(s.service_type)}</td>
                   <td className="py-2 pr-3">{interval(s)}</td>
                   <td className="py-2 pr-3">{joinParts([formatDate(s.last_done_date), km(s.last_done_km)])}</td>
                   <td className="py-2 pr-3">{joinParts([formatDate(s.next_due_date), km(s.next_due_km)])}</td>
