@@ -1,0 +1,11 @@
+{
+  "change": "010-excel-import-demo-polish",
+  "phase": "tasks",
+  "branch": "",
+  "phases": {
+    "proposal": {"status":"approved","at":"2026-12-16T16:15:08Z"},
+    "spec": {"status":"done","at":"2026-12-16T16:18:47Z"},
+    "design": {"status":"done","at":"2026-12-16T16:23:43Z"},
+    "tasks": {"status":"done","at":"2026-12-16T16:24:21Z"}
+  }
+}
