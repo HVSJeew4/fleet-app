@@ -81,3 +81,11 @@
     - Other alert types, and titles in any other shape, are shown unchanged.
   - **Finding 3:** the undo confirmation now says that undo also deletes all alerts for the imported vehicles and parts, including acknowledged ones, and any service rules set for one of those vehicles alone. It also names the refusal conditions. Text only, no schema change.
   - **Deviation, NFR-2 not measured:** no timing run was made of a 2,000-row import, or of 500 maintenance rows against the 10 s target. Measuring it would need a timed dry run inside a rolled-back transaction on the live project. The developer chose to leave it unmeasured for this change.
+  - **Evidence for 90a1ac5 (2026-12-17), on the tree with the fixes applied:**
+    - `npm run build` compiled cleanly. The production server was restarted on it.
+    - The read-only Playwright run, console project, 1 worker, passed **6 of 6**:
+      - the new `AC-11 (010): service and document alerts read as labels, not keys`;
+      - the 5 `import @dry` tests.
+    - Not run, because they write to the live database: the 4 existing alerts tests and the `import @write` test. The undo dialog's wording is shown only inside that `import @write` test, so it was not checked in a browser.
+    - Lint and typecheck are clean. Vitest passes 532 of 532.
+  - **Re-verify finding 3 (2026-12-17):** the undo text now also names the refusal for an imported part that was used on a maintenance record (`parts_used`, 0022_import.sql:681).
