@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "sig": "1342718088 7296",
+  "tier": "deep",
+  "tier_source": "classifier",
+  "rationale": "Adds triggers that change how stock is returned on existing maintenance_parts edits and deletes, a new hard block refusing deletes of records linked to an issue, and a SECURITY DEFINER save function plus a view that exposes user names past profile RLS, with open question 1 (refuse versus reopen the issue) changing what gets built.",
+  "domains": ["security"],
+  "seats": [
+    {"role": "party-po", "model": "sonnet"},
+    {"role": "party-architect", "model": "opus"},
+    {"role": "party-ba", "model": "sonnet"},
+    {"role": "party-security", "model": "opus"},
+    {"role": "party-visionary", "model": "fable"}
+  ],
+  "dropped": []
+}

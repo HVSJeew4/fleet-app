@@ -131,3 +131,48 @@ export async function authorizeRole(roles: readonly UserRole[]): Promise<Session
 
 /** Who may write vehicles and documents. ARCHITECTURE 6.2, first matrix row. */
 export const VEHICLE_WRITE_ROLES: readonly UserRole[] = ['owner', 'fleet_manager', 'editor'];
+
+/**
+ * Who may write parts and stock. ARCHITECTURE 6.2: "Parts and stock | Read |
+ * Read, write | Read, write | None" -- the Owner reads only.
+ * Change 003-parts-stock-ledger, NFR-1.
+ */
+export const PARTS_WRITE_ROLES: readonly UserRole[] = ['fleet_manager', 'editor'];
+
+/**
+ * Who may write maintenance records. ARCHITECTURE 6.2: "Maintenance records |
+ * Read | Read, write, delete | Read, write | None" -- the Owner reads only.
+ * Change 004-maintenance-records, NFR-1.
+ */
+export const MAINTENANCE_WRITE_ROLES: readonly UserRole[] = ['fleet_manager', 'editor'];
+
+/** Only the Fleet Manager deletes a maintenance record (BRD: Editor "no deletion"). */
+export const MAINTENANCE_DELETE_ROLES: readonly UserRole[] = ['fleet_manager'];
+
+/**
+ * Who may write trips, checks and refuels from the driver app. ARCHITECTURE
+ * 6.2: "Trips, checks, refuels | ... | Create and update own open trip; read
+ * own" -- only a driver creates them. Change 005-driver-trips-offline, FR-6 .. FR-8.
+ */
+export const DRIVER_WRITE_ROLES: readonly UserRole[] = ['driver'];
+
+/**
+ * Who may write issues from the console: change their status and log one on
+ * a driver's behalf. ARCHITECTURE 6.2: "Issues | Read | Read, write | Read,
+ * write | Create; read own" -- the Owner reads only, and a driver reports
+ * through the driver app. Change 006-issue-reporting, design D8.
+ */
+export const ISSUE_WRITE_ROLES: readonly UserRole[] = ['fleet_manager', 'editor'];
+
+/**
+ * Who may write service rules and alert thresholds. ARCHITECTURE 6.2:
+ * "Service rules and settings | Read | Read, write | Read | None" -- only the
+ * Fleet Manager writes. Change 007-service-rules-alerts, design D9.
+ */
+export const RULE_WRITE_ROLES: readonly UserRole[] = ['fleet_manager'];
+
+/** Who opens /app/settings: the Owner reads it, the Fleet Manager edits it. */
+export const SETTINGS_READ_ROLES: readonly UserRole[] = ['owner', 'fleet_manager'];
+
+/** Who acknowledges alerts. ARCHITECTURE 6.2: every console role. */
+export const ALERT_ACK_ROLES: readonly UserRole[] = ['owner', 'fleet_manager', 'editor'];

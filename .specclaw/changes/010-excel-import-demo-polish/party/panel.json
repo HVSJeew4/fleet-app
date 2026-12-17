@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "sig": "1414743711 12083",
+  "tier": "deep",
+  "tier_source": "classifier",
+  "rationale": "Adds a file-upload import that writes to live tables in one all-or-nothing function, a Users page that sends invites and changes roles through the service role key, and CI and deploy-readiness changes, so the blast radius, trust boundaries and release path all move at once.",
+  "domains": ["security", "ops"],
+  "seats": [
+    {"role": "party-po", "model": "sonnet"},
+    {"role": "party-architect", "model": "opus"},
+    {"role": "party-ba", "model": "sonnet"},
+    {"role": "party-security", "model": "opus"},
+    {"role": "party-visionary", "model": "fable"}
+  ],
+  "dropped": []
+}

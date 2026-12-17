@@ -61,42 +61,43 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: strings.nav.maintenance,
     icon: 'Wrench',
     roles: CONSOLE,
-    built: false, // change 003
+    built: true, // change 004; flag fixed in 008
   },
   {
     href: '/app/issues',
     label: strings.nav.issues,
     icon: 'TriangleAlert',
     roles: CONSOLE,
-    built: false, // change 004
+    built: true, // change 006
   },
   {
-    href: '/app/trips',
+    // Change 010 (design D8): trips and fuel are read in the 009 Trips report.
+    href: '/app/reports/trips' as Route,
     label: strings.nav.trips,
     icon: 'Route',
     roles: CONSOLE,
-    built: false, // change 004
+    built: true,
   },
   {
     href: '/app/alerts',
     label: strings.nav.alerts,
     icon: 'Bell',
     roles: CONSOLE,
-    built: false, // change 005
+    built: true, // change 007
   },
   {
     href: '/app/parts',
     label: strings.nav.parts,
     icon: 'Package',
     roles: CONSOLE,
-    built: false, // change 003
+    built: true, // change 003; flag fixed in 008
   },
   {
     href: '/app/reports',
     label: strings.nav.reports,
     icon: 'ChartColumn',
     roles: CONSOLE,
-    built: false, // change 006
+    built: true, // change 008
   },
   {
     // FR-39: an editor never sees this. BRD 6: "no user management or deletion".
@@ -104,21 +105,21 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: strings.nav.users,
     icon: 'Users',
     roles: MANAGERS,
-    built: false, // change 007
+    built: true, // change 010
   },
   {
     href: '/app/settings',
     label: strings.nav.settings,
     icon: 'Settings',
     roles: MANAGERS,
-    built: false, // change 005
+    built: true, // change 007
   },
   {
     href: '/app/import',
     label: strings.nav.import,
     icon: 'Upload',
     roles: MANAGERS,
-    built: false, // change 007
+    built: true, // change 010
   },
 ] as const;
 

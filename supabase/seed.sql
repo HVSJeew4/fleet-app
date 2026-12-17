@@ -386,7 +386,8 @@ begin
           ((i + t) % 5) >= 2,
           case when ((i + t) % 5) >= 2 then 'Replaced at a service area' end,
           case when ((i + t) % 5) >= 2 then 40 + ((i * 11 + t) % 180) end,
-          'reported'
+          -- Change 006 decision 1: a minor driver fix is saved resolved.
+          case when ((i + t) % 5) >= 2 then 'resolved'::issue_status else 'reported'::issue_status end
         );
 
         -- Majors and stopped vehicles get a repair logged against the issue,
@@ -643,16 +644,12 @@ begin
 
   -- A part genuinely below its minimum, so the Low Stock alert (BRD FR-PRT-04)
   -- has something to report on the parts screen.
-  update parts
-  set qty_in_stock = 2
-  where part_no = 'DEMO-TYR-315';
-
-  perform fn_raise_alert(
-    'low_stock', null, 'parts',
-    (select id from parts where part_no = 'DEMO-TYR-315'),
-    'due'::alert_level,
-    'Low stock: Drive tyre 315/80 R22.5',
-    '2 in stock, minimum 8.'
-  );
+  --
+  -- Change 003: stock changes only through a movement (migration 0014), so
+  -- this is a stocktake down to 2. The movement trigger raises the alert.
+  insert into stock_movements (part_id, movement_type, quantity, source, reason)
+  select id, 'adjust_out', qty_in_stock - 2, 'stocktake', 'Demo: stocktake found 2'
+  from parts
+  where part_no = 'DEMO-TYR-315' and qty_in_stock > 2;
 end
 $live$;

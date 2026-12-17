@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/badge';
 import { strings } from '@/lib/strings';
 import { cn } from '@/lib/utils';
-import type { AlertLevel, VehicleStatus } from '@/lib/db';
+import type { AlertLevel, IssueSeverity, IssueStatus, VehicleStatus } from '@/lib/db';
 
 /**
  * Status and alert-level badges.
@@ -114,4 +114,100 @@ export function AlertLevelBadge({
 }) {
   const { tone, label } = alertBadge(level, unrecordedLabel);
   return <Badge className={cn(TONE[tone], className)}>{label}</Badge>;
+}
+
+/**
+ * A part's stock against its minimum.
+ *
+ * Change 003-parts-stock-ledger / T7. Spec NFR-3: green ok, amber below the
+ * minimum, red at or below zero. Zero is "out" even when the minimum is zero:
+ * a part with nothing on the shelf cannot be fitted, whatever its threshold.
+ */
+export type StockStatus = 'ok' | 'low' | 'out';
+
+const STOCK_TONE: Record<StockStatus, Tone> = {
+  ok: 'ok',
+  low: 'upcoming',
+  out: 'overdue',
+};
+
+export function stockStatus(qty: number, min: number): StockStatus {
+  if (qty <= 0) return 'out';
+  if (qty < min) return 'low';
+  return 'ok';
+}
+
+export function stockBadge(qty: number, min: number): { tone: Tone; label: string } {
+  const status = stockStatus(qty, min);
+  return { tone: STOCK_TONE[status], label: strings.parts.status[status] };
+}
+
+export function StockStatusBadge({
+  qty,
+  min,
+  className,
+}: {
+  qty: number;
+  min: number;
+  className?: string;
+}) {
+  const { tone, label } = stockBadge(qty, min);
+  return <Badge className={cn(TONE[tone], className)}>{label}</Badge>;
+}
+
+/**
+ * An issue's severity and status.
+ *
+ * Change 006-issue-reporting / T6. CLAUDE.md: green ok, amber due, red
+ * broken. A minor issue reads green, a major one amber, and a stopped vehicle
+ * red. A resolved issue reads green; an open one amber until someone has
+ * started work, then upcoming.
+ */
+const SEVERITY_TONE: Record<IssueSeverity, Tone> = {
+  minor: 'ok',
+  major: 'due',
+  vehicle_stopped: 'overdue',
+};
+
+const ISSUE_STATUS_TONE: Record<IssueStatus, Tone> = {
+  reported: 'due',
+  acknowledged: 'upcoming',
+  in_progress: 'upcoming',
+  resolved: 'ok',
+};
+
+export function issueSeverityBadge(severity: IssueSeverity): { tone: Tone; label: string } {
+  return { tone: SEVERITY_TONE[severity], label: strings.issues.severities[severity] };
+}
+
+export function issueStatusBadge(status: IssueStatus): { tone: Tone; label: string } {
+  return { tone: ISSUE_STATUS_TONE[status], label: strings.issues.statuses[status] };
+}
+
+export function IssueSeverityBadge({
+  severity,
+  className,
+}: {
+  severity: IssueSeverity;
+  className?: string;
+}) {
+  const { tone, label } = issueSeverityBadge(severity);
+  return <Badge className={cn(TONE[tone], className)}>{label}</Badge>;
+}
+
+export function IssueStatusBadge({
+  status,
+  className,
+  ...rest
+}: {
+  status: IssueStatus;
+  className?: string;
+  'data-testid'?: string;
+}) {
+  const { tone, label } = issueStatusBadge(status);
+  return (
+    <Badge className={cn(TONE[tone], className)} data-status={status} {...rest}>
+      {label}
+    </Badge>
+  );
 }

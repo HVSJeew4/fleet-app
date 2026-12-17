@@ -3,10 +3,10 @@ import type { Route } from 'next';
 
 import { Button } from '@/components/ui/button';
 import { strings } from '@/lib/strings';
-import { formatDate } from '@/lib/utils';
 import type { VehicleRow, VehicleStatus, VehicleSummaryRow } from '@/lib/db';
 
 import { setVehicleActive } from '../actions';
+import { lastComputedLabel } from './last-computed';
 import { AlertLevelBadge, VehicleStatusBadge } from '@/features/shared/status-badge';
 
 /**
@@ -59,10 +59,13 @@ export function VehicleHeader({
   summary,
   vehicle,
   mayWrite,
+  mayLogMaintenance = false,
 }: {
   summary: VehicleSummaryRow;
   vehicle: VehicleRow | null;
   mayWrite: boolean;
+  /** Change 004 / T6: maintenance writers (not the Owner) get "Log maintenance". */
+  mayLogMaintenance?: boolean;
 }) {
   const id = summary.vehicle_id ?? '';
   const isInactive = summary.status === 'inactive';
@@ -91,19 +94,34 @@ export function VehicleHeader({
           </p>
         </div>
 
-        {mayWrite ? (
+        {mayWrite || mayLogMaintenance ? (
           <div className="flex flex-wrap items-center gap-2">
-            <Button asChild variant="outline" size="sm">
-              <Link href={`/app/vehicles/${id}/edit` as Route}>{strings.vehicles.edit}</Link>
-            </Button>
-
-            <form action={setVehicleActive}>
-              <input type="hidden" name="id" value={id} />
-              <input type="hidden" name="active" value={isInactive ? 'true' : 'false'} />
-              <Button type="submit" variant="ghost" size="sm">
-                {isInactive ? strings.vehicles.reactivate : strings.vehicles.deactivate}
+            {mayLogMaintenance ? (
+              <Button asChild size="sm">
+                <Link
+                  href={`/app/maintenance/new?vehicle=${id}` as Route}
+                  data-testid="vehicle-log-maintenance"
+                >
+                  {strings.maintenance.logForVehicle}
+                </Link>
               </Button>
-            </form>
+            ) : null}
+
+            {mayWrite ? (
+              <>
+                <Button asChild variant="outline" size="sm">
+                  <Link href={`/app/vehicles/${id}/edit` as Route}>{strings.vehicles.edit}</Link>
+                </Button>
+
+                <form action={setVehicleActive}>
+                  <input type="hidden" name="id" value={id} />
+                  <input type="hidden" name="active" value={isInactive ? 'true' : 'false'} />
+                  <Button type="submit" variant="ghost" size="sm">
+                    {isInactive ? strings.vehicles.reactivate : strings.vehicles.deactivate}
+                  </Button>
+                </form>
+              </>
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -148,11 +166,9 @@ export function VehicleHeader({
         />
       </dl>
 
-      {summary.alerts_computed_at === null ? null : (
-        <p className="text-xs text-muted-foreground">
-          {strings.vehicles.detail.lastComputed}: {formatDate(summary.alerts_computed_at)}
-        </p>
-      )}
+      <p className="text-xs text-muted-foreground">
+        {lastComputedLabel(summary.alerts_computed_at)}
+      </p>
     </header>
   );
 }

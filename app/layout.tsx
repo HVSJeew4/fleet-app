@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   description: strings.app.tagline,
   applicationName: strings.app.name,
-  // The PWA manifest and service worker arrive with the driver app (change 004).
+  // The PWA manifest is app/manifest.ts (scoped to /driver); Next links it.
 };
 
 export const viewport: Viewport = {

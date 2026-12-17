@@ -17,6 +17,12 @@ values ('00000000-0000-0000-0000-00000000c002',
         200000, 'open')
 on conflict (id) do nothing;
 
+-- An idle active vehicle. Since 0016 a busy vehicle is refused by RLS first
+-- (42501), so FR-14 must be tested where only the unique index can object.
+insert into vehicles (id, registration_no, make, model, vehicle_type, fuel_type, current_odometer_km)
+values ('00000000-0000-0000-0000-00000000a040', 'TEST-040', 'Volvo', 'FH', 'tractor', 'diesel', 150000)
+on conflict (id) do nothing;
+
 -- ---------------------------------------------------------------------------
 -- AC-D4: driver isolation
 -- ---------------------------------------------------------------------------
@@ -54,7 +60,7 @@ select lives_ok(
 -- ---------------------------------------------------------------------------
 select throws_ok(
   $$insert into trips (vehicle_id, driver_id, start_odometer_km)
-    values ('00000000-0000-0000-0000-00000000a002',
+    values ('00000000-0000-0000-0000-00000000a040',
             '00000000-0000-0000-0000-0000000000d1', 150000)$$,
   '23505',
   null,
@@ -123,13 +129,21 @@ select ok(
 -- ---------------------------------------------------------------------------
 -- Issues: a driver creates their own and reads only their own
 -- ---------------------------------------------------------------------------
+-- Since 0017 a driver reports against their own open trip on that vehicle,
+-- and c001 was closed above, so d1 is put on a fresh trip first.
+set local role postgres;
+insert into trips (id, vehicle_id, driver_id, start_odometer_km, status)
+values ('00000000-0000-0000-0000-00000000c041', '00000000-0000-0000-0000-00000000a001',
+        '00000000-0000-0000-0000-0000000000d1', 100800, 'open');
+
 select tests.authenticate_as('00000000-0000-0000-0000-0000000000d1');
 
 select lives_ok(
   $$insert into issues
-      (id, vehicle_id, reported_by, severity, description, category)
+      (id, vehicle_id, trip_id, reported_by, severity, description, category)
     values ('00000000-0000-0000-0000-00000000f001',
             '00000000-0000-0000-0000-00000000a001',
+            '00000000-0000-0000-0000-00000000c041',
             '00000000-0000-0000-0000-0000000000d1',
             'major', 'Engine warning light and loss of power', 'engine')$$,
   'driver may report an issue (BRD FR-BRK-01)'

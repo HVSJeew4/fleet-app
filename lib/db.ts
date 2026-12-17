@@ -50,6 +50,9 @@ export type ProfileRow = Tables<'profiles'>;
 export type VehicleRow = Tables<'vehicles'>;
 export type SettingRow = Tables<'settings'>;
 export type AlertRow = Tables<'alerts'>;
+// Change 007.
+export type ServiceRuleRow = Tables<'service_rules'>;
+export type ServiceStatusRow = Tables<'service_status'>;
 
 // Change 002. The detail page reads derived figures from the database rather
 // than recomputing them (CLAUDE.md rule 3), so the view rows are the types the
@@ -59,3 +62,33 @@ export type VehicleDocumentRow = Views<'v_vehicle_documents'>;
 export type VehicleDocumentInsert = TablesInsert<'vehicle_documents'>;
 export type VehicleInsert = TablesInsert<'vehicles'>;
 export type VehicleUpdate = TablesUpdate<'vehicles'>;
+
+// Change 003. Stock changes only through a movement (migration 0014).
+export type MovementType = Enums<'movement_type'>;
+export type MovementSource = Enums<'movement_source'>;
+export type PartCategory = Enums<'maintenance_category'>;
+export type PartRow = Tables<'parts'>;
+export type PartInsert = TablesInsert<'parts'>;
+export type PartUpdate = TablesUpdate<'parts'>;
+export type StockMovementRow = Tables<'stock_movements'>;
+export type StockMovementInsert = TablesInsert<'stock_movements'>;
+export type PartUsageRow = Views<'v_part_usage'>;
+
+// Change 004. Records and lines are written only through fn_save_maintenance
+// (migration 0015); the table Insert/Update types are not used for writes.
+export type MaintenanceRow = Tables<'maintenance_records'>;
+export type MaintenancePartRow = Tables<'maintenance_parts'>;
+export type MaintenanceRecordType = Enums<'maintenance_record_type'>;
+export type PerformedBy = Enums<'performed_by'>;
+export type UserNameRow = Views<'v_user_names'>;
+
+// Change 005-driver-trips-offline (migration 0016).
+export type TripOptionRow = Database['public']['Functions']['fn_driver_trip_options']['Returns'][number];
+export type DriverHistoryRow = Database['public']['Functions']['fn_driver_trip_history']['Returns'][number];
+export type TripRow = Tables<'trips'>;
+export type RefuelRow = Tables<'refuels'>;
+export type CheckItem = Enums<'check_item'>;
+export type CheckResult = Enums<'check_result'>;
+
+// Change 006-issue-reporting.
+export type IssueRow = Tables<'issues'>;

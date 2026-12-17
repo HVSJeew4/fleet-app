@@ -5,6 +5,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { strings } from '@/lib/strings';
 import { cn } from '@/lib/utils';
 
+import { partialTotal } from './partial-total';
 import type { SectionResult } from './section-result';
 
 /**
@@ -105,18 +106,16 @@ function SectionBody<T>({
     );
   }
 
+  // Spec FR-24: the history is bounded in the query, so the page says so
+  // rather than implying these are all the rows there are.
+  const partial = limit === undefined ? null : partialTotal(result.total, result.rows.length);
+
   return (
     <>
       {render(result.rows)}
-      {/* Spec FR-24: the history is bounded in the query, so the page says so
-          rather than implying these are all the rows there are. */}
-      {limit !== undefined && result.total > result.rows.length ? (
-        <p className="mt-3 text-xs text-muted-foreground">
-          {strings.vehicles.detail.showingLatest
-            .replace('{count}', String(result.rows.length))
-            .replace('{total}', String(result.total))}
-        </p>
-      ) : null}
+      {partial === null ? null : (
+        <p className="mt-3 text-xs text-muted-foreground">{partial}</p>
+      )}
     </>
   );
 }

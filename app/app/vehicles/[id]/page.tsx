@@ -3,7 +3,12 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CONSOLE_ROLES, requireRole, VEHICLE_WRITE_ROLES } from '@/lib/auth';
+import {
+  CONSOLE_ROLES,
+  MAINTENANCE_WRITE_ROLES,
+  requireRole,
+  VEHICLE_WRITE_ROLES,
+} from '@/lib/auth';
 import { strings } from '@/lib/strings';
 
 import { SectionSkeleton } from '@/features/shared/section';
@@ -17,6 +22,7 @@ import { TripsSection } from '@/features/trips/components/trips-section';
 import { RefuelsSection } from '@/features/refuels/components/refuels-section';
 import { PartsUsedSection } from '@/features/parts/components/parts-used-section';
 import { AlertsSection } from '@/features/alerts/components/alerts-section';
+import { ServicesSection } from '@/features/service-rules/components/services-section';
 
 export const metadata: Metadata = { title: strings.nav.vehicles };
 
@@ -56,7 +62,12 @@ export default async function VehicleDetailPage({
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
-      <VehicleHeader summary={summary} vehicle={vehicle} mayWrite={mayWrite} />
+      <VehicleHeader
+        summary={summary}
+        vehicle={vehicle}
+        mayWrite={mayWrite}
+        mayLogMaintenance={MAINTENANCE_WRITE_ROLES.includes(user.profile.role)}
+      />
 
       <Card className="gap-4 py-4">
         <CardHeader className="gap-0 px-4">
@@ -77,6 +88,10 @@ export default async function VehicleDetailPage({
       <div className="grid gap-6 lg:grid-cols-2">
         <Suspense fallback={<SectionSkeleton title={strings.vehicles.detail.alerts} />}>
           <AlertsSection vehicleId={id} computedAt={summary.alerts_computed_at} />
+        </Suspense>
+
+        <Suspense fallback={<SectionSkeleton title={strings.services.title} />}>
+          <ServicesSection vehicleId={id} />
         </Suspense>
 
         <Suspense fallback={<SectionSkeleton title={strings.vehicles.detail.issues} />}>

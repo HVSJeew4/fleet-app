@@ -17,37 +17,34 @@ The signed source PDFs are in [`docs/source/`](docs/source/).
 
 | Change | Scope | State |
 |---|---|---|
-| 001 | Foundation: schema, RLS, business rules, auth, shells | **Done** — database live, AC-D1…AC-D6 pass |
-| 002 | Vehicles, documents, vehicle detail page | Not started |
-| 003 | Maintenance records, parts and stock | Not started |
-| 004 | Driver PWA: trips, refuels, issues, offline outbox | Not started |
-| 005 | Service rules, alert engine, scheduled jobs | Not started |
-| 006 | Dashboards, reports, Excel export | Not started |
-| 007 | Excel import, demo data, end-to-end tests | Not started |
+| 001 | Foundation: schema, RLS, business rules, auth, shells | Done |
+| 002 | Vehicles, documents, vehicle detail page | Done |
+| 003 | Parts and the stock ledger | Done |
+| 004 | Maintenance records | Done |
+| 005 | Driver PWA: trips, refuels, offline outbox | Done |
+| 006 | Issue reporting | Done |
+| 007 | Service rules and the alert engine | Done |
+| 008 | Dashboards and the vehicle report | Done |
+| 009 | List reports and Excel/CSV export | Done |
+| 010 | Excel import, users, demo polish, staging docs | In review |
+
+Each change's proposal, spec, design and verify report are in
+[`.specclaw/changes/`](.specclaw/changes/). The demo script is
+[`docs/DEMO.md`](docs/DEMO.md).
 
 ### The database is live
 
 Supabase project **Vehicle-Fleet-POC**, region **eu-west-1** (Ireland). The
 client and the drivers are in Italy, so the personal data stays in the EU.
 
-Everything that change 001 deferred has now run:
-
-| Check | Result |
-|---|---|
-| Migrations applied (AC-D1) | 8 of 8 — 16 tables, 97 policies, 26 functions, 46 triggers, 4 views |
-| RLS suite (AC-D2) | **67 of 67** pgTAP assertions pass |
-| Role routing (AC-D3) | **7 of 7** Playwright tests pass |
-| Driver isolation (AC-D4) | Pass — a driver sees 1 vehicle and only their own trips |
-| Deactivated profile (AC-D5) | Pass — denied every operation, role notwithstanding |
-| Odometer monotonicity (AC-D6) | Pass — a lower reading raises an alert, never lowers the vehicle |
+All 23 migrations (`0001` … `0023`) are applied, and the pgTAP suite passes
+**451 of 451** assertions against it (`npm run db:test`). The checks change 001
+started with still hold: a driver sees only the vehicle of their open trip and
+their own trips, a deactivated profile is denied everything, and a lower
+odometer reading raises an alert instead of lowering the vehicle.
 
 Seeded with a year of plausible history: 50 vehicles, ~1,450 trips, ~2,900
-refuels, 377 maintenance records, 63 issues, 150 documents — with four trucks
-currently on the road and two off it.
-
-Running the suites found four real defects, which is what they are for. They
-are listed in
-[`.specclaw/changes/001-foundation-auth-shell/verify-report.md`](.specclaw/changes/001-foundation-auth-shell/verify-report.md).
+refuels, 377 maintenance records, 63 issues, 151 documents.
 
 ## Stack
 
@@ -143,6 +140,75 @@ it, so CI with no secrets stays green:
 DEMO_PASSWORD='...' npm run test:e2e
 ```
 
+## Deploy (staging)
+
+Creating the Vercel project and pressing Deploy are left to whoever owns the
+Vercel account; everything they need is here. The build is checked by
+`npm run build` with production values (change 010, FR-25).
+
+### Environment variables
+
+| Name | Where to find it | Used by | Exposed to the browser |
+|---|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project settings → API → Project URL | the app (`lib/env.ts`) | Yes, by design |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase → Project settings → API → `anon` public key | the app (`lib/env.ts`) | Yes, by design; RLS protects the data |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project settings → API → `service_role` key | `lib/supabase/admin.ts` only (no current caller) | **Never.** Server only; bypasses RLS. Optional on Vercel today |
+| `SUPABASE_ACCESS_TOKEN` | supabase.com → Account → Access tokens | `scripts/*.mjs` (migrations, tests, types) | Not used by the app; never set it on Vercel |
+| `SUPABASE_PROJECT_REF` | the project URL, `https://<ref>.supabase.co` | `scripts/*.mjs` | Not used by the app |
+| `DEMO_PASSWORD` | whatever you passed to `npm run db:passwords` | Playwright only | Not used by the app |
+| `PLAYWRIGHT_BASE_URL` | the URL under test; defaults to `http://localhost:3000` | Playwright only | Not used by the app |
+
+On Vercel, set only the two `NEXT_PUBLIC_` variables (Production and Preview).
+A test in `lib/no-service-role.test.ts` fails the build if the service-role key
+is read anywhere but `lib/supabase/admin.ts`, or given a `NEXT_PUBLIC_` name.
+
+### Vercel project settings
+
+| Setting | Value |
+|---|---|
+| Framework preset | Next.js |
+| Build command | `npm run build` |
+| Install command | `npm ci` |
+| Node.js version | 22.x (what CI uses; `package.json` requires 20 or later) |
+| Function region | `fra1` (Frankfurt), next to the Supabase project in `eu-west-1`, and in the EU |
+
+Then in Supabase → Authentication → URL configuration, add the Vercel URL to
+**Site URL** and **Redirect URLs**, or sign-in redirects back to localhost.
+
+### Migrations
+
+Apply `supabase/migrations/` in file order, **before** deploying code that
+needs them, and never edit a migration that has been applied:
+
+```bash
+supabase link --project-ref <ref>
+supabase db push
+```
+
+Where Postgres is unreachable, apply each new file over the Management API
+instead (`npm run db:apply -- supabase/migrations/00NN_name.sql`), then run
+`npm run db:test` and `npm run gen:types:remote`. Each migration's header gives
+its reverse SQL.
+
+A staging project starts empty: apply every migration, then `supabase/seed.sql`
+for the demo data, then `npm run db:passwords -- '<password>'`.
+
+### SheetJS (`xlsx`)
+
+`xlsx` comes from SheetJS's own CDN, pinned to `0.20.3` in `package.json`
+(`https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz`), because the npm
+registry copy stopped at 0.18.5, which has two known advisories
+(CVE-2023-30533, CVE-2024-22363). The import parses uploaded workbooks, so this
+dependency matters.
+
+- **Watch:** https://cdn.sheetjs.com (current version) and
+  https://git.sheetjs.com/sheetjs/sheetjs/issues (advisories). `npm audit`
+  does not cover CDN packages.
+- **Upgrade:** change the version in both places in the URL, run
+  `npm install`, check that the lockfile `integrity` matches a tarball you
+  downloaded yourself (`curl -sL <url> | openssl dgst -sha512 -binary | base64`),
+  then run `npm test` and `npx playwright test reports import`.
+
 ## Scripts
 
 | Script | What it does |
@@ -152,12 +218,13 @@ DEMO_PASSWORD='...' npm run test:e2e
 | `npm run lint` | ESLint |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm test` | Vitest unit tests |
-| `npm run test:e2e` | Playwright — role routing (AC-D3) |
+| `npm run test:e2e` | Playwright end-to-end journeys (needs `DEMO_PASSWORD`) |
 | `npm run db:apply` | Apply SQL files over the Management API |
 | `npm run db:test` | Run the pgTAP RLS suite |
 | `npm run db:passwords` | Set the demo accounts' password |
 | `npm run gen:types:remote` | Regenerate types from the live project |
 | `npm run gen:types` | Regenerate database types from the live schema |
+| `npm run sample:import` | Rebuild `docs/samples/import-sample.xlsx` from its JSON |
 | `npm run format` | Prettier |
 
 ## Layout

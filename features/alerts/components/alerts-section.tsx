@@ -1,14 +1,18 @@
 import { AlertLevelBadge } from '@/features/shared/status-badge';
 import { Section } from '@/features/shared/section';
+import { alertMessage, alertTitle } from '@/lib/domain/alert-text';
 import { strings } from '@/lib/strings';
 import { formatDate } from '@/lib/utils';
 
 import { ALERTS_PAGE_SIZE, openAlerts } from '../queries';
+import { AckButton } from './ack-button';
 
 /**
  * Open alerts for one vehicle.
  *
  * Change 002-vehicles-documents-detail / T13. Spec FR-25. Decision D4.
+ *
+ * Change 007 (FR-14): each unacknowledged row carries an Acknowledge button.
  *
  * `computedAt` comes from v_vehicle_summary.alerts_computed_at. An empty
  * alerts list means one of two very different things — nothing is wrong, or
@@ -38,13 +42,14 @@ export async function AlertsSection({
       {(rows) => (
         <ul className="divide-y text-sm">
           {rows.map((a) => (
-            <li key={a.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2">
+            <li key={a.id} data-testid="vehicle-alert-row" data-alert-id={a.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2">
               <AlertLevelBadge level={a.level} />
-              <span className="font-medium">{a.title}</span>
+              <span className="font-medium">{alertTitle(a)}</span>
               {a.message === null ? null : (
-                <span className="min-w-0 flex-1 truncate text-muted-foreground">{a.message}</span>
+                <span className="min-w-0 flex-1 truncate text-muted-foreground">{alertMessage(a)}</span>
               )}
               <span className="ml-auto text-muted-foreground">{formatDate(a.created_at)}</span>
+              {a.acknowledged_at === null ? <AckButton alertId={a.id} /> : null}
             </li>
           ))}
         </ul>
