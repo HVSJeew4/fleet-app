@@ -1,0 +1,82 @@
+
+Running 60 tests using 1 worker
+
+  ok  1 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › owner lands on the console (12.5s)
+  ok  2 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › fleet manager lands on the console (5.0s)
+  ok  3 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › editor lands on the console (4.7s)
+  ok  4 [console] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app (7.4s)
+  ok  5 [console] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35) (8.2s)
+  ok  6 [console] › tests\e2e\auth-routing.spec.ts:72:3 › role routing (AC-D3) › console user asking for the driver app is sent to the console (FR-35) (7.2s)
+  ok  7 [console] › tests\e2e\auth-routing.spec.ts:82:3 › unauthenticated access › a protected page redirects to login and remembers where it was going (2.5s)
+  -   8 [console] › tests\e2e\driver.spec.ts:125:3 › driver trips › AC-12, AC-14, AC-15: online start with a Not OK check, refuel, end
+  -   9 [console] › tests\e2e\driver.spec.ts:159:3 › driver trips › AC-13: offline start, refuel and end sync after reconnecting
+  -  10 [console] › tests\e2e\driver.spec.ts:191:3 › driver trips › AC-16: the app manifest is served and linked
+  ok 11 [console] › tests\e2e\maintenance.spec.ts:73:3 › fleet manager › AC-14 + AC-17: log a repair using 2, edit to 1, delete; stock follows each step (57.1s)
+  ok 12 [console] › tests\e2e\maintenance.spec.ts:129:3 › fleet manager › AC-15: filtering by type "service" shows only services, and the count matches (11.8s)
+  ok 13 [console] › tests\e2e\maintenance.spec.ts:144:1 › AC-16: the owner reads maintenance but gets no write controls (12.3s)
+  ok 14 [console] › tests\e2e\parts.spec.ts:66:3 › fleet manager › AC-14: create with opening stock 5, stock in 3, see 8 and two movements (15.3s)
+  ok 15 [console] › tests\e2e\parts.spec.ts:83:3 › fleet manager › AC-15: stocktake to 3 writes an adjust_out of 2 with the reason (15.9s)
+  ok 16 [console] › tests\e2e\parts.spec.ts:101:3 › fleet manager › AC-15: a matching count records nothing (15.5s)
+  ok 17 [console] › tests\e2e\parts.spec.ts:113:3 › fleet manager › AC-16: low stock only shows parts below their minimum, and the count matches (7.4s)
+  ok 18 [console] › tests\e2e\parts.spec.ts:133:1 › AC-17: the owner reads parts but gets no write controls (12.7s)
+  ok 19 [console] › tests\e2e\responsive.spec.ts:70:7 › light theme (AC-18) › the console fits at 1280px (desktop) (13.1s)
+  ok 20 [console] › tests\e2e\responsive.spec.ts:70:7 › light theme (AC-18) › the console fits at 768px (tablet) (13.8s)
+  ok 21 [console] › tests\e2e\responsive.spec.ts:70:7 › light theme (AC-18) › the console fits at 375px (phone) (13.3s)
+  ok 22 [console] › tests\e2e\responsive.spec.ts:70:7 › dark theme (AC-18) › the console fits at 1280px (desktop) (12.9s)
+  ok 23 [console] › tests\e2e\responsive.spec.ts:70:7 › dark theme (AC-18) › the console fits at 768px (tablet) (14.5s)
+  ok 24 [console] › tests\e2e\responsive.spec.ts:70:7 › dark theme (AC-18) › the console fits at 375px (phone) (14.2s)
+  ok 25 [console] › tests\e2e\vehicles.spec.ts:70:3 › vehicle list (AC-7, AC-8) › the fleet manager sees the fleet and can filter it (8.3s)
+  ok 26 [console] › tests\e2e\vehicles.spec.ts:90:3 › vehicle list (AC-7, AC-8) › filtering to broken down returns exactly the broken down trucks (AC-7) (7.9s)
+  ok 27 [console] › tests\e2e\vehicles.spec.ts:116:3 › vehicle list (AC-7, AC-8) › clicking a column header actually reorders the rows (AC-7) (8.0s)
+  ok 28 [console] › tests\e2e\vehicles.spec.ts:145:3 › vehicle list (AC-7, AC-8) › the fleet sorts by cost per km (AC-7) (8.3s)
+  ok 29 [console] › tests\e2e\vehicles.spec.ts:171:3 › vehicle list (AC-7, AC-8) › every console role may read the list (15.8s)
+  ok 30 [console] › tests\e2e\vehicles.spec.ts:182:3 › vehicle detail (AC-9, AC-10) › the detail page is the hub and names every history section (13.5s)
+  ok 31 [console] › tests\e2e\vehicles.spec.ts:203:3 › vehicle detail (AC-9, AC-10) › a section that is empty says so, and is not blank (12.2s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '1372042453'
+[WebServer] }
+  ok 32 [console] › tests\e2e\vehicles.spec.ts:239:3 › detail figures agree with the view (AC-8, AC-9) › the maintenance figures match a direct query of v_vehicle_summary (9.1s)
+  ok 33 [console] › tests\e2e\vehicles.spec.ts:254:3 › detail figures agree with the view (AC-8, AC-9) › the listed rows sum to the total the view reports (9.8s)
+  ok 34 [console] › tests\e2e\vehicles.spec.ts:282:3 › detail figures agree with the view (AC-8, AC-9) › no history section lists more than its page size (AC-9) (8.5s)
+  ok 35 [console] › tests\e2e\vehicles.spec.ts:305:3 › documents (AC-13) › a renewal adds a document and keeps the one it replaced (11.8s)
+  ok 36 [console] › tests\e2e\vehicles.spec.ts:331:3 › write permissions (AC-11, AC-12) › a driver cannot reach the vehicle console at all (7.8s)
+  ok 37 [console] › tests\e2e\vehicles.spec.ts:339:3 › write permissions (AC-11, AC-12) › the owner may add a vehicle (6.8s)
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '1372042453'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '1372042453'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream errored while writing data.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '1372042453'
+[WebServer] }
+  ok 38 [console] › tests\e2e\vehicles.spec.ts:345:3 › write permissions (AC-11, AC-12) › no role is offered a way to delete a vehicle (25.7s)
+  ok 39 [console] › tests\e2e\vehicles.spec.ts:360:3 › write permissions (AC-11, AC-12) › retirement is offered instead, and explains itself (10.6s)
+  ok 40 [console] › tests\e2e\vehicles.spec.ts:383:3 › validation (AC-15, FR-07) › the form refuses a vehicle with no registration (7.5s)
+  ok 41 [console] › tests\e2e\vehicles.spec.ts:394:3 › validation (AC-15, FR-07) › a duplicate registration fails on the field, and creates nothing (AC-15) (8.1s)
+  ok 42 [console] › tests\e2e\vehicles.spec.ts:435:3 › validation (AC-15, FR-07) › the form refuses a negative odometer reading (6.4s)
+  ok 43 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › owner lands on the console (9.5s)
+  ok 44 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › fleet manager lands on the console (5.0s)
+  ok 45 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › editor lands on the console (4.7s)
+  ok 46 [driver] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app (5.5s)
+  ok 47 [driver] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35) (7.7s)
+  ok 48 [driver] › tests\e2e\auth-routing.spec.ts:72:3 › role routing (AC-D3) › console user asking for the driver app is sent to the console (FR-35) (7.1s)
+  ok 49 [driver] › tests\e2e\auth-routing.spec.ts:82:3 › unauthenticated access › a protected page redirects to login and remembers where it was going (3.6s)
+  ok 50 [driver] › tests\e2e\driver.spec.ts:125:3 › driver trips › AC-12, AC-14, AC-15: online start with a Not OK check, refuel, end (32.1s)
+  ok 51 [driver] › tests\e2e\driver.spec.ts:159:3 › driver trips › AC-13: offline start, refuel and end sync after reconnecting (19.4s)
+  ok 52 [driver] › tests\e2e\driver.spec.ts:191:3 › driver trips › AC-16: the app manifest is served and linked (6.7s)
+  -  53 [driver] › tests\e2e\maintenance.spec.ts:73:3 › fleet manager › AC-14 + AC-17: log a repair using 2, edit to 1, delete; stock follows each step
+  -  54 [driver] › tests\e2e\maintenance.spec.ts:129:3 › fleet manager › AC-15: filtering by type "service" shows only services, and the count matches
+  -  55 [driver] › tests\e2e\maintenance.spec.ts:144:1 › AC-16: the owner reads maintenance but gets no write controls
+  -  56 [driver] › tests\e2e\parts.spec.ts:66:3 › fleet manager › AC-14: create with opening stock 5, stock in 3, see 8 and two movements
+  -  57 [driver] › tests\e2e\parts.spec.ts:83:3 › fleet manager › AC-15: stocktake to 3 writes an adjust_out of 2 with the reason
+  -  58 [driver] › tests\e2e\parts.spec.ts:101:3 › fleet manager › AC-15: a matching count records nothing
+  -  59 [driver] › tests\e2e\parts.spec.ts:113:3 › fleet manager › AC-16: low stock only shows parts below their minimum, and the count matches
+  -  60 [driver] › tests\e2e\parts.spec.ts:133:1 › AC-17: the owner reads parts but gets no write controls
+
+  11 skipped
+  49 passed (10.0m)

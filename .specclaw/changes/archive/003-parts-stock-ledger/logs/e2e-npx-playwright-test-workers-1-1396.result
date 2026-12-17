@@ -1,0 +1,7 @@
+exit=1
+duration_s=204
+log=.specclaw/changes/003-parts-stock-ledger/logs/e2e-npx-playwright-test-workers-1-1396.log
+head=65bcc5eb6c9fbd9b3c516b7b577ad343400e70ad
+dirty=false
+cmd=npx playwright test --workers=1
+interrupted=false

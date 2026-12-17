@@ -1,0 +1,7 @@
+exit=0
+duration_s=12
+log=.specclaw/changes/005-driver-trips-offline/logs/test-npm-test-1586.log
+head=920956cc455038c063114dbe5f89e7c6e825b44f
+dirty=true
+cmd=npm test
+interrupted=false

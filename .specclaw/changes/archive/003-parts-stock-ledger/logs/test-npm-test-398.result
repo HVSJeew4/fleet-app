@@ -1,0 +1,7 @@
+exit=0
+duration_s=6
+log=.specclaw/changes/003-parts-stock-ledger/logs/test-npm-test-398.log
+head=65bcc5eb6c9fbd9b3c516b7b577ad343400e70ad
+dirty=false
+cmd=npm test
+interrupted=false

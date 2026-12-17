@@ -1,0 +1,7 @@
+exit=0
+duration_s=606
+log=.specclaw/changes/005-driver-trips-offline/logs/e2e-npx-playwright-test-workers-1-1650.log
+head=920956cc455038c063114dbe5f89e7c6e825b44f
+dirty=true
+cmd=npx playwright test --workers=1
+interrupted=false

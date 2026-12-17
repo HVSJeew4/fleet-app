@@ -1,0 +1,100 @@
+
+Running 94 tests using 1 worker
+
+  ok  1 [console] › tests\e2e\alerts.spec.ts:50:1 › AC-12: the fleet manager filters the inbox and acknowledges an alert (28.1s)
+  ok  2 [console] › tests\e2e\alerts.spec.ts:91:1 › AC-15: the vehicle page shows Services and acknowledges an alert (13.4s)
+  ok  3 [console] › tests\e2e\alerts.spec.ts:111:1 › AC-13: a vehicle rule shows on that vehicle, and deactivating removes it (24.4s)
+  ok  4 [console] › tests\e2e\alerts.spec.ts:159:1 › AC-14: the fleet manager edits a threshold; the owner reads; the editor is kept out (30.7s)
+  ok  5 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › owner lands on the console (5.3s)
+  ok  6 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › fleet manager lands on the console (5.5s)
+  ok  7 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › editor lands on the console (6.2s)
+  ok  8 [console] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app (4.3s)
+  ok  9 [console] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35) (8.1s)
+  ok 10 [console] › tests\e2e\auth-routing.spec.ts:72:3 › role routing (AC-D3) › console user asking for the driver app is sent to the console (FR-35) (9.1s)
+  ok 11 [console] › tests\e2e\auth-routing.spec.ts:82:3 › unauthenticated access › a protected page redirects to login and remembers where it was going (2.3s)
+  ok 12 [console] › tests\e2e\dashboard.spec.ts:41:1 › AC-11: the owner reads the dashboard and opens the top problem vehicle (12.2s)
+  ok 13 [console] › tests\e2e\dashboard.spec.ts:63:1 › AC-12: a preset rewrites the URL and the label; a vehicle filter shows the one-vehicle note (14.9s)
+  ok 14 [console] › tests\e2e\dashboard.spec.ts:85:1 › AC-13: the vehicle report shows totals, services, documents, events and Print (10.6s)
+  ok 15 [console] › tests\e2e\dashboard.spec.ts:102:1 › AC-14: Maintenance, Parts and Reports are live in the nav; a driver is sent to /driver (14.5s)
+  -  16 [console] › tests\e2e\driver.spec.ts:125:3 › driver trips › AC-12, AC-14, AC-15: online start with a Not OK check, refuel, end
+  -  17 [console] › tests\e2e\driver.spec.ts:159:3 › driver trips › AC-13: offline start, refuel and end sync after reconnecting
+  -  18 [console] › tests\e2e\driver.spec.ts:191:3 › driver trips › AC-16: the app manifest is served and linked
+  -  19 [console] › tests\e2e\issues.spec.ts:156:3 › issues › AC-12: mid-trip breakdown — report, acknowledge, log repair link, resolve
+  -  20 [console] › tests\e2e\issues.spec.ts:196:3 › issues › AC-13: minor driver fix is saved resolved with its cost
+  -  21 [console] › tests\e2e\issues.spec.ts:220:3 › issues › AC-14: an issue reported offline syncs on reconnect
+  -  22 [console] › tests\e2e\issues.spec.ts:249:3 › issues › AC-15: console create and resolve; the owner reads but cannot act
+  ok 23 [console] › tests\e2e\maintenance.spec.ts:73:3 › fleet manager › AC-14 + AC-17: log a repair using 2, edit to 1, delete; stock follows each step (39.8s)
+  ok 24 [console] › tests\e2e\maintenance.spec.ts:129:3 › fleet manager › AC-15: filtering by type "service" shows only services, and the count matches (9.8s)
+  ok 25 [console] › tests\e2e\maintenance.spec.ts:144:1 › AC-16: the owner reads maintenance but gets no write controls (12.7s)
+  ok 26 [console] › tests\e2e\parts.spec.ts:66:3 › fleet manager › AC-14: create with opening stock 5, stock in 3, see 8 and two movements (14.2s)
+  ok 27 [console] › tests\e2e\parts.spec.ts:83:3 › fleet manager › AC-15: stocktake to 3 writes an adjust_out of 2 with the reason (14.4s)
+  ok 28 [console] › tests\e2e\parts.spec.ts:101:3 › fleet manager › AC-15: a matching count records nothing (13.2s)
+  ok 29 [console] › tests\e2e\parts.spec.ts:113:3 › fleet manager › AC-16: low stock only shows parts below their minimum, and the count matches (7.1s)
+  ok 30 [console] › tests\e2e\parts.spec.ts:133:1 › AC-17: the owner reads parts but gets no write controls (12.4s)
+  ok 31 [console] › tests\e2e\reports.spec.ts:75:1 › AC-9: every report opens from the reports home without an error (28.3s)
+  ok 32 [console] › tests\e2e\reports.spec.ts:87:1 › AC-10: a filter rewrites the URL, narrows the rows and keeps the range (9.8s)
+  ok 33 [console] › tests\e2e\reports.spec.ts:105:1 › AC-11: CSV and Excel exports carry the page headers and every row (12.8s)
+  ok 34 [console] › tests\e2e\reports.spec.ts:130:1 › AC-12a: the expiry calendar defaults to the next 90 days, overdue first (7.5s)
+  ok 35 [console] › tests\e2e\reports.spec.ts:145:1 › AC-12b: a driver cannot open a report or its export (8.2s)
+  ok 36 [console] › tests\e2e\responsive.spec.ts:70:7 › light theme (AC-18) › the console fits at 1280px (desktop) (24.8s)
+  ok 37 [console] › tests\e2e\responsive.spec.ts:70:7 › light theme (AC-18) › the console fits at 768px (tablet) (23.5s)
+  ok 38 [console] › tests\e2e\responsive.spec.ts:70:7 › light theme (AC-18) › the console fits at 375px (phone) (20.9s)
+  ok 39 [console] › tests\e2e\responsive.spec.ts:70:7 › dark theme (AC-18) › the console fits at 1280px (desktop) (26.9s)
+  ok 40 [console] › tests\e2e\responsive.spec.ts:70:7 › dark theme (AC-18) › the console fits at 768px (tablet) (37.9s)
+  ok 41 [console] › tests\e2e\responsive.spec.ts:70:7 › dark theme (AC-18) › the console fits at 375px (phone) (27.1s)
+  ok 42 [console] › tests\e2e\vehicles.spec.ts:70:3 › vehicle list (AC-7, AC-8) › the fleet manager sees the fleet and can filter it (7.7s)
+  ok 43 [console] › tests\e2e\vehicles.spec.ts:90:3 › vehicle list (AC-7, AC-8) › filtering to broken down returns exactly the broken down trucks (AC-7) (9.6s)
+  ok 44 [console] › tests\e2e\vehicles.spec.ts:116:3 › vehicle list (AC-7, AC-8) › clicking a column header actually reorders the rows (AC-7) (8.4s)
+  ok 45 [console] › tests\e2e\vehicles.spec.ts:145:3 › vehicle list (AC-7, AC-8) › the fleet sorts by cost per km (AC-7) (8.9s)
+  ok 46 [console] › tests\e2e\vehicles.spec.ts:171:3 › vehicle list (AC-7, AC-8) › every console role may read the list (20.5s)
+  ok 47 [console] › tests\e2e\vehicles.spec.ts:182:3 › vehicle detail (AC-9, AC-10) › the detail page is the hub and names every history section (9.7s)
+  ok 48 [console] › tests\e2e\vehicles.spec.ts:203:3 › vehicle detail (AC-9, AC-10) › a section that is empty says so, and is not blank (9.5s)
+  ok 49 [console] › tests\e2e\vehicles.spec.ts:239:3 › detail figures agree with the view (AC-8, AC-9) › the maintenance figures match a direct query of v_vehicle_summary (7.7s)
+  ok 50 [console] › tests\e2e\vehicles.spec.ts:254:3 › detail figures agree with the view (AC-8, AC-9) › the listed rows sum to the total the view reports (8.2s)
+  ok 51 [console] › tests\e2e\vehicles.spec.ts:282:3 › detail figures agree with the view (AC-8, AC-9) › no history section lists more than its page size (AC-9) (7.9s)
+  ok 52 [console] › tests\e2e\vehicles.spec.ts:305:3 › documents (AC-13) › a renewal adds a document and keeps the one it replaced (9.7s)
+  ok 53 [console] › tests\e2e\vehicles.spec.ts:331:3 › write permissions (AC-11, AC-12) › a driver cannot reach the vehicle console at all (7.8s)
+  ok 54 [console] › tests\e2e\vehicles.spec.ts:339:3 › write permissions (AC-11, AC-12) › the owner may add a vehicle (6.6s)
+  ok 55 [console] › tests\e2e\vehicles.spec.ts:345:3 › write permissions (AC-11, AC-12) › no role is offered a way to delete a vehicle (25.2s)
+  ok 56 [console] › tests\e2e\vehicles.spec.ts:360:3 › write permissions (AC-11, AC-12) › retirement is offered instead, and explains itself (9.1s)
+  ok 57 [console] › tests\e2e\vehicles.spec.ts:383:3 › validation (AC-15, FR-07) › the form refuses a vehicle with no registration (7.4s)
+  ok 58 [console] › tests\e2e\vehicles.spec.ts:394:3 › validation (AC-15, FR-07) › a duplicate registration fails on the field, and creates nothing (AC-15) (8.6s)
+  ok 59 [console] › tests\e2e\vehicles.spec.ts:435:3 › validation (AC-15, FR-07) › the form refuses a negative odometer reading (6.8s)
+  -  60 [driver] › tests\e2e\alerts.spec.ts:50:1 › AC-12: the fleet manager filters the inbox and acknowledges an alert
+  -  61 [driver] › tests\e2e\alerts.spec.ts:91:1 › AC-15: the vehicle page shows Services and acknowledges an alert
+  -  62 [driver] › tests\e2e\alerts.spec.ts:111:1 › AC-13: a vehicle rule shows on that vehicle, and deactivating removes it
+  -  63 [driver] › tests\e2e\alerts.spec.ts:159:1 › AC-14: the fleet manager edits a threshold; the owner reads; the editor is kept out
+  ok 64 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › owner lands on the console (10.6s)
+  ok 65 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › fleet manager lands on the console (5.9s)
+  ok 66 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › editor lands on the console (6.5s)
+  ok 67 [driver] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app (4.2s)
+  ok 68 [driver] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35) (7.8s)
+  ok 69 [driver] › tests\e2e\auth-routing.spec.ts:72:3 › role routing (AC-D3) › console user asking for the driver app is sent to the console (FR-35) (8.6s)
+  ok 70 [driver] › tests\e2e\auth-routing.spec.ts:82:3 › unauthenticated access › a protected page redirects to login and remembers where it was going (1.8s)
+  -  71 [driver] › tests\e2e\dashboard.spec.ts:41:1 › AC-11: the owner reads the dashboard and opens the top problem vehicle
+  -  72 [driver] › tests\e2e\dashboard.spec.ts:63:1 › AC-12: a preset rewrites the URL and the label; a vehicle filter shows the one-vehicle note
+  -  73 [driver] › tests\e2e\dashboard.spec.ts:85:1 › AC-13: the vehicle report shows totals, services, documents, events and Print
+  -  74 [driver] › tests\e2e\dashboard.spec.ts:102:1 › AC-14: Maintenance, Parts and Reports are live in the nav; a driver is sent to /driver
+  ok 75 [driver] › tests\e2e\driver.spec.ts:125:3 › driver trips › AC-12, AC-14, AC-15: online start with a Not OK check, refuel, end (25.6s)
+  ok 76 [driver] › tests\e2e\driver.spec.ts:159:3 › driver trips › AC-13: offline start, refuel and end sync after reconnecting (12.6s)
+  ok 77 [driver] › tests\e2e\driver.spec.ts:191:3 › driver trips › AC-16: the app manifest is served and linked (4.5s)
+  ok 78 [driver] › tests\e2e\issues.spec.ts:156:3 › issues › AC-12: mid-trip breakdown — report, acknowledge, log repair link, resolve (42.6s)
+  ok 79 [driver] › tests\e2e\issues.spec.ts:196:3 › issues › AC-13: minor driver fix is saved resolved with its cost (28.8s)
+  ok 80 [driver] › tests\e2e\issues.spec.ts:220:3 › issues › AC-14: an issue reported offline syncs on reconnect (15.2s)
+  ok 81 [driver] › tests\e2e\issues.spec.ts:249:3 › issues › AC-15: console create and resolve; the owner reads but cannot act (33.9s)
+  -  82 [driver] › tests\e2e\maintenance.spec.ts:73:3 › fleet manager › AC-14 + AC-17: log a repair using 2, edit to 1, delete; stock follows each step
+  -  83 [driver] › tests\e2e\maintenance.spec.ts:129:3 › fleet manager › AC-15: filtering by type "service" shows only services, and the count matches
+  -  84 [driver] › tests\e2e\maintenance.spec.ts:144:1 › AC-16: the owner reads maintenance but gets no write controls
+  -  85 [driver] › tests\e2e\parts.spec.ts:66:3 › fleet manager › AC-14: create with opening stock 5, stock in 3, see 8 and two movements
+  -  86 [driver] › tests\e2e\parts.spec.ts:83:3 › fleet manager › AC-15: stocktake to 3 writes an adjust_out of 2 with the reason
+  -  87 [driver] › tests\e2e\parts.spec.ts:101:3 › fleet manager › AC-15: a matching count records nothing
+  -  88 [driver] › tests\e2e\parts.spec.ts:113:3 › fleet manager › AC-16: low stock only shows parts below their minimum, and the count matches
+  -  89 [driver] › tests\e2e\parts.spec.ts:133:1 › AC-17: the owner reads parts but gets no write controls
+  -  90 [driver] › tests\e2e\reports.spec.ts:75:1 › AC-9: every report opens from the reports home without an error
+  -  91 [driver] › tests\e2e\reports.spec.ts:87:1 › AC-10: a filter rewrites the URL, narrows the rows and keeps the range
+  -  92 [driver] › tests\e2e\reports.spec.ts:105:1 › AC-11: CSV and Excel exports carry the page headers and every row
+  -  93 [driver] › tests\e2e\reports.spec.ts:130:1 › AC-12a: the expiry calendar defaults to the next 90 days, overdue first
+  -  94 [driver] › tests\e2e\reports.spec.ts:145:1 › AC-12b: a driver cannot open a report or its export
+
+  28 skipped
+  66 passed (16.0m)

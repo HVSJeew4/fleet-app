@@ -1,0 +1,7 @@
+exit=0
+duration_s=10
+log=.specclaw/changes/004-maintenance-records/logs/lint-npm-run-lint-668.log
+head=29a1029583065355a9253c1caaf4032b4be199bd
+dirty=false
+cmd=npm run lint
+interrupted=false

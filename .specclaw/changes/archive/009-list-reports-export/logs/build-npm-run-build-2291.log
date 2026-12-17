@@ -1,0 +1,57 @@
+
+> fleet-maintenance@0.1.0 build
+> next build
+
+▲ Next.js 16.5.0 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 101ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.2s
+  Running TypeScript ...
+  Finished TypeScript in 12.9s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/19) ...
+  Generating static pages using 7 workers (4/19) 
+  Generating static pages using 7 workers (9/19) 
+  Generating static pages using 7 workers (14/19) 
+✓ Generating static pages using 7 workers (19/19) in 977ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /app/alerts
+├ ƒ /app/dashboard
+├ ƒ /app/issues
+├ ƒ /app/issues/[id]
+├ ƒ /app/issues/new
+├ ƒ /app/maintenance
+├ ƒ /app/maintenance/[id]
+├ ƒ /app/maintenance/[id]/edit
+├ ƒ /app/maintenance/new
+├ ƒ /app/parts
+├ ƒ /app/parts/[id]
+├ ƒ /app/parts/[id]/edit
+├ ƒ /app/parts/new
+├ ƒ /app/reports
+├ ƒ /app/reports/[slug]
+├ ƒ /app/reports/[slug]/export
+├ ƒ /app/reports/vehicles/[id]
+├ ƒ /app/settings
+├ ƒ /app/settings/rules/[id]
+├ ƒ /app/settings/rules/new
+├ ƒ /app/vehicles
+├ ƒ /app/vehicles/[id]
+├ ƒ /app/vehicles/[id]/edit
+├ ƒ /app/vehicles/new
+├ ƒ /driver
+├ ƒ /login
+└ ○ /manifest.webmanifest
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

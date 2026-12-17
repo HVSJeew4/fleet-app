@@ -1,0 +1,7 @@
+exit=0
+duration_s=10
+log=.specclaw/changes/009-list-reports-export/logs/test-npm-test-2350.log
+head=1dd0225e627a580a07f073ab81375c3855026cb2
+dirty=false
+cmd=npm test
+interrupted=false

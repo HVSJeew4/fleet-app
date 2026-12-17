@@ -1,0 +1,233 @@
+
+Running 48 tests using 1 worker
+
+  ok  1 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › owner lands on the console (10.5s)
+  ok  2 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › fleet manager lands on the console (7.1s)
+  ok  3 [console] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › editor lands on the console (18.2s)
+  ok  4 [console] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app (12.1s)
+  ok  5 [console] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35) (9.8s)
+  ok  6 [console] › tests\e2e\auth-routing.spec.ts:72:3 › role routing (AC-D3) › console user asking for the driver app is sent to the console (FR-35) (9.2s)
+  ok  7 [console] › tests\e2e\auth-routing.spec.ts:82:3 › unauthenticated access › a protected page redirects to login and remembers where it was going (3.6s)
+  ok  8 [console] › tests\e2e\parts.spec.ts:66:3 › fleet manager › AC-14: create with opening stock 5, stock in 3, see 8 and two movements (21.8s)
+  ok  9 [console] › tests\e2e\parts.spec.ts:83:3 › fleet manager › AC-15: stocktake to 3 writes an adjust_out of 2 with the reason (20.4s)
+  ok 10 [console] › tests\e2e\parts.spec.ts:101:3 › fleet manager › AC-15: a matching count records nothing (16.5s)
+  ok 11 [console] › tests\e2e\parts.spec.ts:113:3 › fleet manager › AC-16: low stock only shows parts below their minimum, and the count matches (9.5s)
+  ok 12 [console] › tests\e2e\parts.spec.ts:133:1 › AC-17: the owner reads parts but gets no write controls (14.7s)
+  ok 13 [console] › tests\e2e\responsive.spec.ts:70:7 › light theme (AC-18) › the console fits at 1280px (desktop) (15.7s)
+[WebServer] ⨯ Failed to generate static paths for /app/vehicles/[id]:
+[WebServer] Error [WorkerExitError]: Next.js static paths worker exited with code: 3221225794 and signal: null
+[WebServer]     at ignore-listed frames {
+[WebServer]   code: 3221225794,
+[WebServer]   signal: null
+[WebServer] }
+  ok 14 [console] › tests\e2e\responsive.spec.ts:70:7 › light theme (AC-18) › the console fits at 768px (tablet) (14.1s)
+  x  15 [console] › tests\e2e\responsive.spec.ts:70:7 › light theme (AC-18) › the console fits at 375px (phone) (3.0s)
+  x  16 [console] › tests\e2e\responsive.spec.ts:70:7 › dark theme (AC-18) › the console fits at 1280px (desktop) (0ms)
+  x  17 [console] › tests\e2e\responsive.spec.ts:70:7 › dark theme (AC-18) › the console fits at 768px (tablet) (0ms)
+  x  18 [console] › tests\e2e\responsive.spec.ts:70:7 › dark theme (AC-18) › the console fits at 375px (phone) (0ms)
+  x  19 [console] › tests\e2e\vehicles.spec.ts:70:3 › vehicle list (AC-7, AC-8) › the fleet manager sees the fleet and can filter it (0ms)
+  x  20 [console] › tests\e2e\vehicles.spec.ts:90:3 › vehicle list (AC-7, AC-8) › filtering to broken down returns exactly the broken down trucks (AC-7) (0ms)
+  x  21 [console] › tests\e2e\vehicles.spec.ts:116:3 › vehicle list (AC-7, AC-8) › clicking a column header actually reorders the rows (AC-7) (0ms)
+  x  22 [console] › tests\e2e\vehicles.spec.ts:145:3 › vehicle list (AC-7, AC-8) › the fleet sorts by cost per km (AC-7) (0ms)
+  x  23 [console] › tests\e2e\vehicles.spec.ts:171:3 › vehicle list (AC-7, AC-8) › every console role may read the list (0ms)
+  x  24 [console] › tests\e2e\vehicles.spec.ts:182:3 › vehicle detail (AC-9, AC-10) › the detail page is the hub and names every history section (0ms)
+  x  25 [console] › tests\e2e\vehicles.spec.ts:203:3 › vehicle detail (AC-9, AC-10) › a section that is empty says so, and is not blank (0ms)
+  x  26 [console] › tests\e2e\vehicles.spec.ts:239:3 › detail figures agree with the view (AC-8, AC-9) › the maintenance figures match a direct query of v_vehicle_summary (0ms)
+  x  27 [console] › tests\e2e\vehicles.spec.ts:254:3 › detail figures agree with the view (AC-8, AC-9) › the listed rows sum to the total the view reports (0ms)
+  x  28 [console] › tests\e2e\vehicles.spec.ts:282:3 › detail figures agree with the view (AC-8, AC-9) › no history section lists more than its page size (AC-9) (0ms)
+  x  29 [console] › tests\e2e\vehicles.spec.ts:305:3 › documents (AC-13) › a renewal adds a document and keeps the one it replaced (0ms)
+  x  30 [console] › tests\e2e\vehicles.spec.ts:331:3 › write permissions (AC-11, AC-12) › a driver cannot reach the vehicle console at all (0ms)
+  x  31 [console] › tests\e2e\vehicles.spec.ts:339:3 › write permissions (AC-11, AC-12) › the owner may add a vehicle (0ms)
+  x  32 [console] › tests\e2e\vehicles.spec.ts:345:3 › write permissions (AC-11, AC-12) › no role is offered a way to delete a vehicle (0ms)
+  x  33 [console] › tests\e2e\vehicles.spec.ts:360:3 › write permissions (AC-11, AC-12) › retirement is offered instead, and explains itself (0ms)
+  x  34 [console] › tests\e2e\vehicles.spec.ts:383:3 › validation (AC-15, FR-07) › the form refuses a vehicle with no registration (0ms)
+  x  35 [console] › tests\e2e\vehicles.spec.ts:394:3 › validation (AC-15, FR-07) › a duplicate registration fails on the field, and creates nothing (AC-15) (0ms)
+  x  36 [console] › tests\e2e\vehicles.spec.ts:435:3 › validation (AC-15, FR-07) › the form refuses a negative odometer reading (0ms)
+  x  37 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › owner lands on the console (0ms)
+  x  38 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › fleet manager lands on the console (0ms)
+  x  39 [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › editor lands on the console (0ms)
+  x  40 [driver] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app (0ms)
+  x  41 [driver] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35) (0ms)
+  x  42 [driver] › tests\e2e\auth-routing.spec.ts:72:3 › role routing (AC-D3) › console user asking for the driver app is sent to the console (FR-35) (0ms)
+  x  43 [driver] › tests\e2e\auth-routing.spec.ts:82:3 › unauthenticated access › a protected page redirects to login and remembers where it was going (0ms)
+  x  44 [driver] › tests\e2e\parts.spec.ts:66:3 › fleet manager › AC-14: create with opening stock 5, stock in 3, see 8 and two movements (0ms)
+  x  45 [driver] › tests\e2e\parts.spec.ts:83:3 › fleet manager › AC-15: stocktake to 3 writes an adjust_out of 2 with the reason (0ms)
+  x  46 [driver] › tests\e2e\parts.spec.ts:101:3 › fleet manager › AC-15: a matching count records nothing (0ms)
+  x  47 [driver] › tests\e2e\parts.spec.ts:113:3 › fleet manager › AC-16: low stock only shows parts below their minimum, and the count matches (0ms)
+  x  48 [driver] › tests\e2e\parts.spec.ts:133:1 › AC-17: the owner reads parts but gets no write controls (0ms)
+
+
+  1) [console] › tests\e2e\responsive.spec.ts:70:7 › light theme (AC-18) › the console fits at 375px (phone) 
+
+    Error: browserContext.newPage: Target crashed 
+
+    Error Context: test-results\responsive-light-theme-AC--1e6da-onsole-fits-at-375px-phone--console\error-context.md
+
+  2) [console] › tests\e2e\responsive.spec.ts:70:7 › dark theme (AC-18) › the console fits at 1280px (desktop) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  3) [console] › tests\e2e\responsive.spec.ts:70:7 › dark theme (AC-18) › the console fits at 768px (tablet) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  4) [console] › tests\e2e\responsive.spec.ts:70:7 › dark theme (AC-18) › the console fits at 375px (phone) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  5) [console] › tests\e2e\vehicles.spec.ts:70:3 › vehicle list (AC-7, AC-8) › the fleet manager sees the fleet and can filter it 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  6) [console] › tests\e2e\vehicles.spec.ts:90:3 › vehicle list (AC-7, AC-8) › filtering to broken down returns exactly the broken down trucks (AC-7) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  7) [console] › tests\e2e\vehicles.spec.ts:116:3 › vehicle list (AC-7, AC-8) › clicking a column header actually reorders the rows (AC-7) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  8) [console] › tests\e2e\vehicles.spec.ts:145:3 › vehicle list (AC-7, AC-8) › the fleet sorts by cost per km (AC-7) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  9) [console] › tests\e2e\vehicles.spec.ts:171:3 › vehicle list (AC-7, AC-8) › every console role may read the list 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  10) [console] › tests\e2e\vehicles.spec.ts:182:3 › vehicle detail (AC-9, AC-10) › the detail page is the hub and names every history section 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  11) [console] › tests\e2e\vehicles.spec.ts:203:3 › vehicle detail (AC-9, AC-10) › a section that is empty says so, and is not blank 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  12) [console] › tests\e2e\vehicles.spec.ts:239:3 › detail figures agree with the view (AC-8, AC-9) › the maintenance figures match a direct query of v_vehicle_summary 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  13) [console] › tests\e2e\vehicles.spec.ts:254:3 › detail figures agree with the view (AC-8, AC-9) › the listed rows sum to the total the view reports 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  14) [console] › tests\e2e\vehicles.spec.ts:282:3 › detail figures agree with the view (AC-8, AC-9) › no history section lists more than its page size (AC-9) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  15) [console] › tests\e2e\vehicles.spec.ts:305:3 › documents (AC-13) › a renewal adds a document and keeps the one it replaced 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  16) [console] › tests\e2e\vehicles.spec.ts:331:3 › write permissions (AC-11, AC-12) › a driver cannot reach the vehicle console at all 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  17) [console] › tests\e2e\vehicles.spec.ts:339:3 › write permissions (AC-11, AC-12) › the owner may add a vehicle 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  18) [console] › tests\e2e\vehicles.spec.ts:345:3 › write permissions (AC-11, AC-12) › no role is offered a way to delete a vehicle 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  19) [console] › tests\e2e\vehicles.spec.ts:360:3 › write permissions (AC-11, AC-12) › retirement is offered instead, and explains itself 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  20) [console] › tests\e2e\vehicles.spec.ts:383:3 › validation (AC-15, FR-07) › the form refuses a vehicle with no registration 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  21) [console] › tests\e2e\vehicles.spec.ts:394:3 › validation (AC-15, FR-07) › a duplicate registration fails on the field, and creates nothing (AC-15) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  22) [console] › tests\e2e\vehicles.spec.ts:435:3 › validation (AC-15, FR-07) › the form refuses a negative odometer reading 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  23) [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › owner lands on the console 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  24) [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › fleet manager lands on the console 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  25) [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › editor lands on the console 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  26) [driver] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  27) [driver] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  28) [driver] › tests\e2e\auth-routing.spec.ts:72:3 › role routing (AC-D3) › console user asking for the driver app is sent to the console (FR-35) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  29) [driver] › tests\e2e\auth-routing.spec.ts:82:3 › unauthenticated access › a protected page redirects to login and remembers where it was going 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  30) [driver] › tests\e2e\parts.spec.ts:66:3 › fleet manager › AC-14: create with opening stock 5, stock in 3, see 8 and two movements 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  31) [driver] › tests\e2e\parts.spec.ts:83:3 › fleet manager › AC-15: stocktake to 3 writes an adjust_out of 2 with the reason 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  32) [driver] › tests\e2e\parts.spec.ts:101:3 › fleet manager › AC-15: a matching count records nothing 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  33) [driver] › tests\e2e\parts.spec.ts:113:3 › fleet manager › AC-16: low stock only shows parts below their minimum, and the count matches 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  34) [driver] › tests\e2e\parts.spec.ts:133:1 › AC-17: the owner reads parts but gets no write controls 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  34 failed
+    [console] › tests\e2e\responsive.spec.ts:70:7 › light theme (AC-18) › the console fits at 375px (phone) 
+    [console] › tests\e2e\responsive.spec.ts:70:7 › dark theme (AC-18) › the console fits at 1280px (desktop) 
+    [console] › tests\e2e\responsive.spec.ts:70:7 › dark theme (AC-18) › the console fits at 768px (tablet) 
+    [console] › tests\e2e\responsive.spec.ts:70:7 › dark theme (AC-18) › the console fits at 375px (phone) 
+    [console] › tests\e2e\vehicles.spec.ts:70:3 › vehicle list (AC-7, AC-8) › the fleet manager sees the fleet and can filter it 
+    [console] › tests\e2e\vehicles.spec.ts:90:3 › vehicle list (AC-7, AC-8) › filtering to broken down returns exactly the broken down trucks (AC-7) 
+    [console] › tests\e2e\vehicles.spec.ts:116:3 › vehicle list (AC-7, AC-8) › clicking a column header actually reorders the rows (AC-7) 
+    [console] › tests\e2e\vehicles.spec.ts:145:3 › vehicle list (AC-7, AC-8) › the fleet sorts by cost per km (AC-7) 
+    [console] › tests\e2e\vehicles.spec.ts:171:3 › vehicle list (AC-7, AC-8) › every console role may read the list 
+    [console] › tests\e2e\vehicles.spec.ts:182:3 › vehicle detail (AC-9, AC-10) › the detail page is the hub and names every history section 
+    [console] › tests\e2e\vehicles.spec.ts:203:3 › vehicle detail (AC-9, AC-10) › a section that is empty says so, and is not blank 
+    [console] › tests\e2e\vehicles.spec.ts:239:3 › detail figures agree with the view (AC-8, AC-9) › the maintenance figures match a direct query of v_vehicle_summary 
+    [console] › tests\e2e\vehicles.spec.ts:254:3 › detail figures agree with the view (AC-8, AC-9) › the listed rows sum to the total the view reports 
+    [console] › tests\e2e\vehicles.spec.ts:282:3 › detail figures agree with the view (AC-8, AC-9) › no history section lists more than its page size (AC-9) 
+    [console] › tests\e2e\vehicles.spec.ts:305:3 › documents (AC-13) › a renewal adds a document and keeps the one it replaced 
+    [console] › tests\e2e\vehicles.spec.ts:331:3 › write permissions (AC-11, AC-12) › a driver cannot reach the vehicle console at all 
+    [console] › tests\e2e\vehicles.spec.ts:339:3 › write permissions (AC-11, AC-12) › the owner may add a vehicle 
+    [console] › tests\e2e\vehicles.spec.ts:345:3 › write permissions (AC-11, AC-12) › no role is offered a way to delete a vehicle 
+    [console] › tests\e2e\vehicles.spec.ts:360:3 › write permissions (AC-11, AC-12) › retirement is offered instead, and explains itself 
+    [console] › tests\e2e\vehicles.spec.ts:383:3 › validation (AC-15, FR-07) › the form refuses a vehicle with no registration 
+    [console] › tests\e2e\vehicles.spec.ts:394:3 › validation (AC-15, FR-07) › a duplicate registration fails on the field, and creates nothing (AC-15) 
+    [console] › tests\e2e\vehicles.spec.ts:435:3 › validation (AC-15, FR-07) › the form refuses a negative odometer reading 
+    [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › owner lands on the console 
+    [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › fleet manager lands on the console 
+    [driver] › tests\e2e\auth-routing.spec.ts:55:5 › role routing (AC-D3) › editor lands on the console 
+    [driver] › tests\e2e\auth-routing.spec.ts:61:3 › role routing (AC-D3) › driver lands on the driver app 
+    [driver] › tests\e2e\auth-routing.spec.ts:66:3 › role routing (AC-D3) › driver asking for the console is sent to the driver app (FR-35) 
+    [driver] › tests\e2e\auth-routing.spec.ts:72:3 › role routing (AC-D3) › console user asking for the driver app is sent to the console (FR-35) 
+    [driver] › tests\e2e\auth-routing.spec.ts:82:3 › unauthenticated access › a protected page redirects to login and remembers where it was going 
+    [driver] › tests\e2e\parts.spec.ts:66:3 › fleet manager › AC-14: create with opening stock 5, stock in 3, see 8 and two movements 
+    [driver] › tests\e2e\parts.spec.ts:83:3 › fleet manager › AC-15: stocktake to 3 writes an adjust_out of 2 with the reason 
+    [driver] › tests\e2e\parts.spec.ts:101:3 › fleet manager › AC-15: a matching count records nothing 
+    [driver] › tests\e2e\parts.spec.ts:113:3 › fleet manager › AC-16: low stock only shows parts below their minimum, and the count matches 
+    [driver] › tests\e2e\parts.spec.ts:133:1 › AC-17: the owner reads parts but gets no write controls 
+  14 passed (3.3m)

@@ -1,0 +1,7 @@
+exit=0
+duration_s=41
+log=.specclaw/changes/005-driver-trips-offline/logs/lint-npm-run-lint-1458.log
+head=920956cc455038c063114dbe5f89e7c6e825b44f
+dirty=true
+cmd=npm run lint
+interrupted=false

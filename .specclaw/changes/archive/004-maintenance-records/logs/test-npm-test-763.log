@@ -1,0 +1,16 @@
+
+> fleet-maintenance@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/My Files/Cluade/Fleet
+
+
+ Test Files  15 passed (15)
+      Tests  215 passed (215)
+   Start at  09:52:07
+   Duration  3.48s (import 73%, tests 15%, transform 8%, worker 3%)
+
+    Isolate  15 workers spawned · ~565ms startup each (spawn + environment, per file)
+             at least ~645ms faster with isolate: false — reuses workers across files instead of one per file
+

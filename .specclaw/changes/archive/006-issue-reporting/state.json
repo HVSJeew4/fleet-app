@@ -1,0 +1,14 @@
+{
+  "change": "006-issue-reporting",
+  "phase": "archived",
+  "branch": "",
+  "phases": {
+    "proposal": {"status":"approved","at":"2026-12-15T14:57:48Z"},
+    "spec": {"status":"done","at":"2026-12-15T14:59:36Z"},
+    "design": {"status":"done","at":"2026-12-15T14:59:47Z"},
+    "tasks": {"status":"done","at":"2026-12-15T14:59:58Z"},
+    "build": {"status":"in_progress","at":"2026-12-15T15:03:23Z"},
+    "verify": {"status":"passed","at":"2026-12-15T16:14:10Z","verdict":"PASS"},
+    "archived": {"status":"done","at":"2026-12-17T04:30:42Z"}
+  }
+}

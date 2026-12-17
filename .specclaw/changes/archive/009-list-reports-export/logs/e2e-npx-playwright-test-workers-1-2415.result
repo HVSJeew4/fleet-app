@@ -1,0 +1,7 @@
+exit=0
+duration_s=966
+log=.specclaw/changes/009-list-reports-export/logs/e2e-npx-playwright-test-workers-1-2415.log
+head=1dd0225e627a580a07f073ab81375c3855026cb2
+dirty=false
+cmd=npx playwright test --workers=1
+interrupted=false
