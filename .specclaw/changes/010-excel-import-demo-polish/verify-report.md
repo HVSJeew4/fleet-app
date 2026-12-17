@@ -62,3 +62,13 @@ The verifier reviewed every deviation recorded in status.md and accepted all of 
 - `cellToDate` does its own serial-to-date conversion, because SheetJS `SSF` is typed `any`;
 - the import form submits through `onSubmit`, because of how React 19 resets forms;
 - the gate's T7 snapshot slip, which is disclosed.
+
+## Follow-up (2026-12-17)
+
+The developer's decisions on the findings:
+
+- **Finding 1:** fixed in display (option 1a). See status.md.
+- **Finding 3:** the confirmation text now names everything undo deletes (option 3a).
+- **Finding 2:** NFR-2 is recorded as a deviation. It was not measured.
+
+This report will be re-run after the fixes.

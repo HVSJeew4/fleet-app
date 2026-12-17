@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { alertTitle } from '@/lib/domain/alert-text';
 import { createClient } from '@/lib/supabase/server';
 
 import { DRIVER_WARNING_LEVELS, type DriverOpenTrip, type DriverSnapshot } from './types';
@@ -71,14 +72,14 @@ export async function driverSnapshot(driverId: string): Promise<DriverSnapshot> 
   if (openTrip !== null) {
     const alerts = await supabase
       .from('alerts')
-      .select('level, title')
+      .select('alert_type, level, title')
       .eq('vehicle_id', openTrip.vehicle_id)
       .is('cleared_at', null)
       .in('level', DRIVER_WARNING_LEVELS)
       // Enum order is ok < upcoming < due < overdue < expired: worst first.
       .order('level', { ascending: false });
     if (alerts.error !== null) throw alerts.error;
-    openTripWarnings = alerts.data;
+    openTripWarnings = alerts.data.map((a) => ({ level: a.level, title: alertTitle(a) }));
   }
 
   return {

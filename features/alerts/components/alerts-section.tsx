@@ -1,5 +1,6 @@
 import { AlertLevelBadge } from '@/features/shared/status-badge';
 import { Section } from '@/features/shared/section';
+import { alertMessage, alertTitle } from '@/lib/domain/alert-text';
 import { strings } from '@/lib/strings';
 import { formatDate } from '@/lib/utils';
 
@@ -43,9 +44,9 @@ export async function AlertsSection({
           {rows.map((a) => (
             <li key={a.id} data-testid="vehicle-alert-row" data-alert-id={a.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2">
               <AlertLevelBadge level={a.level} />
-              <span className="font-medium">{a.title}</span>
+              <span className="font-medium">{alertTitle(a)}</span>
               {a.message === null ? null : (
-                <span className="min-w-0 flex-1 truncate text-muted-foreground">{a.message}</span>
+                <span className="min-w-0 flex-1 truncate text-muted-foreground">{alertMessage(a)}</span>
               )}
               <span className="ml-auto text-muted-foreground">{formatDate(a.created_at)}</span>
               {a.acknowledged_at === null ? <AckButton alertId={a.id} /> : null}

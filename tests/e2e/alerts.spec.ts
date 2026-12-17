@@ -47,6 +47,22 @@ async function inboxTotal(page: Page): Promise<number> {
   return match === null ? NaN : Number(match[1]);
 }
 
+// Change 010, verify finding 1 (AC-11). Read-only: it acknowledges nothing.
+test('AC-11 (010): service and document alerts read as labels, not keys', async ({ page }) => {
+  await signIn(page, MANAGER);
+  for (const type of ['service_due', 'document_expiry']) {
+    await page.goto(`/app/alerts?type=${type}&ack=all`);
+    const rows = page.getByTestId('alert-row');
+    await expect(rows.first()).toBeVisible();
+    const titles = await rows.locator('.font-medium').allTextContents();
+    expect(titles.length).toBeGreaterThan(0);
+    for (const title of titles) {
+      expect(title, `${type} title`).not.toContain('_');
+      expect(title.charAt(0), `${type} title`).toMatch(/[A-Z]/);
+    }
+  }
+});
+
 test('AC-12: the fleet manager filters the inbox and acknowledges an alert', async ({ page }) => {
   await signIn(page, MANAGER);
 

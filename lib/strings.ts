@@ -1273,7 +1273,7 @@ export const strings = {
       undo: 'Undo',
       undoTitle: 'Undo this import?',
       undoBody:
-        'This deletes every vehicle, document, maintenance record and part this import created, with their alerts, service status and opening stock. It is refused if anything has happened to them since.',
+        'This deletes every vehicle, document, maintenance record and part this import created, with their service status and opening stock. It also deletes all alerts for those vehicles and parts, including acknowledged ones, and any service rules set for one of those vehicles alone. It is refused if they have trips, refuels, issues, later maintenance or stock movements.',
       undoConfirm: 'Undo import',
       cancel: 'Cancel',
       undone: 'Import undone.',

@@ -13,6 +13,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { AlertLevelBadge } from '@/features/shared/status-badge';
+import { alertMessage, alertTitle } from '@/lib/domain/alert-text';
 import { strings } from '@/lib/strings';
 import { formatDate } from '@/lib/utils';
 
@@ -141,14 +142,14 @@ export function AlertInbox({
                   <TableCell className="whitespace-nowrap">{strings.alerts.types[a.alert_type]}</TableCell>
                   <TableCell className="max-w-md">
                     {href === null ? (
-                      <span className="font-medium">{a.title}</span>
+                      <span className="font-medium">{alertTitle(a)}</span>
                     ) : (
                       <Link href={href} className="font-medium hover:underline">
-                        {a.title}
+                        {alertTitle(a)}
                       </Link>
                     )}
                     {a.message === null ? null : (
-                      <p className="truncate text-xs text-muted-foreground">{a.message}</p>
+                      <p className="truncate text-xs text-muted-foreground">{alertMessage(a)}</p>
                     )}
                   </TableCell>
                   <TableCell className="whitespace-nowrap">

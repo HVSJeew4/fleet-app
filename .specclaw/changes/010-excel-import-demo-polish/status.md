@@ -73,3 +73,11 @@
   - lint clean; typecheck clean; Vitest 523 of 523 (42 files); live `db:test` 451 of 451; `npm run build` clean.
   - Full Playwright, serial, production build: **79 passed, 0 failed, 41 skipped** (22.0 min). Every skip is a project split: 7 phone-only journeys (driver, issues) on the console project, 34 desktop journeys on the phone project; each ran and passed in its own project. No retries.
   - Live before → after: vehicles 50 → 50, documents 151 → 151, maintenance 377 → 377, parts 84 → 88, movements 215 → 225, unacknowledged alerts 427 → 426, trips 1,514 → 1,519, refuels 2,930 → 2,932, issues 108 → 112, import runs 1 → 2 (both undone; none live), profiles identical. The increases are the existing specs' usual traces (parts, driver and issues journeys); the import run and the users role change left nothing behind.
+- **Verify PARTIAL → fixes (2026-12-17), the developer's decisions 1a and 3a. NFR-2 is recorded as not measured:**
+  - **Finding 1 (AC-11):** service-due and document-expiry alerts are stored as `"<key> <level>"`.
+    - The new `lib/domain/alert-text.ts` (`alertTitle`, `alertMessage`) shows them with labels, for example "Engine oil overdue" and "Road tax expired".
+    - It is used in the alerts inbox, the vehicle page's alerts section, and the driver's open-trip warnings.
+    - Display only. The stored text is unchanged; changing it would need a migration and would not fix existing rows.
+    - Other alert types, and titles in any other shape, are shown unchanged.
+  - **Finding 3:** the undo confirmation now says that undo also deletes all alerts for the imported vehicles and parts, including acknowledged ones, and any service rules set for one of those vehicles alone. It also names the refusal conditions. Text only, no schema change.
+  - **Deviation, NFR-2 not measured:** no timing run was made of a 2,000-row import, or of 500 maintenance rows against the 10 s target. Measuring it would need a timed dry run inside a rolled-back transaction on the live project. The developer chose to leave it unmeasured for this change.
