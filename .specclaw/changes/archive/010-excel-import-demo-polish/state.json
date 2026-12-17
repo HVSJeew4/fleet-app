@@ -1,6 +1,6 @@
 {
   "change": "010-excel-import-demo-polish",
-  "phase": "verify",
+  "phase": "archived",
   "branch": "specclaw/010-excel-import-demo-polish",
   "phases": {
     "proposal": {"status":"approved","at":"2026-12-16T16:15:08Z"},
@@ -8,6 +8,7 @@
     "design": {"status":"done","at":"2026-12-16T16:23:43Z"},
     "tasks": {"status":"done","at":"2026-12-16T16:24:21Z"},
     "build": {"status":"in-progress","at":"2026-12-16T16:29:39Z"},
-    "verify": {"status":"partial","at":"2026-12-16T18:44:51Z","verdict":"PARTIAL"}
+    "verify": {"status":"partial","at":"2026-12-16T18:44:51Z","verdict":"PARTIAL"},
+    "archived": {"status":"done","at":"2026-12-17T04:23:16Z"}
   }
 }

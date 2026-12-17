@@ -14,6 +14,7 @@
 | Tasks | ✅ Done |  |
 | Build | 🔨 In-progress |  |
 | Verify | ⚠️ Partial | PARTIAL |
+| Archived | ✅ Done |  |
 
 ## Task Progress
 
