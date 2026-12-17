@@ -90,3 +90,11 @@
     - Not run, because they write to the live database: the 4 existing alerts tests and the `import @write` test. The undo dialog's wording is shown only inside that `import @write` test, so it was not checked in a browser.
     - Lint and typecheck are clean. Vitest passes 532 of 532.
   - **Re-verify finding 3 (2026-12-17):** the undo text now also names the refusal for an imported part that was used on a maintenance record (`parts_used`, 0022_import.sql:681).
+- **Post-merge live-write run (2026-12-17), with the developer's go-ahead:**
+  - **Server:** the production server built at 90a1ac5. It lacks only 35723d3's extra sentence in the undo text.
+  - **Playwright, console project, 1 worker:** `alerts.spec.ts` and `import.spec.ts` passed **11 of 11**. These cover AC-11 (010), AC-12, AC-13, AC-14 and AC-15, the 5 `import @dry` tests, and `import @write` (import, refuse twice, Owner undo).
+  - **Driver warnings, read-only check:** a throwaway test, not committed, signed in as driver1 and driver2. Their open-trip warnings read as labels ("Insurance expired", "Gearbox oil overdue", "Road tax upcoming") with no underscores.
+  - **Live counts, before → after:**
+    - unacknowledged alerts 426 → 424, from AC-12 and AC-15;
+    - import runs 2 → 3, with no run left imported;
+    - unchanged: vehicles 50, documents 151, maintenance 377, parts 88, movements 225, rules 9, trips 1,520, refuels 2,933, issues 113, profiles.
